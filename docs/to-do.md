@@ -4,6 +4,8 @@ https://www.bigocalc.com/
 
 https://chatgpt.com/share/68629f78-029c-8008-a8a5-71ffce200917
 
+https://medium.com/@m-mdy-m/introducing-tideityiq-tdq-a-tool-for-analyzing-time-complexity-ae6f76a06e02
+
 # to do
 
 - [ ] Update the tailwind version
