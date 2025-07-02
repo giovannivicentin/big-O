@@ -1,0 +1,10 @@
+https://chatgpt.com/share/685c8a15-4ca0-8006-ab32-a298a29db0d0
+
+https://www.bigocalc.com/
+
+https://chatgpt.com/share/68629f78-029c-8008-a8a5-71ffce200917
+
+# to do
+
+- [ ] Update the tailwind version
+- [ ] Install the monaco and make a initial setup
