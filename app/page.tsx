@@ -3,7 +3,7 @@ export default function Home() {
     <div className="min-h-screen flex flex-col justify-between p-4 font-[family-name:var(--font-geist-sans)]">
       <header className="flex w-full justify-between items-center">
         header
-        <nav></nav>
+        <nav aria-label="Main navigation"></nav>
       </header>
       <main>
         <h1 className=" font-bold text-center">Big O Notation Visualizer</h1>
