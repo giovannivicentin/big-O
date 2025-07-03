@@ -8,5 +8,5 @@ https://medium.com/@m-mdy-m/introducing-tideityiq-tdq-a-tool-for-analyzing-time-
 
 # to do
 
-- [ ] Update the tailwind version
+- [x] Update the tailwind version
 - [ ] Install the monaco and make a initial setup
