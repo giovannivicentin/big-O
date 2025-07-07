@@ -27,27 +27,27 @@ import {
 const documentationPages = [
   {
     title: "Introdução",
-    url: "/docs/getting-started",
+    url: "/getting-started",
     icon: BookOpen,
   },
   {
     title: "Como Funciona",
-    url: "/docs/how-it-works",
+    url: "/how-it-works",
     icon: Settings,
   },
   {
     title: "Guia do Usuário",
-    url: "/docs/user-guide",
+    url: "/user-guide",
     icon: Code2,
   },
   {
     title: "Tipos de Complexidade",
-    url: "/docs/complexity-types",
+    url: "/complexity-types",
     icon: ChartSpline,
   },
   {
     title: "FAQ",
-    url: "/docs/faq",
+    url: "/faq",
     icon: HelpCircle,
   },
 ];
@@ -62,12 +62,12 @@ const evaluationPage = {
 const aboutPages = [
   {
     title: "Sobre o Projeto",
-    url: "/project",
+    url: "/about",
     icon: Info,
   },
   {
     title: "Contato/Suporte",
-    url: "/about",
+    url: "/contact",
     icon: MessageCircle,
   },
 ];
