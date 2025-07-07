@@ -3,7 +3,7 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 
 export default function Home() {
   return (
-    <div className="p-2 font-[family-name:var(--font-geist-sans)]">
+    <div className="p-2 flex flex-col justify-center items-center">
       <header className="flex w-full justify-between items-center">
         <SidebarTrigger />
         <ModeToggle />
