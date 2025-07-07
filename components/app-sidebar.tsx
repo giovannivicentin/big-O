@@ -22,10 +22,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
-  SidebarSeparator,
 } from "@/components/ui/sidebar";
 
-// Páginas de documentação (conteúdo em português)
 const documentationPages = [
   {
     title: "Introdução",
@@ -54,7 +52,6 @@ const documentationPages = [
   },
 ];
 
-// Página de avaliação
 const evaluationPage = {
   title: "Big O Analyzer",
   url: "/big-o-analyzer",
@@ -62,7 +59,6 @@ const evaluationPage = {
   description: "Avaliação com abas por linguagem",
 };
 
-// Páginas sobre o projeto
 const aboutPages = [
   {
     title: "Sobre o Projeto",
