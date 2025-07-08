@@ -1,13 +1,6 @@
-import { ModeToggle } from "@/components/mode-toggle";
-import { SidebarTrigger } from "@/components/ui/sidebar";
-
 export default function Home() {
   return (
     <div className="p-2 flex flex-col justify-center items-center">
-      <header className="flex w-full justify-between items-center">
-        <SidebarTrigger />
-        <ModeToggle />
-      </header>
       <main>
         <h1 className="text-3xl font-bold text-center">
           Big O Notation Visualizer
