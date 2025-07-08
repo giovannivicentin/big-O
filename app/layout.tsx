@@ -39,8 +39,11 @@ export default function RootLayout({
         >
           <SidebarProvider>
             <AppSidebar />
-            <Header />
-            <main className="flex-1 overflow-auto">{children}</main>
+
+            <div className="flex-1 overflow-auto">
+              <Header />
+              <main>{children}</main>
+            </div>
           </SidebarProvider>
         </ThemeProvider>
       </body>
