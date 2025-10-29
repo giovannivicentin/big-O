@@ -189,7 +189,7 @@ function AnalysisPanel({ width, analysis, isAnalyzing }: AnalysisPanelProps) {
             <h3 className="text-lg font-semibold mb-2">Ready to Analyze</h3>
             <p className="text-muted-foreground">
               Write your algorithm and click &quot;Analyze&quot; to see its
-              Big-O complexity
+              Big O complexity
             </p>
           </div>
         </div>
