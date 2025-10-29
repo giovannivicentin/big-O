@@ -53,7 +53,7 @@ Key sequence (simplified):
 ### Parsing: `lib/analysis/parser/*`
 
 - `ParserFactory` dispatches to `JavaScriptParser`, `PythonParser`, or `JavaParser`.
-- Parsers tokenize with simple regex splits and keyword sets from `lib/constants`.
+- Parsers first strip comments and string literals to avoid false positives (e.g., method names inside strings or commented code), then tokenize with regex splits and keyword sets from `lib/constants`.
 - The produced AST is intentionally coarse: it identifies programs, function declarations, loops, and a few other node kinds (`ASTNodeType`).
 
 Why simple parsing? The system trades completeness for portability and speed, keeping the downstream IR generic and the bounds/evaluator stages heuristic‑driven.
@@ -82,11 +82,12 @@ Why simple parsing? The system trades completeness for portability and speed, ke
   - Recursion patterns via function name extraction and self‑call counts.
   - Divide‑and‑conquer hints (e.g., presence of division or partition logic).
 - Returns `BoundsAnalysis` with `loops[]`, `recursion{}`, and `maxLoopDepth`.
+- Note: With the parser’s comment/string stripping, accidental matches are reduced, so loop and recursion detection is more reliable.
 
 ### Complexity Evaluation: `lib/analysis/evaluator`
 
 - Combines code heuristics and `BoundsAnalysis` to produce a `ComplexityClass`:
-  - Recognizes native sorting methods per language as `O(n log n)`.
+  - Centralized native method recognition via `lib/constants.NATIVE_METHOD_COMPLEXITY` for JS/Python/Java (e.g., `.sort()`, `sorted()`, `Collections.sort`, `heapq`, `bisect`, common map/set operations).
   - Flags factorial or exponential recursion patterns.
   - Uses loop nesting depth and divide‑and‑conquer hints to choose between `O(n)`, `O(n log n)`, `O(n²)`, etc.
 - Returns a single worst‑case Big‑O class.
@@ -95,8 +96,9 @@ Why simple parsing? The system trades completeness for portability and speed, ke
 
 - `lib/constants`:
   - `SUPPORTED_LANGUAGES`, `COMPLEXITY_LEVELS` for UI and reference.
-  - `KEYWORDS`, `LOOP_PATTERNS` to support tokenization/detection.
+  - `KEYWORDS`, `LOOP_PATTERNS` expanded to better cover control structures (try/catch/finally, class, enhanced for, JS for..of/in) and operators.
   - `COMPLEXITY_EXPLANATIONS`, `OPTIMIZATION_SUGGESTIONS` for results.
+  - `NATIVE_METHOD_COMPLEXITY` centralized mappings for common library methods and their typical time complexity by language.
 - `lib/types/index.ts` defines the shared types across modules:
   - `Language`, `ComplexityClass`, `Analysis`
   - Token/AST/IR node shapes and enums (`TokenType`, `ASTNodeType`, `IRNodeType`)

@@ -24,6 +24,7 @@ export const KEYWORDS = {
     "var",
     "if",
     "else",
+    "else if",
     "for",
     "while",
     "do",
@@ -32,6 +33,11 @@ export const KEYWORDS = {
     "continue",
     "switch",
     "case",
+    "try",
+    "catch",
+    "finally",
+    "class",
+    "new",
   ],
   python: [
     "def",
@@ -46,6 +52,11 @@ export const KEYWORDS = {
     "in",
     "range",
     "len",
+    "try",
+    "except",
+    "finally",
+    "with",
+    "class",
   ],
   java: [
     "public",
@@ -54,6 +65,12 @@ export const KEYWORDS = {
     "static",
     "void",
     "int",
+    "long",
+    "double",
+    "float",
+    "boolean",
+    "char",
+    "class",
     "if",
     "else",
     "for",
@@ -62,13 +79,28 @@ export const KEYWORDS = {
     "return",
     "break",
     "continue",
+    "switch",
+    "case",
+    "try",
+    "catch",
+    "finally",
   ],
 };
 
 export const LOOP_PATTERNS = {
-  javascript: [/\bfor\s*\(/g, /\bwhile\s*\(/g, /\bdo\s*{/g],
+  javascript: [
+    /\bfor\s*\(/g,
+    /\bwhile\s*\(/g,
+    /\bdo\s*\{/g,
+    /\bfor\s+\(\s*const|let|var\s+\w+\s+of\s+/g, // for..of
+    /\bfor\s+\(\s*const|let|var\s+\w+\s+in\s+/g, // for..in
+  ],
   python: [/\bfor\s+\w+\s+in\s+/g, /\bwhile\s+/g],
-  java: [/\bfor\s*\(/g, /\bwhile\s*\(/g, /\bdo\s*{/g],
+  java: [
+    /\bfor\s*\(/g, // includes enhanced for
+    /\bwhile\s*\(/g,
+    /\bdo\s*\{/g,
+  ],
 };
 
 export const COMPLEXITY_EXPLANATIONS: Record<ComplexityClass, string> = {
@@ -117,16 +149,31 @@ export const OPTIMIZATION_SUGGESTIONS: Record<ComplexityClass, string[]> = {
 
 export const NATIVE_METHOD_COMPLEXITY = {
   javascript: {
-    "Array.sort": "O(n log n)",
     "array.sort": "O(n log n)",
-    "sort(": "O(n log n)",
+    "array.prototype.sort": "O(n log n)",
+    ".sort(": "O(n log n)",
+    ".map(": "O(n)",
+    ".filter(": "O(n)",
+    ".reduce(": "O(n)",
+    ".forEach(": "O(n)",
+    "set.add(": "O(1)",
+    "map.set(": "O(1)",
+    "map.get(": "O(1)",
   },
   python: {
     "sorted(": "O(n log n)",
-    "sort(": "O(n log n)",
+    ".sort(": "O(n log n)",
+    "heapq.heappush(": "O(log n)",
+    "heapq.heappop(": "O(log n)",
+    "bisect.bisect(": "O(log n)",
+    "bisect_left(": "O(log n)",
+    "bisect_right(": "O(log n)",
   },
   java: {
-    "Collections.sort": "O(n log n)",
-    "Arrays.sort": "O(n log n)",
+    "collections.sort": "O(n log n)",
+    "arrays.sort": "O(n log n)",
+    "hashmap.put(": "O(1)",
+    "hashmap.get(": "O(1)",
+    "hashset.add(": "O(1)",
   },
 } as const;

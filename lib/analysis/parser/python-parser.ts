@@ -4,8 +4,20 @@ import { KEYWORDS } from "../../constants";
 
 export class PythonParser {
   parse(code: string): ASTNode {
-    const tokens = this.tokenize(code);
+    const tokens = this.tokenize(this.stripCommentsAndStrings(code));
     return this.buildAST(tokens);
+  }
+
+  private stripCommentsAndStrings(code: string): string {
+    // Remove triple-quoted strings ("""...""" and '''...''')
+    let result = code
+      .replace(/"""[\s\S]*?"""/g, " ")
+      .replace(/'''[\s\S]*?'''/g, " ");
+    // Remove single-line comments
+    result = result.replace(/(^|\s)#.*$/gm, " ");
+    // Remove normal string literals '...' and "..."
+    result = result.replace(/(["'])(?:(?!\1)[^\\]|\\.)*\1/g, " ");
+    return result;
   }
 
   private tokenize(code: string): Token[] {
@@ -16,7 +28,9 @@ export class PythonParser {
       const line = lines[lineNum];
       let column = 0;
 
-      const words = line.split(/(\s+|[():,=+\-*/<>!])/).filter((w) => w.trim());
+      const words = line
+        .split(/(\s+|[():,=+\-*/<>!.])/)
+        .filter((w) => w.trim());
 
       for (const word of words) {
         if (KEYWORDS.python.includes(word)) {

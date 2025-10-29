@@ -4,8 +4,18 @@ import { KEYWORDS } from "../../constants";
 
 export class JavaScriptParser {
   parse(code: string): ASTNode {
-    const tokens = this.tokenize(code);
+    const tokens = this.tokenize(this.stripCommentsAndStrings(code));
     return this.buildAST(tokens);
+  }
+
+  private stripCommentsAndStrings(code: string): string {
+    // Remove block comments
+    let result = code.replace(/\/\*[\s\S]*?\*\//g, " ");
+    // Remove line comments
+    result = result.replace(/(^|\s)\/\/.*$/gm, " ");
+    // Remove string literals (", ', `)
+    result = result.replace(/(["'`])(?:(?!\1)[^\\]|\\.)*\1/g, " ");
+    return result;
   }
 
   private tokenize(code: string): Token[] {
@@ -17,7 +27,7 @@ export class JavaScriptParser {
       let column = 0;
 
       const words = line
-        .split(/(\s+|[{}();,=+\-*/<>!&|])/)
+        .split(/(\s+|[{}();,=+\-*/<>!&|.])/)
         .filter((w) => w.trim());
 
       for (const word of words) {

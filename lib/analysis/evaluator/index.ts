@@ -1,13 +1,6 @@
 import type { ComplexityClass, BoundsAnalysis, Language } from "../../types";
 
-const NATIVE_METHOD_COMPLEXITY: Record<string, ComplexityClass> = {
-  sort: "O(n log n)",
-  "array.sort": "O(n log n)",
-  sorted: "O(n log n)",
-  "list.sort": "O(n log n)",
-  "collections.sort": "O(n log n)",
-  "arrays.sort": "O(n log n)",
-};
+import { NATIVE_METHOD_COMPLEXITY } from "../../constants";
 
 export class ComplexityEvaluator {
   evaluate(
@@ -58,29 +51,13 @@ export class ComplexityEvaluator {
     language: Language
   ): ComplexityClass | null {
     const codeLower = code.toLowerCase();
-
-    if (
-      language === "javascript" &&
-      (codeLower.includes(".sort(") || codeLower.includes("array.sort"))
-    ) {
-      return "O(n log n)";
+    const map = NATIVE_METHOD_COMPLEXITY[language];
+    for (const pattern in map) {
+      if (!Object.prototype.hasOwnProperty.call(map, pattern)) continue;
+      if (codeLower.includes(pattern)) {
+        return map[pattern as keyof typeof map] as ComplexityClass;
+      }
     }
-
-    if (
-      language === "python" &&
-      (codeLower.includes("sorted(") || codeLower.includes(".sort("))
-    ) {
-      return "O(n log n)";
-    }
-
-    if (
-      language === "java" &&
-      (codeLower.includes("collections.sort") ||
-        codeLower.includes("arrays.sort"))
-    ) {
-      return "O(n log n)";
-    }
-
     return null;
   }
 
