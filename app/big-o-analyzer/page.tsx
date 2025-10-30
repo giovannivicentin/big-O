@@ -1,3 +1,416 @@
-export default function BigO() {
-  return <div className="p-2">BigO</div>;
+"use client";
+
+import type React from "react";
+
+import { useState, useRef, useEffect } from "react";
+import { Editor } from "@monaco-editor/react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Play, Settings, GripVertical } from "lucide-react";
+import type { Language, Analysis } from "../../lib/types";
+import { COMPLEXITY_LEVELS } from "../../lib/constants";
+import { AnalysisPipeline } from "../../lib/analysis/pipeline";
+
+const LANGUAGES: Array<{ value: Language; label: string }> = [
+  { value: "javascript", label: "JavaScript" },
+  { value: "python", label: "Python" },
+  { value: "java", label: "Java" },
+];
+
+const THEMES = [
+  { value: "vs-dark", label: "Default Dark" },
+  { value: "vs", label: "Default Light" },
+  { value: "hc-black", label: "High Contrast" },
+];
+
+const DEFAULT_CODE: Record<Language, string> = {
+  javascript: `// Example: Binary Search
+function binarySearch(arr, target) {
+  let left = 0;
+  let right = arr.length - 1;
+  
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2);
+    
+    if (arr[mid] === target) {
+      return mid;
+    } else if (arr[mid] < target) {
+      left = mid + 1;
+    } else {
+      right = mid - 1;
+    }
+  }
+  
+  return -1;
+}`,
+  python: `# Example: Bubble Sort
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr`,
+  java: `// Example: Quick Sort
+public class QuickSort {
+    public static void quickSort(int[] arr, int low, int high) {
+        if (low < high) {
+            int pi = partition(arr, low, high);
+            quickSort(arr, low, pi - 1);
+            quickSort(arr, pi + 1, high);
+        }
+    }
+    
+    private static int partition(int[] arr, int low, int high) {
+        int pivot = arr[high];
+        int i = low - 1;
+        
+        for (int j = low; j < high; j++) {
+            if (arr[j] < pivot) {
+                i++;
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+        
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+        
+        return i + 1;
+    }
+}`,
+};
+
+interface EditorPanelProps {
+  width: number;
+  language: Language;
+  theme: string;
+  code: string;
+  onCodeChange: (value: string) => void;
+}
+
+function EditorPanel({
+  width,
+  language,
+  theme,
+  code,
+  onCodeChange,
+}: EditorPanelProps) {
+  return (
+    <div style={{ width: `${width}%` }} className="h-full flex flex-col">
+      <div className="px-4 py-2 text-xs font-mono border-b">{language}</div>
+      <div className="flex-1">
+        <Editor
+          height="100%"
+          width="100%"
+          language={language}
+          theme={theme}
+          value={code}
+          onChange={(v) => onCodeChange(v ?? "")}
+          options={{
+            fontSize: 14,
+            minimap: { enabled: false },
+            automaticLayout: true,
+            tabSize: 2,
+            scrollBeyondLastLine: false,
+            wordWrap: "on",
+            renderLineHighlight: "all",
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+interface ResizerProps {
+  isResizing: boolean;
+  onMouseDown: (e: React.MouseEvent) => void;
+}
+
+function Resizer({ isResizing, onMouseDown }: ResizerProps) {
+  return (
+    <div
+      className={`w-1 bg-border hover:bg-primary cursor-col-resize flex items-center justify-center transition-colors ${
+        isResizing ? "bg-primary" : ""
+      }`}
+      onMouseDown={onMouseDown}
+    >
+      <div className="absolute z-10 flex items-center justify-center w-6 h-12 bg-background border rounded-md shadow-sm">
+        <GripVertical className="h-4 w-4 text-muted-foreground" />
+      </div>
+    </div>
+  );
+}
+
+interface AnalysisPanelProps {
+  width: number;
+  analysis: Analysis | null;
+  isAnalyzing: boolean;
+}
+
+function AnalysisPanel({ width, analysis, isAnalyzing }: AnalysisPanelProps) {
+  const getComplexityColor = (complexity: string) => {
+    switch (complexity) {
+      case "O(1)":
+        return "bg-green-500";
+      case "O(log n)":
+        return "bg-blue-500";
+      case "O(n)":
+        return "bg-yellow-500";
+      case "O(n log n)":
+        return "bg-orange-400";
+      case "O(n²)":
+        return "bg-orange-600";
+      case "O(2^n)":
+        return "bg-red-500";
+      case "O(n!)":
+        return "bg-red-700";
+      default:
+        return "bg-gray-500";
+    }
+  };
+
+  return (
+    <div style={{ width: `${width}%` }} className="p-6 overflow-y-auto">
+      {!analysis && !isAnalyzing && (
+        <div className="flex items-center justify-center h-full text-center">
+          <div>
+            <div className="text-6xl mb-4">🔍</div>
+            <h3 className="text-lg font-semibold mb-2">Ready to Analyze</h3>
+            <p className="text-muted-foreground">
+              Write your algorithm and click &quot;Analyze&quot; to see its
+              Big O complexity
+            </p>
+          </div>
+        </div>
+      )}
+
+      {isAnalyzing && (
+        <div className="flex items-center justify-center h-full">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+            <p className="text-muted-foreground">Analyzing your code...</p>
+          </div>
+        </div>
+      )}
+
+      {analysis && (
+        <div className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Worst-Case Complexity</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-center justify-center py-8">
+              <Badge
+                variant="secondary"
+                className={`text-4xl px-8 py-4 ${getComplexityColor(
+                  analysis.complexity
+                )} text-white`}
+              >
+                {analysis.complexity}
+              </Badge>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Explanation</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm leading-relaxed">{analysis.explanation}</p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">
+                Optimization Suggestions
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2">
+                {analysis.suggestions.map((suggestion, index) => (
+                  <li key={index} className="text-sm flex items-start gap-2">
+                    <span className="text-primary mt-1">•</span>
+                    <span>{suggestion}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Complexity Reference</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {COMPLEXITY_LEVELS.map((complexity) => (
+                  <div
+                    key={complexity.value}
+                    className="flex items-center gap-3"
+                  >
+                    <div
+                      className={`w-4 h-4 ${getComplexityColor(
+                        complexity.value
+                      )} rounded`}
+                    ></div>
+                    <span className="text-sm font-medium">
+                      {complexity.value}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {complexity.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function BigOAnalyzer() {
+  const [language, setLanguage] = useState<Language>("javascript");
+  const [theme, setTheme] = useState<string>("vs-dark");
+  const [code, setCode] = useState<string>(DEFAULT_CODE.javascript);
+  const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
+  const [editorWidth, setEditorWidth] = useState<number>(60);
+  const [isResizing, setIsResizing] = useState<boolean>(false);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
+  const pipelineRef = useRef<AnalysisPipeline>(new AnalysisPipeline());
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsResizing(true);
+  };
+
+  const handleMouseMove = (e: MouseEvent) => {
+    if (!isResizing || !containerRef.current) return;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      if (!containerRef.current) return;
+      const containerRect = containerRef.current.getBoundingClientRect();
+      const newWidth =
+        ((e.clientX - containerRect.left) / containerRect.width) * 100;
+      if (newWidth >= 30 && newWidth <= 70) setEditorWidth(newWidth);
+    });
+  };
+
+  const handleMouseUp = () => {
+    setIsResizing(false);
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    if (isResizing) {
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
+      return () => {
+        document.removeEventListener("mousemove", handleMouseMove);
+        document.removeEventListener("mouseup", handleMouseUp);
+        if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      };
+    }
+  }, [isResizing]);
+
+  const handleLanguageChange = (newLanguage: Language): void => {
+    setLanguage(newLanguage);
+    setCode(DEFAULT_CODE[newLanguage]);
+    setAnalysis(null);
+  };
+
+  const analyzeCode = async (): Promise<void> => {
+    setIsAnalyzing(true);
+    try {
+      const result = await pipelineRef.current.analyze(code, language);
+      setAnalysis(result);
+    } catch (error) {
+      console.error("Analysis failed:", error);
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  return (
+    <div className="h-screen flex flex-col bg-background">
+      <div className="border-b bg-card p-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold">Big-O Analyzer</h1>
+            <p className="text-muted-foreground">
+              Static code analysis for algorithm complexity
+            </p>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <Settings className="h-4 w-4" />
+              <Select value={language} onValueChange={handleLanguageChange}>
+                <SelectTrigger className="w-32">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {LANGUAGES.map((lang) => (
+                    <SelectItem key={lang.value} value={lang.value}>
+                      {lang.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <Select value={theme} onValueChange={setTheme}>
+              <SelectTrigger className="w-40">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {THEMES.map((t) => (
+                  <SelectItem key={t.value} value={t.value}>
+                    {t.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button onClick={analyzeCode} disabled={isAnalyzing}>
+              <Play className="h-4 w-4 mr-2" />
+              {isAnalyzing ? "Analyzing..." : "Analyze"}
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex-1 flex relative" ref={containerRef}>
+        <EditorPanel
+          width={editorWidth}
+          language={language}
+          theme={theme}
+          code={code}
+          onCodeChange={setCode}
+        />
+        <Resizer isResizing={isResizing} onMouseDown={handleMouseDown} />
+        <AnalysisPanel
+          width={100 - editorWidth}
+          analysis={analysis}
+          isAnalyzing={isAnalyzing}
+        />
+      </div>
+    </div>
+  );
 }
