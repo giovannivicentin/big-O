@@ -1,3 +1,6 @@
+import Image from "next/image"
+import image1 from "@/public/Big-O-Chart.png"
+
 export default function ComplexityPage() {
   const complexities = [
     {
@@ -85,7 +88,7 @@ export default function ComplexityPage() {
             Tudo o que você precisa saber sobre "Notação Big O" e seus tipos de complexidade
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Um guia completo sobre complexidade de algoritmos e análise de eficiência
+            Um guia sobre complexidade de algoritmos e análise de eficiência.
           </p>
         </div>
       </header>
@@ -103,8 +106,8 @@ export default function ComplexityPage() {
               por diante.
             </p>
             <p>
-              A ordenação acontece CONSTANTEMENTE e representa uma enorme porção de toda a atividade computacional e da
-              internet. Já ouvi programadores afirmarem que "Quick Sort é praticamente o que sustenta toda a internet".
+              A ordenação ocorre constantemente e representa uma parcela significativa de toda a atividade computacional e da internet. 
+              É comum ouvir que o Quick Sort é um dos algoritmos fundamentais que sustentam grande parte do funcionamento da web.
             </p>
             <p>
               Ordenar dados é uma subseção inteira dentro do estudo de ciência da computação, e existem muitos
@@ -185,6 +188,14 @@ export default function ComplexityPage() {
                 </div>
               </div>
             ))}
+            <div className="flex justify-center">
+              <Image 
+                src={image1}
+                alt="Big-O Chart"
+                quality={100}
+                priority
+              />
+            </div>
           </div>
         </section>
 
