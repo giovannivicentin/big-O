@@ -112,6 +112,7 @@ interface EditorPanelProps {
   onMount: (editor: editor.IStandaloneCodeEditor, monaco: any) => void;
   onValidate: (markers: editor.IMarker[]) => void;
   errorCount: number;
+  isMobile?: boolean;
 }
 
 function EditorPanel({
@@ -124,11 +125,11 @@ function EditorPanel({
   onValidate,
   errorCount,
   isMobile,
-}: EditorPanelProps & { isMobile?: boolean }) {
+}: EditorPanelProps) {
   return (
     <div
       style={isMobile ? undefined : { width: `${width}%` }}
-      className={`${isMobile ? "w-full h-[50vh]" : "h-full"} flex flex-col`}
+      className={`${isMobile ? "w-full" : ""} flex flex-col`}
     >
       <div className="px-2 sm:px-4 min-h-8 text-xs font-mono border-b flex items-center justify-between">
         <span className="text-muted-foreground text-xs sm:text-sm">
@@ -140,7 +141,13 @@ function EditorPanel({
           </Badge>
         )}
       </div>
-      <div className="flex-1 min-h-[300px]">
+
+      {/* Fixed-height editor area with its own scroll */}
+      <div
+        className={`${
+          isMobile ? "h-[75dvh]" : "h-[85dvh]"
+        } min-h-[300px] overflow-hidden`}
+      >
         <Editor
           height="100%"
           width="100%"
@@ -151,7 +158,7 @@ function EditorPanel({
           onMount={onMount}
           onValidate={onValidate}
           options={{
-            fontSize: isMobile ? 12 : 14,
+            fontSize: 14,
             minimap: { enabled: false },
             automaticLayout: true,
             tabSize: 2,
@@ -189,6 +196,7 @@ interface AnalysisPanelProps {
   width: number;
   analysis: Analysis | null;
   isAnalyzing: boolean;
+  isMobile?: boolean;
 }
 
 function AnalysisPanel({
@@ -196,7 +204,7 @@ function AnalysisPanel({
   analysis,
   isAnalyzing,
   isMobile,
-}: AnalysisPanelProps & { isMobile?: boolean }) {
+}: AnalysisPanelProps) {
   const getComplexityColor = (complexity: string) => {
     switch (complexity) {
       case "O(1)":
@@ -221,9 +229,7 @@ function AnalysisPanel({
   return (
     <div
       style={isMobile ? undefined : { width: `${width}%` }}
-      className={`${
-        isMobile ? "w-full h-[50vh]" : "h-full"
-      } p-3 sm:p-6 overflow-y-auto`}
+      className={`${isMobile ? "w-full" : ""} p-3 sm:p-6`}
     >
       {!analysis && !isAnalyzing && (
         <div className="flex items-center justify-center h-full min-h-[200px] text-center">
@@ -402,18 +408,17 @@ export default function BigOAnalyzer() {
   };
 
   const handleEditorMount = (
-    editor: editor.IStandaloneCodeEditor,
+    editorInstance: editor.IStandaloneCodeEditor,
     monaco: any
   ): void => {
-    editorRef.current = editor;
+    editorRef.current = editorInstance;
     monacoRef.current = monaco;
   };
 
   const handleValidate = (markers: editor.IMarker[]): void => {
-    // For JavaScript, use Monaco's built-in validation
     if (language === "javascript") {
       const errors: SyntaxError[] = markers
-        .filter((marker) => marker.severity === 8) // 8 = Error severity
+        .filter((marker) => marker.severity === 8)
         .map((marker) => ({
           message: marker.message,
           startLineNumber: marker.startLineNumber,
@@ -423,10 +428,7 @@ export default function BigOAnalyzer() {
           severity: "error",
         }));
       setSyntaxErrors(errors);
-    }
-    // For Python and Java, onValidate will be called after we set custom markers
-    // So we merge Monaco's validation with our custom validation
-    else {
+    } else {
       const monacoErrors: SyntaxError[] = markers
         .filter((marker) => marker.severity === 8)
         .map((marker) => ({
@@ -438,7 +440,6 @@ export default function BigOAnalyzer() {
           severity: "error",
         }));
 
-      // Get custom validation errors
       const customErrors = SyntaxValidator.validate(code, language);
       const customErrorsMapped: SyntaxError[] = customErrors.map((error) => ({
         message: error.message,
@@ -449,7 +450,6 @@ export default function BigOAnalyzer() {
         severity: "error",
       }));
 
-      // Combine and deduplicate
       const errorMap = new Map<string, SyntaxError>();
       [...monacoErrors, ...customErrorsMapped].forEach((error) => {
         const key = `${error.startLineNumber}-${error.message}`;
@@ -464,18 +464,14 @@ export default function BigOAnalyzer() {
 
   // Run custom validation and set Monaco markers for Python and Java only
   useEffect(() => {
-    // Skip for JavaScript - it uses Monaco's built-in validation
     if (language === "javascript") return;
-
     if (!editorRef.current || !monacoRef.current) return;
 
     const model = editorRef.current.getModel();
     if (!model) return;
 
-    // Get custom validation errors for Python and Java
     const customErrors = SyntaxValidator.validate(code, language);
 
-    // Convert to Monaco markers format
     const markers: editor.IMarkerData[] = customErrors.map((error) => ({
       startLineNumber: error.startLineNumber,
       startColumn: error.startColumn,
@@ -485,7 +481,6 @@ export default function BigOAnalyzer() {
       severity: monacoRef.current.MarkerSeverity.Error,
     }));
 
-    // Set markers in Monaco editor (this shows red squiggly lines inline)
     monacoRef.current.editor.setModelMarkers(
       model,
       "custom-validator",
@@ -506,7 +501,7 @@ export default function BigOAnalyzer() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <div className="border-b bg-card p-3 sm:p-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -563,7 +558,7 @@ export default function BigOAnalyzer() {
       </div>
 
       <div
-        className={`flex-1 ${isMobile ? "flex-col" : "flex"} relative`}
+        className={`${isMobile ? "flex flex-col" : "flex"} relative w-full`}
         ref={containerRef}
       >
         <EditorPanel
