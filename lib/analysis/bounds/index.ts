@@ -73,15 +73,23 @@ export class BoundsAnalyzer {
       codeLower.includes("partition");
 
     // determine recursion type
+    // Order matters: check divide-conquer before exponential
     let type: RecursionInfo["type"] = "none";
     if (maxCallCount > 0) {
-      if (maxCallCount >= 2) {
-        type = "exponential";
-      } else if (hasDivision) {
+      // Divide-and-conquer: multiple recursive calls WITH division (merge sort, quick sort)
+      if (maxCallCount >= 2 && hasDivision) {
         type = "divide-conquer";
-      } else if (this.detectBinarySearch(code)) {
+      }
+      // Exponential: multiple recursive calls WITHOUT division (fibonacci)
+      else if (maxCallCount >= 2) {
+        type = "exponential";
+      }
+      // Logarithmic: single recursive call with division (binary search recursive)
+      else if (hasDivision || this.detectBinarySearch(code)) {
         type = "logarithmic";
-      } else {
+      }
+      // Linear: single recursive call without division
+      else {
         type = "linear";
       }
     }
