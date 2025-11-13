@@ -53,7 +53,7 @@ const documentationPages = [
 ];
 
 const evaluationPage = {
-  title: "Big O Analyzer",
+  title: "Analisador Big O",
   url: "/big-o-analyzer",
   icon: Play,
   description: "Avaliação com abas por linguagem",
@@ -84,9 +84,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <ChartSpline className="size-4" />
                 </div>
                 <div className="flex flex-col leading-none">
-                  <span className="font-semibold text-sm">Big O Analyzer</span>
+                  <span className="font-semibold text-sm">
+                    Analisador Big O
+                  </span>
                   <span className="text-xs text-muted-foreground">
-                    TCC Project
+                    Descubra a complexidade
                   </span>
                 </div>
               </Link>
