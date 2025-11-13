@@ -1,6 +1,6 @@
 ## Big‑O Analyzer — Architecture and Data Flow
 
-This document explains how the Big‑O Analyzer page (`app/big-o-analyzer/page.tsx`) interacts with the analysis pipeline under `lib/analysis`. It covers the UI flow, the analysis stages, key modules, data contracts, and how to extend the system.
+This document explains how the Big O Analyzer page (`app/big-o-analyzer/page.tsx`) interacts with the analysis pipeline under `lib/analysis`. It covers the UI flow, the analysis stages, key modules, data contracts, and how to extend the system.
 
 ### High‑Level Overview
 
