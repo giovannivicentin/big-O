@@ -4,6 +4,7 @@ import type React from "react";
 
 import { useState, useRef, useEffect } from "react";
 import { Editor } from "@monaco-editor/react";
+import type { editor } from "monaco-editor";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
@@ -18,6 +19,7 @@ import { Play, Settings, GripVertical } from "lucide-react";
 import type { Language, Analysis } from "../../lib/types";
 import { COMPLEXITY_LEVELS } from "../../lib/constants";
 import { AnalysisPipeline } from "../../lib/analysis/pipeline";
+import { SyntaxValidator } from "../../lib/validation/syntax-validator";
 
 const LANGUAGES: Array<{ value: Language; label: string }> = [
   { value: "javascript", label: "JavaScript" },
@@ -68,11 +70,11 @@ public class QuickSort {
             quickSort(arr, pi + 1, high);
         }
     }
-    
+
     private static int partition(int[] arr, int low, int high) {
         int pivot = arr[high];
         int i = low - 1;
-        
+
         for (int j = low; j < high; j++) {
             if (arr[j] < pivot) {
                 i++;
@@ -81,15 +83,24 @@ public class QuickSort {
                 arr[j] = temp;
             }
         }
-        
+
         int temp = arr[i + 1];
         arr[i + 1] = arr[high];
         arr[high] = temp;
-        
+
         return i + 1;
     }
 }`,
 };
+
+interface SyntaxError {
+  message: string;
+  startLineNumber: number;
+  startColumn: number;
+  endLineNumber: number;
+  endColumn: number;
+  severity: string;
+}
 
 interface EditorPanelProps {
   width: number;
@@ -97,6 +108,9 @@ interface EditorPanelProps {
   theme: string;
   code: string;
   onCodeChange: (value: string) => void;
+  onMount: (editor: editor.IStandaloneCodeEditor, monaco: any) => void;
+  onValidate: (markers: editor.IMarker[]) => void;
+  errorCount: number;
 }
 
 function EditorPanel({
@@ -105,10 +119,20 @@ function EditorPanel({
   theme,
   code,
   onCodeChange,
+  onMount,
+  onValidate,
+  errorCount,
 }: EditorPanelProps) {
   return (
     <div style={{ width: `${width}%` }} className="h-full flex flex-col">
-      <div className="px-4 py-2 text-xs font-mono border-b">{language}</div>
+      <div className="px-4 py-2 text-xs font-mono border-b flex items-center justify-between">
+        <span>{language}</span>
+        {errorCount > 0 && (
+          <Badge variant="destructive" className="text-xs">
+            {errorCount} Error{errorCount !== 1 ? "s" : ""}
+          </Badge>
+        )}
+      </div>
       <div className="flex-1">
         <Editor
           height="100%"
@@ -117,6 +141,8 @@ function EditorPanel({
           theme={theme}
           value={code}
           onChange={(v) => onCodeChange(v ?? "")}
+          onMount={onMount}
+          onValidate={onValidate}
           options={{
             fontSize: 14,
             minimap: { enabled: false },
@@ -188,8 +214,8 @@ function AnalysisPanel({ width, analysis, isAnalyzing }: AnalysisPanelProps) {
             <div className="text-6xl mb-4">🔍</div>
             <h3 className="text-lg font-semibold mb-2">Ready to Analyze</h3>
             <p className="text-muted-foreground">
-              Write your algorithm and click &quot;Analyze&quot; to see its
-              Big O complexity
+              Write your algorithm and click &quot;Analyze&quot; to see its Big
+              O complexity
             </p>
           </div>
         </div>
@@ -290,10 +316,13 @@ export default function BigOAnalyzer() {
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
   const [editorWidth, setEditorWidth] = useState<number>(60);
   const [isResizing, setIsResizing] = useState<boolean>(false);
+  const [syntaxErrors, setSyntaxErrors] = useState<SyntaxError[]>([]);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number | null>(null);
   const pipelineRef = useRef<AnalysisPipeline>(new AnalysisPipeline());
+  const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null);
+  const monacoRef = useRef<any>(null);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -336,7 +365,100 @@ export default function BigOAnalyzer() {
     setLanguage(newLanguage);
     setCode(DEFAULT_CODE[newLanguage]);
     setAnalysis(null);
+    setSyntaxErrors([]);
   };
+
+  const handleEditorMount = (
+    editor: editor.IStandaloneCodeEditor,
+    monaco: any
+  ): void => {
+    editorRef.current = editor;
+    monacoRef.current = monaco;
+  };
+
+  const handleValidate = (markers: editor.IMarker[]): void => {
+    // For JavaScript, use Monaco's built-in validation
+    if (language === "javascript") {
+      const errors: SyntaxError[] = markers
+        .filter((marker) => marker.severity === 8) // 8 = Error severity
+        .map((marker) => ({
+          message: marker.message,
+          startLineNumber: marker.startLineNumber,
+          startColumn: marker.startColumn,
+          endLineNumber: marker.endLineNumber,
+          endColumn: marker.endColumn,
+          severity: "error",
+        }));
+      setSyntaxErrors(errors);
+    }
+    // For Python and Java, onValidate will be called after we set custom markers
+    // So we merge Monaco's validation with our custom validation
+    else {
+      const monacoErrors: SyntaxError[] = markers
+        .filter((marker) => marker.severity === 8)
+        .map((marker) => ({
+          message: marker.message,
+          startLineNumber: marker.startLineNumber,
+          startColumn: marker.startColumn,
+          endLineNumber: marker.endLineNumber,
+          endColumn: marker.endColumn,
+          severity: "error",
+        }));
+
+      // Get custom validation errors
+      const customErrors = SyntaxValidator.validate(code, language);
+      const customErrorsMapped: SyntaxError[] = customErrors.map((error) => ({
+        message: error.message,
+        startLineNumber: error.startLineNumber,
+        startColumn: error.startColumn,
+        endLineNumber: error.endLineNumber,
+        endColumn: error.endColumn,
+        severity: "error",
+      }));
+
+      // Combine and deduplicate
+      const errorMap = new Map<string, SyntaxError>();
+      [...monacoErrors, ...customErrorsMapped].forEach((error) => {
+        const key = `${error.startLineNumber}-${error.message}`;
+        if (!errorMap.has(key)) {
+          errorMap.set(key, error);
+        }
+      });
+
+      setSyntaxErrors(Array.from(errorMap.values()));
+    }
+  };
+
+  // Run custom validation and set Monaco markers for Python and Java only
+  useEffect(() => {
+    // Skip for JavaScript - it uses Monaco's built-in validation
+    if (language === "javascript") return;
+
+    if (!editorRef.current || !monacoRef.current) return;
+
+    const model = editorRef.current.getModel();
+    if (!model) return;
+
+    // Get custom validation errors for Python and Java
+    const customErrors = SyntaxValidator.validate(code, language);
+
+    // Convert to Monaco markers format
+    const markers: editor.IMarkerData[] = customErrors.map((error) => ({
+      startLineNumber: error.startLineNumber,
+      startColumn: error.startColumn,
+      endLineNumber: error.endLineNumber,
+      endColumn: error.endColumn,
+      message: error.message,
+      severity: monacoRef.current.MarkerSeverity.Error,
+    }));
+
+    // Set markers in Monaco editor (this shows red squiggly lines inline)
+    monacoRef.current.editor.setModelMarkers(
+      model,
+      "custom-validator",
+      markers
+    );
+  }, [code, language]);
 
   const analyzeCode = async (): Promise<void> => {
     setIsAnalyzing(true);
@@ -388,7 +510,17 @@ export default function BigOAnalyzer() {
                 ))}
               </SelectContent>
             </Select>
-            <Button onClick={analyzeCode} disabled={isAnalyzing}>
+            <Button
+              onClick={analyzeCode}
+              disabled={isAnalyzing || syntaxErrors.length > 0}
+              title={
+                syntaxErrors.length > 0
+                  ? `Fix ${syntaxErrors.length} syntax error${
+                      syntaxErrors.length !== 1 ? "s" : ""
+                    } before analyzing`
+                  : ""
+              }
+            >
               <Play className="h-4 w-4 mr-2" />
               {isAnalyzing ? "Analyzing..." : "Analyze"}
             </Button>
@@ -403,6 +535,9 @@ export default function BigOAnalyzer() {
           theme={theme}
           code={code}
           onCodeChange={setCode}
+          onMount={handleEditorMount}
+          onValidate={handleValidate}
+          errorCount={syntaxErrors.length}
         />
         <Resizer isResizing={isResizing} onMouseDown={handleMouseDown} />
         <AnalysisPanel
