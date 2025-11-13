@@ -32,15 +32,15 @@ export class ComplexityEvaluator {
       return "O(n log n)";
     }
 
-    if (bounds.maxLoopDepth === 1 || bounds.recursion.type === "linear") {
-      return "O(n)";
-    }
-
     if (
       bounds.recursion.type === "logarithmic" ||
       this.detectBinarySearch(code)
     ) {
       return "O(log n)";
+    }
+
+    if (bounds.maxLoopDepth === 1 || bounds.recursion.type === "linear") {
+      return "O(n)";
     }
 
     return "O(1)";
