@@ -125,8 +125,8 @@ function EditorPanel({
 }: EditorPanelProps) {
   return (
     <div style={{ width: `${width}%` }} className="h-full flex flex-col">
-      <div className="px-4 py-2 text-xs font-mono border-b flex items-center justify-between">
-        <span>{language}</span>
+      <div className="px-4  min-h-8 text-xs font-mono border-b flex items-center justify-between">
+        <span className="text-muted-foreground text-sm">{language}</span>
         {errorCount > 0 && (
           <Badge variant="destructive" className="text-xs">
             {errorCount} Error{errorCount !== 1 ? "s" : ""}
