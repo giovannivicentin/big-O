@@ -20,6 +20,7 @@ import type { Language, Analysis } from "../../lib/types";
 import { COMPLEXITY_LEVELS } from "../../lib/constants";
 import { AnalysisPipeline } from "../../lib/analysis/pipeline";
 import { SyntaxValidator } from "../../lib/validation/syntax-validator";
+import { useIsMobile } from "../../hooks/use-mobile";
 
 const LANGUAGES: Array<{ value: Language; label: string }> = [
   { value: "javascript", label: "JavaScript" },
@@ -122,18 +123,24 @@ function EditorPanel({
   onMount,
   onValidate,
   errorCount,
-}: EditorPanelProps) {
+  isMobile,
+}: EditorPanelProps & { isMobile?: boolean }) {
   return (
-    <div style={{ width: `${width}%` }} className="h-full flex flex-col">
-      <div className="px-4  min-h-8 text-xs font-mono border-b flex items-center justify-between">
-        <span className="text-muted-foreground text-sm">{language}</span>
+    <div
+      style={isMobile ? undefined : { width: `${width}%` }}
+      className={`${isMobile ? "w-full h-[50vh]" : "h-full"} flex flex-col`}
+    >
+      <div className="px-2 sm:px-4 min-h-8 text-xs font-mono border-b flex items-center justify-between">
+        <span className="text-muted-foreground text-xs sm:text-sm">
+          {language}
+        </span>
         {errorCount > 0 && (
           <Badge variant="destructive" className="text-xs">
             {errorCount} Error{errorCount !== 1 ? "s" : ""}
           </Badge>
         )}
       </div>
-      <div className="flex-1">
+      <div className="flex-1 min-h-[300px]">
         <Editor
           height="100%"
           width="100%"
@@ -144,7 +151,7 @@ function EditorPanel({
           onMount={onMount}
           onValidate={onValidate}
           options={{
-            fontSize: 14,
+            fontSize: isMobile ? 12 : 14,
             minimap: { enabled: false },
             automaticLayout: true,
             tabSize: 2,
@@ -184,7 +191,12 @@ interface AnalysisPanelProps {
   isAnalyzing: boolean;
 }
 
-function AnalysisPanel({ width, analysis, isAnalyzing }: AnalysisPanelProps) {
+function AnalysisPanel({
+  width,
+  analysis,
+  isAnalyzing,
+  isMobile,
+}: AnalysisPanelProps & { isMobile?: boolean }) {
   const getComplexityColor = (complexity: string) => {
     switch (complexity) {
       case "O(1)":
@@ -207,13 +219,20 @@ function AnalysisPanel({ width, analysis, isAnalyzing }: AnalysisPanelProps) {
   };
 
   return (
-    <div style={{ width: `${width}%` }} className="p-6 overflow-y-auto">
+    <div
+      style={isMobile ? undefined : { width: `${width}%` }}
+      className={`${
+        isMobile ? "w-full h-[50vh]" : "h-full"
+      } p-3 sm:p-6 overflow-y-auto`}
+    >
       {!analysis && !isAnalyzing && (
-        <div className="flex items-center justify-center h-full text-center">
+        <div className="flex items-center justify-center h-full min-h-[200px] text-center">
           <div>
-            <div className="text-6xl mb-4">🔍</div>
-            <h3 className="text-lg font-semibold mb-2">Ready to Analyze</h3>
-            <p className="text-muted-foreground">
+            <div className="text-4xl sm:text-6xl mb-4">🔍</div>
+            <h3 className="text-base sm:text-lg font-semibold mb-2">
+              Ready to Analyze
+            </h3>
+            <p className="text-sm sm:text-base text-muted-foreground px-4">
               Write your algorithm and click &quot;Analyze&quot; to see its Big
               O complexity
             </p>
@@ -222,24 +241,28 @@ function AnalysisPanel({ width, analysis, isAnalyzing }: AnalysisPanelProps) {
       )}
 
       {isAnalyzing && (
-        <div className="flex items-center justify-center h-full">
+        <div className="flex items-center justify-center h-full min-h-[200px]">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-muted-foreground">Analyzing your code...</p>
+            <div className="animate-spin rounded-full h-10 w-10 sm:h-12 sm:w-12 border-b-2 border-primary mx-auto mb-4"></div>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              Analyzing your code...
+            </p>
           </div>
         </div>
       )}
 
       {analysis && (
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Worst-Case Complexity</CardTitle>
+              <CardTitle className="text-base sm:text-lg">
+                Worst-Case Complexity
+              </CardTitle>
             </CardHeader>
-            <CardContent className="flex items-center justify-center py-8">
+            <CardContent className="flex items-center justify-center py-4 sm:py-8">
               <Badge
                 variant="secondary"
-                className={`text-4xl px-8 py-4 ${getComplexityColor(
+                className={`text-2xl sm:text-4xl px-4 sm:px-8 py-2 sm:py-4 ${getComplexityColor(
                   analysis.complexity
                 )} text-white`}
               >
@@ -250,23 +273,30 @@ function AnalysisPanel({ width, analysis, isAnalyzing }: AnalysisPanelProps) {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Explanation</CardTitle>
+              <CardTitle className="text-base sm:text-lg">
+                Explanation
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm leading-relaxed">{analysis.explanation}</p>
+              <p className="text-xs sm:text-sm leading-relaxed">
+                {analysis.explanation}
+              </p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">
+              <CardTitle className="text-base sm:text-lg">
                 Optimization Suggestions
               </CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-2">
                 {analysis.suggestions.map((suggestion, index) => (
-                  <li key={index} className="text-sm flex items-start gap-2">
+                  <li
+                    key={index}
+                    className="text-xs sm:text-sm flex items-start gap-2"
+                  >
                     <span className="text-primary mt-1">•</span>
                     <span>{suggestion}</span>
                   </li>
@@ -277,24 +307,26 @@ function AnalysisPanel({ width, analysis, isAnalyzing }: AnalysisPanelProps) {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Complexity Reference</CardTitle>
+              <CardTitle className="text-base sm:text-lg">
+                Complexity Reference
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3">
                 {COMPLEXITY_LEVELS.map((complexity) => (
                   <div
                     key={complexity.value}
-                    className="flex items-center gap-3"
+                    className="flex items-center gap-2 sm:gap-3"
                   >
                     <div
-                      className={`w-4 h-4 ${getComplexityColor(
+                      className={`w-3 h-3 sm:w-4 sm:h-4 ${getComplexityColor(
                         complexity.value
                       )} rounded`}
                     ></div>
-                    <span className="text-sm font-medium">
+                    <span className="text-xs sm:text-sm font-medium">
                       {complexity.value}
                     </span>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs text-muted-foreground hidden sm:inline">
                       {complexity.label}
                     </span>
                   </div>
@@ -309,6 +341,7 @@ function AnalysisPanel({ width, analysis, isAnalyzing }: AnalysisPanelProps) {
 }
 
 export default function BigOAnalyzer() {
+  const isMobile = useIsMobile();
   const [language, setLanguage] = useState<Language>("javascript");
   const [theme, setTheme] = useState<string>("vs-dark");
   const [code, setCode] = useState<string>(DEFAULT_CODE.javascript);
@@ -474,19 +507,19 @@ export default function BigOAnalyzer() {
 
   return (
     <div className="h-screen flex flex-col bg-background">
-      <div className="border-b bg-card p-4">
-        <div className="flex items-center justify-between">
+      <div className="border-b bg-card p-3 sm:p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold">Analisador Big O</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-xl sm:text-2xl font-bold">Analisador Big O</h1>
+            <p className="text-xs sm:text-sm text-muted-foreground">
               Descubra a complexidade de seus algoritmos
             </p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-4">
             <div className="flex items-center gap-2">
-              <Settings className="h-4 w-4" />
+              <Settings className="h-4 w-4 hidden sm:block" />
               <Select value={language} onValueChange={handleLanguageChange}>
-                <SelectTrigger className="w-32">
+                <SelectTrigger className="w-full sm:w-32">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -499,7 +532,7 @@ export default function BigOAnalyzer() {
               </Select>
             </div>
             <Select value={theme} onValueChange={setTheme}>
-              <SelectTrigger className="w-40">
+              <SelectTrigger className="w-full sm:w-40">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -520,6 +553,7 @@ export default function BigOAnalyzer() {
                     } before analyzing`
                   : ""
               }
+              className="w-full sm:w-auto"
             >
               <Play className="h-4 w-4 mr-2" />
               {isAnalyzing ? "Analyzing..." : "Analyze"}
@@ -528,7 +562,10 @@ export default function BigOAnalyzer() {
         </div>
       </div>
 
-      <div className="flex-1 flex relative" ref={containerRef}>
+      <div
+        className={`flex-1 ${isMobile ? "flex-col" : "flex"} relative`}
+        ref={containerRef}
+      >
         <EditorPanel
           width={editorWidth}
           language={language}
@@ -538,12 +575,16 @@ export default function BigOAnalyzer() {
           onMount={handleEditorMount}
           onValidate={handleValidate}
           errorCount={syntaxErrors.length}
+          isMobile={isMobile}
         />
-        <Resizer isResizing={isResizing} onMouseDown={handleMouseDown} />
+        {!isMobile && (
+          <Resizer isResizing={isResizing} onMouseDown={handleMouseDown} />
+        )}
         <AnalysisPanel
           width={100 - editorWidth}
           analysis={analysis}
           isAnalyzing={isAnalyzing}
+          isMobile={isMobile}
         />
       </div>
     </div>
