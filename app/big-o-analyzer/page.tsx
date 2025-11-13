@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Play, Settings, GripVertical } from "lucide-react";
+import { Play, Settings, GripVertical, Sparkles } from "lucide-react";
 import type { Language, Analysis } from "../../lib/types";
 import { COMPLEXITY_LEVELS } from "../../lib/constants";
 import { AnalysisPipeline } from "../../lib/analysis/pipeline";
@@ -548,10 +548,13 @@ export default function BigOAnalyzer() {
                     } before analyzing`
                   : ""
               }
-              className="w-full sm:w-auto"
+              className="relative rounded-md px-8 py-4 overflow-hidden group bg-primary text-white hover:bg-gradient-to-r hover:from-primary hover:to-primary/80 hover:ring-2 hover:ring-offset-2 hover:ring-primary/50 transition-all ease-out duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:ring-0 disabled:hover:bg-primary w-full sm:w-48 inline-flex items-center justify-center whitespace-nowrap text-sm font-medium disabled:pointer-events-none"
             >
-              <Play className="h-4 w-4 mr-2" />
-              {isAnalyzing ? "Analyzing..." : "Analyze"}
+              <span className="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white  opacity-10 rotate-12 group-hover:-translate-x-40 ease disabled:group-hover:translate-x-12"></span>
+              <span className="relative inline-flex items-center justify-center gap-2">
+                <Sparkles className="h-4 w-4" />
+                {isAnalyzing ? "Analisando..." : "Analisar"}
+              </span>
             </Button>
           </div>
         </div>
