@@ -1,6 +1,6 @@
 ## Big-O Analyzer — Arquitetura e Fluxo de Dados
 
-Este documento explica como a página Big-O Analyzer (`app/big-o-analyzer/page.tsx`) interage com o pipeline de análise em `lib/analysis`. Ele cobre o fluxo da UI, as etapas de análise, módulos principais, contratos de dados e como estender o sistema.
+Este documento explica como a página Big O Analyzer (`app/big-o-analyzer/page.tsx`) interage com o pipeline de análise em `lib/analysis`. Ele cobre o fluxo da UI, as etapas de análise, módulos principais, contratos de dados e como estender o sistema.
 
 ### Visão Geral de Alto Nível
 
