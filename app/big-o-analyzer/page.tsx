@@ -477,9 +477,9 @@ export default function BigOAnalyzer() {
       <div className="border-b bg-card p-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold">Big-O Analyzer</h1>
+            <h1 className="text-2xl font-bold">Analisador Big O</h1>
             <p className="text-muted-foreground">
-              Static code analysis for algorithm complexity
+              Descubra a complexidade de seus algoritmos
             </p>
           </div>
           <div className="flex items-center gap-4">
