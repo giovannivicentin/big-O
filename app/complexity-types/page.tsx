@@ -7,8 +7,9 @@ export default function ComplexityPage() {
       name: "O(1)",
       title: "Tempo Constante",
       rating: "Excelente",
-      color: "text-green-600",
-      bgColor: "bg-green-50 border-green-200",
+      color: "text-green-600 dark:text-green-300",
+      bgColor:
+        "bg-green-50 border-green-200 dark:bg-green-900/30 dark:border-green-600",
       description:
         "O algoritmo executa sempre na mesma quantidade de tempo, independentemente do tamanho da entrada. Isso significa que ele não depende do número de elementos processados. Exemplos incluem acessar um índice específico em um array ou realizar uma operação simples.",
       examples: [
@@ -21,8 +22,9 @@ export default function ComplexityPage() {
       name: "O(log n)",
       title: "Tempo Logarítmico",
       rating: "Excelente",
-      color: "text-blue-600",
-      bgColor: "bg-blue-50 border-blue-200",
+      color: "text-blue-600 dark:text-blue-300",
+      bgColor:
+        "bg-blue-50 border-blue-200 dark:bg-blue-900/30 dark:border-blue-600",
       description:
         "O tempo de execução cresce de forma logarítmica em relação ao tamanho da entrada. A cada etapa, o tamanho do problema é reduzido pela metade. Esse tipo de complexidade é altamente eficiente para grandes volumes de dados.",
       examples: [
@@ -35,8 +37,9 @@ export default function ComplexityPage() {
       name: "O(n)",
       title: "Tempo Linear",
       rating: "Bom",
-      color: "text-yellow-600",
-      bgColor: "bg-yellow-50 border-yellow-200",
+      color: "text-yellow-600 dark:text-yellow-300",
+      bgColor:
+        "bg-yellow-50 border-yellow-200 dark:bg-yellow-900/30 dark:border-yellow-600",
       description:
         "O tempo de execução cresce de forma proporcional ao tamanho da entrada. Normalmente, cada elemento é processado uma vez. É uma complexidade comum e previsível, adequada para a maioria dos casos práticos.",
       examples: [
@@ -49,8 +52,9 @@ export default function ComplexityPage() {
       name: "O(n log n)",
       title: "Tempo Linearítmico",
       rating: "Bom",
-      color: "text-orange-600",
-      bgColor: "bg-orange-50 border-orange-200",
+      color: "text-orange-600 dark:text-orange-300",
+      bgColor:
+        "bg-orange-50 border-orange-200 dark:bg-orange-900/30 dark:border-orange-600",
       description:
         "Combina o comportamento linear e logarítmico. É comum em algoritmos eficientes que usam a técnica de dividir e conquistar (divide and conquer), como os de ordenação mais rápidos.",
       examples: ["Merge sort", "Heap sort", "Quick sort (média)"],
@@ -59,8 +63,9 @@ export default function ComplexityPage() {
       name: "O(n²)",
       title: "Tempo Quadrático",
       rating: "Regular",
-      color: "text-orange-700",
-      bgColor: "bg-orange-100 border-orange-300",
+      color: "text-orange-700 dark:text-orange-400",
+      bgColor:
+        "bg-orange-100 border-orange-300 dark:bg-orange-950/30 dark:border-orange-700",
       description:
         "O tempo de execução cresce quadraticamente em relação ao tamanho da entrada. Isso geralmente ocorre quando há laços aninhados (loop dentro de outro loop), onde cada elemento é comparado com todos os outros.",
       examples: ["Bubble sort", "Selection sort", "Loops aninhados"],
@@ -69,8 +74,9 @@ export default function ComplexityPage() {
       name: "O(2ⁿ)",
       title: "Tempo Exponencial",
       rating: "Ruim",
-      color: "text-red-600",
-      bgColor: "bg-red-50 border-red-200",
+      color: "text-red-600 dark:text-red-300",
+      bgColor:
+        "bg-red-50 border-red-200 dark:bg-red-900/30 dark:border-red-600",
       description:
         "O tempo de execução dobra a cada novo elemento adicionado na entrada. Esse tipo de algoritmo se torna inviável rapidamente, mesmo para tamanhos de entrada moderados. Geralmente aparece em problemas recursivos que exploram todas as combinações possíveis.",
       examples: [
@@ -83,8 +89,9 @@ export default function ComplexityPage() {
       name: "O(n!)",
       title: "Tempo Fatorial",
       rating: "Ruim",
-      color: "text-red-700",
-      bgColor: "bg-red-100 border-red-300",
+      color: "text-red-700 dark:text-red-400",
+      bgColor:
+        "bg-red-100 border-red-300 dark:bg-red-950/30 dark:border-red-700",
       description:
         "O tempo de execução cresce de forma fatorial conforme o tamanho da entrada aumenta. Esse tipo de algoritmo é extremamente lento e só deve ser usado para conjuntos muito pequenos. Ele considera todas as permutações possíveis.",
       examples: [
