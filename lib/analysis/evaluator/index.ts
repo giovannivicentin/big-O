@@ -18,7 +18,7 @@ export class ComplexityEvaluator {
     }
 
     if (bounds.recursion.type === "exponential") {
-      return "O(2^n)";
+      return "O(2ⁿ)";
     }
 
     if (bounds.maxLoopDepth >= 2) {
@@ -32,15 +32,15 @@ export class ComplexityEvaluator {
       return "O(n log n)";
     }
 
-    if (bounds.maxLoopDepth === 1 || bounds.recursion.type === "linear") {
-      return "O(n)";
-    }
-
     if (
       bounds.recursion.type === "logarithmic" ||
       this.detectBinarySearch(code)
     ) {
       return "O(log n)";
+    }
+
+    if (bounds.maxLoopDepth === 1 || bounds.recursion.type === "linear") {
+      return "O(n)";
     }
 
     return "O(1)";
@@ -68,14 +68,22 @@ export class ComplexityEvaluator {
 
   private detectBinarySearch(code: string): boolean {
     const codeLower = code.toLowerCase();
-    return (
-      ((codeLower.includes("left") &&
-        codeLower.includes("right") &&
-        codeLower.includes("mid")) ||
-        (codeLower.includes("low") &&
-          codeLower.includes("high") &&
-          codeLower.includes("mid"))) &&
-      (codeLower.includes("while") || codeLower.includes("if"))
-    );
+
+    const hasLeftRight =
+      (codeLower.includes("left") && codeLower.includes("right")) ||
+      (codeLower.includes("low") && codeLower.includes("high"));
+    const hasMid = codeLower.includes("mid");
+    const hasLoop = codeLower.includes("while") || codeLower.includes("for");
+    const hasTarget =
+      codeLower.includes("target") ||
+      codeLower.includes("key") ||
+      codeLower.includes("search") ||
+      codeLower.includes("find");
+
+    if (codeLower.includes("merge") || codeLower.includes("sort")) {
+      return false;
+    }
+
+    return hasLeftRight && hasMid && hasLoop && hasTarget;
   }
 }
