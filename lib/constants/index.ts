@@ -95,7 +95,7 @@ export const LOOP_PATTERNS = {
     /\bfor\s+\(\s*const|let|var\s+\w+\s+of\s+/g, // for..of
     /\bfor\s+\(\s*const|let|var\s+\w+\s+in\s+/g, // for..in
   ],
-  python: [/\bfor\s+[^:]+?\s+in\s+/g, /\bwhile\s+/g],
+  python: [/\bfor\s+[^:]+?\s+in\s+/g, /\bwhile\s+/g], // Python while loops don't use parentheses
   java: [
     /\bfor\s*\(/g, // includes enhanced for
     /\bwhile\s*\(/g,
