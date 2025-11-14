@@ -4,6 +4,7 @@ import type {
   LoopInfo,
   RecursionInfo,
 } from "../../types";
+import { stripCommentsAndStrings } from "../../utils";
 
 export class BoundsAnalyzer {
   analyze(code: string, language: Language): BoundsAnalysis {
@@ -54,21 +55,25 @@ export class BoundsAnalyzer {
   }
 
   private detectRecursion(code: string, language: Language): RecursionInfo {
+    // Strip comments and strings before analysis to avoid false positives
+    const codeWithoutComments = stripCommentsAndStrings(code, language);
+
     const functionNames = this.extractFunctionNames(code, language);
     let maxCallCount = 0;
     let hasDivision = false;
 
     for (const funcName of functionNames) {
       const regex = new RegExp(`\\b${funcName}\\s*\\(`, "g");
-      const matches = code.match(regex);
+      const matches = codeWithoutComments.match(regex);
       const callCount = matches ? matches.length - 1 : 0;
       maxCallCount = Math.max(maxCallCount, callCount);
     }
 
-    const codeLower = code.toLowerCase();
+    const codeLower = codeWithoutComments.toLowerCase();
+    // Check for division operator (not comments, which are already stripped)
+    // Look for / that's not part of // (which shouldn't exist after stripping, but be safe)
     hasDivision =
-      codeLower.includes("/") ||
-      codeLower.includes("//") ||
+      /\/(?![\/\*])/.test(codeWithoutComments) ||
       codeLower.includes("mid") ||
       codeLower.includes("partition");
 
@@ -85,7 +90,7 @@ export class BoundsAnalyzer {
         type = "exponential";
       }
       // Logarithmic: single recursive call with division (binary search recursive)
-      else if (hasDivision || this.detectBinarySearch(code)) {
+      else if (hasDivision || this.detectBinarySearch(codeWithoutComments)) {
         type = "logarithmic";
       }
       // Linear: single recursive call without division
@@ -120,6 +125,8 @@ export class BoundsAnalyzer {
   }
 
   private detectBinarySearch(code: string): boolean {
+    // Note: This method receives code that may still have comments
+    // but it's only checking for keywords, so it should be fine
     const codeLower = code.toLowerCase();
     return (
       ((codeLower.includes("left") &&
