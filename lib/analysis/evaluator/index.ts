@@ -18,7 +18,7 @@ export class ComplexityEvaluator {
     }
 
     if (bounds.recursion.type === "exponential") {
-      return "O(2^n)";
+      return "O(2ⁿ)";
     }
 
     if (bounds.maxLoopDepth >= 2) {

@@ -217,7 +217,7 @@ function AnalysisPanel({
         return "bg-orange-400";
       case "O(n²)":
         return "bg-orange-600";
-      case "O(2^n)":
+      case "O(2ⁿ)":
         return "bg-red-500";
       case "O(n!)":
         return "bg-red-700";
