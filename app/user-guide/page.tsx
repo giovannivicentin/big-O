@@ -875,7 +875,7 @@ export default function UserGuide() {
                 Complexity Types
               </Link>
             </Button>
-            <Button asChild>
+            <Button asChild className="!text-white">
               <Link href="/complexity-types">
                 Continue to Complexity Types
                 <ArrowRight className="ml-2 h-4 w-4" />
