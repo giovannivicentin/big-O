@@ -2,7 +2,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowRight, Code, Languages, Sparkles, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  Code,
+  Languages,
+  Sparkles,
+  CheckCircle2,
+} from "lucide-react";
 
 export default function GettingStarted() {
   return (
@@ -14,7 +20,9 @@ export default function GettingStarted() {
             Getting Started with Big-O Analyzer
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Learn how to use the Big-O Analyzer to understand the time complexity of your algorithms. Get started in minutes with our step-by-step guide.
+            Learn how to use the Big-O Analyzer to understand the time
+            complexity of your algorithms. Get started in minutes with our
+            step-by-step guide.
           </p>
         </div>
       </header>
@@ -28,7 +36,10 @@ export default function GettingStarted() {
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
             <p>
-              The Big-O Analyzer is a powerful tool that automatically analyzes your source code and determines its time complexity. Whether you're learning algorithms, preparing for technical interviews, or optimizing your code, this tool provides instant feedback.
+              The Big-O Analyzer is a powerful tool that automatically analyzes
+              your source code and determines its time complexity. Whether
+              you're learning algorithms, preparing for technical interviews, or
+              optimizing your code, this tool provides instant feedback.
             </p>
             <div className="flex gap-4 mt-6">
               <Button asChild size="lg">
@@ -64,7 +75,9 @@ export default function GettingStarted() {
               </CardHeader>
               <CardContent>
                 <p className="text-base leading-relaxed text-foreground mb-4">
-                  Choose from one of the supported programming languages: JavaScript, Python, or Java. The analyzer will adapt its parsing and analysis based on your selection.
+                  Choose from one of the supported programming languages:
+                  JavaScript, Python, or Java. The analyzer will adapt its
+                  parsing and analysis based on your selection.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <Badge variant="secondary">JavaScript</Badge>
@@ -85,7 +98,9 @@ export default function GettingStarted() {
               </CardHeader>
               <CardContent>
                 <p className="text-base leading-relaxed text-foreground mb-4">
-                  Use the Monaco editor (the same editor used in VS Code) to write or paste your algorithm. The editor provides syntax highlighting, IntelliSense, and real-time syntax validation.
+                  Use the Monaco editor (the same editor used in VS Code) to
+                  write or paste your algorithm. The editor provides syntax
+                  highlighting, IntelliSense, and real-time syntax validation.
                 </p>
                 <div className="bg-muted p-4 rounded-lg font-mono text-sm">
                   <code className="text-foreground">
@@ -110,7 +125,9 @@ export default function GettingStarted() {
               </CardHeader>
               <CardContent>
                 <p className="text-base leading-relaxed text-foreground mb-4">
-                  The analyzer validates your code syntax in real-time. If there are any errors, they'll be highlighted in the editor. Fix all syntax errors before proceeding to analysis.
+                  The analyzer validates your code syntax in real-time. If there
+                  are any errors, they'll be highlighted in the editor. Fix all
+                  syntax errors before proceeding to analysis.
                 </p>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <CheckCircle2 className="h-4 w-4 text-green-500" />
@@ -130,12 +147,17 @@ export default function GettingStarted() {
               </CardHeader>
               <CardContent>
                 <p className="text-base leading-relaxed text-foreground mb-4">
-                  Once your code is error-free, click the "Analyze" button. The analyzer will process your code through multiple stages: parsing, normalization, control flow analysis, and complexity evaluation.
+                  Once your code is error-free, click the "Analyze" button. The
+                  analyzer will process your code through multiple stages:
+                  parsing, normalization, control flow analysis, and complexity
+                  evaluation.
                 </p>
                 <div className="bg-muted p-4 rounded-lg">
                   <div className="flex items-center gap-2 text-sm">
                     <Sparkles className="h-4 w-4 text-primary" />
-                    <span className="text-foreground">Analysis typically completes in milliseconds</span>
+                    <span className="text-foreground">
+                      Analysis typically completes in milliseconds
+                    </span>
                   </div>
                 </div>
               </CardContent>
@@ -156,13 +178,16 @@ export default function GettingStarted() {
                 </p>
                 <ul className="space-y-3 ml-6 list-disc">
                   <li className="text-base text-foreground">
-                    <strong>Worst-Case Complexity:</strong> The Big-O notation (e.g., O(n log n))
+                    <strong>Worst-Case Complexity:</strong> The Big-O notation
+                    (e.g., O(n log n))
                   </li>
                   <li className="text-base text-foreground">
-                    <strong>Explanation:</strong> A human-readable description of why your code has that complexity
+                    <strong>Explanation:</strong> A human-readable description
+                    of why your code has that complexity
                   </li>
                   <li className="text-base text-foreground">
-                    <strong>Optimization Suggestions:</strong> Actionable recommendations to improve performance
+                    <strong>Optimization Suggestions:</strong> Actionable
+                    recommendations to improve performance
                   </li>
                 </ul>
               </CardContent>
@@ -185,7 +210,8 @@ export default function GettingStarted() {
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Supports ES6+ features including arrow functions, async/await, and modern syntax. Works with Node.js-style code.
+                  Supports ES6+ features including arrow functions, async/await,
+                  and modern syntax. Works with Node.js-style code.
                 </p>
               </CardContent>
             </Card>
@@ -199,7 +225,8 @@ export default function GettingStarted() {
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Supports Python 3.x syntax including list comprehensions, generators, and standard library functions.
+                  Supports Python 3.x syntax including list comprehensions,
+                  generators, and standard library functions.
                 </p>
               </CardContent>
             </Card>
@@ -213,7 +240,8 @@ export default function GettingStarted() {
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Supports Java 8+ features including lambda expressions, streams, and standard Collections API.
+                  Supports Java 8+ features including lambda expressions,
+                  streams, and standard Collections API.
                 </p>
               </CardContent>
             </Card>
@@ -235,7 +263,10 @@ export default function GettingStarted() {
               </CardHeader>
               <CardContent>
                 <p className="text-base leading-relaxed text-foreground">
-                  For best results, provide complete, runnable functions rather than code snippets. The analyzer works best with well-structured code that includes function definitions, loops, and control structures.
+                  For best results, provide complete, runnable functions rather
+                  than code snippets. The analyzer works best with
+                  well-structured code that includes function definitions,
+                  loops, and control structures.
                 </p>
               </CardContent>
             </Card>
@@ -249,7 +280,12 @@ export default function GettingStarted() {
               </CardHeader>
               <CardContent>
                 <p className="text-base leading-relaxed text-foreground">
-                  While not required, using descriptive variable names (like <code className="bg-muted px-1 rounded">left</code>, <code className="bg-muted px-1 rounded">right</code>, <code className="bg-muted px-1 rounded">mid</code> for binary search) helps the analyzer recognize common algorithm patterns.
+                  While not required, using descriptive variable names (like{" "}
+                  <code className="bg-muted px-1 rounded">left</code>,{" "}
+                  <code className="bg-muted px-1 rounded">right</code>,{" "}
+                  <code className="bg-muted px-1 rounded">mid</code> for binary
+                  search) helps the analyzer recognize common algorithm
+                  patterns.
                 </p>
               </CardContent>
             </Card>
@@ -263,7 +299,10 @@ export default function GettingStarted() {
               </CardHeader>
               <CardContent>
                 <p className="text-base leading-relaxed text-foreground">
-                  The analyzer focuses on algorithmic complexity. Include the main logic of your algorithm, but you don't need to include helper functions, imports, or class definitions unless they're essential to the complexity analysis.
+                  The analyzer focuses on algorithmic complexity. Include the
+                  main logic of your algorithm, but you don't need to include
+                  helper functions, imports, or class definitions unless they're
+                  essential to the complexity analysis.
                 </p>
               </CardContent>
             </Card>
@@ -277,7 +316,10 @@ export default function GettingStarted() {
               </CardHeader>
               <CardContent>
                 <p className="text-base leading-relaxed text-foreground">
-                  The analyzer uses heuristic-based analysis, not formal verification. Results are best-effort worst-case estimates. Complex metaprogramming, dynamic code generation, or highly abstracted code may not be fully understood.
+                  The analyzer uses heuristic-based analysis, not formal
+                  verification. Results are best-effort worst-case estimates.
+                  Complex metaprogramming, dynamic code generation, or highly
+                  abstracted code may not be fully understood.
                 </p>
               </CardContent>
             </Card>
@@ -297,18 +339,24 @@ export default function GettingStarted() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Use the analyzer to verify your understanding of algorithm complexity. Write implementations and check if your complexity analysis matches the tool's results.
+                    Use the analyzer to verify your understanding of algorithm
+                    complexity. Write implementations and check if your
+                    complexity analysis matches the tool's results.
                   </p>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg">Interview Preparation</CardTitle>
+                  <CardTitle className="text-lg">
+                    Interview Preparation
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Practice analyzing code complexity before technical interviews. Get instant feedback on your solutions and learn optimization techniques.
+                    Practice analyzing code complexity before technical
+                    interviews. Get instant feedback on your solutions and learn
+                    optimization techniques.
                   </p>
                 </CardContent>
               </Card>
@@ -319,7 +367,9 @@ export default function GettingStarted() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Identify performance bottlenecks in your code. The analyzer provides optimization suggestions to help you improve algorithm efficiency.
+                    Identify performance bottlenecks in your code. The analyzer
+                    provides optimization suggestions to help you improve
+                    algorithm efficiency.
                   </p>
                 </CardContent>
               </Card>
@@ -330,7 +380,9 @@ export default function GettingStarted() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Teachers and students can use this tool to explore different algorithms and understand how code structure affects performance.
+                    Teachers and students can use this tool to explore different
+                    algorithms and understand how code structure affects
+                    performance.
                   </p>
                 </CardContent>
               </Card>
@@ -344,7 +396,10 @@ export default function GettingStarted() {
             Ready to Get Started?
           </h2>
           <p className="mb-4 text-base leading-relaxed text-muted-foreground">
-            Now that you understand how to use the Big-O Analyzer, head over to the analyzer page and start analyzing your code. You can also explore the complexity types reference or learn more about how the analysis works under the hood.
+            Now that you understand how to use the Big-O Analyzer, head over to
+            the analyzer page and start analyzing your code. You can also
+            explore the complexity types reference or learn more about how the
+            analysis works under the hood.
           </p>
           <div className="flex flex-wrap gap-4">
             <Button asChild variant="outline">
@@ -354,11 +409,9 @@ export default function GettingStarted() {
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/complexity-types">
-                View Complexity Types
-              </Link>
+              <Link href="/complexity-types">View Complexity Types</Link>
             </Button>
-            <Button asChild>
+            <Button asChild className="!text-white">
               <Link href="/how-it-works">
                 Continue to How It Works
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -372,7 +425,15 @@ export default function GettingStarted() {
       <footer className="border-t border-border bg-muted/20">
         <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12">
           <p className="text-center text-sm text-muted-foreground">
-            Need help? Check out the <Link href="/faq" className="text-primary hover:underline">FAQ</Link> or <Link href="/user-guide" className="text-primary hover:underline">User Guide</Link> for more information.
+            Need help? Check out the{" "}
+            <Link href="/faq" className="text-primary hover:underline">
+              FAQ
+            </Link>{" "}
+            or{" "}
+            <Link href="/user-guide" className="text-primary hover:underline">
+              User Guide
+            </Link>{" "}
+            for more information.
           </p>
         </div>
       </footer>
