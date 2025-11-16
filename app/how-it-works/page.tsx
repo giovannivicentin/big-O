@@ -675,7 +675,7 @@ export default function HowItWorks() {
             <Button asChild variant="outline">
               <Link href="/complexity-types">View Complexity Types</Link>
             </Button>
-            <Button asChild className="!text-white">
+            <Button asChild className="text-white">
               <Link href="/user-guide">
                 Continue to User Guide
                 <ArrowRight className="ml-2 h-4 w-4" />
