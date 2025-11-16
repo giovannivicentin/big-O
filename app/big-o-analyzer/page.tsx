@@ -21,6 +21,7 @@ import { COMPLEXITY_LEVELS } from "../../lib/constants";
 import { AnalysisPipeline } from "../../lib/analysis/pipeline";
 import { SyntaxValidator } from "../../lib/validation/syntax-validator";
 import { useIsMobile } from "../../hooks/use-mobile";
+import { useTranslation } from "../../hooks/use-translation";
 
 const LANGUAGES: Array<{ value: Language; label: string }> = [
   { value: "javascript", label: "JavaScript" },
@@ -29,9 +30,9 @@ const LANGUAGES: Array<{ value: Language; label: string }> = [
 ];
 
 const THEMES = [
-  { value: "vs-dark", label: "Default Dark" },
-  { value: "vs", label: "Default Light" },
-  { value: "hc-black", label: "High Contrast" },
+  { value: "vs-dark", labelKey: "analyzer.defaultDark" },
+  { value: "vs", labelKey: "analyzer.defaultLight" },
+  { value: "hc-black", labelKey: "analyzer.highContrast" },
 ];
 
 const DEFAULT_CODE: Record<Language, string> = {
@@ -126,6 +127,7 @@ function EditorPanel({
   errorCount,
   isMobile,
 }: EditorPanelProps) {
+  const { t } = useTranslation();
   return (
     <div
       style={isMobile ? undefined : { width: `${width}%` }}
@@ -137,7 +139,7 @@ function EditorPanel({
         </span>
         {errorCount > 0 && (
           <Badge variant="destructive" className="text-xs">
-            {errorCount} Error{errorCount !== 1 ? "s" : ""}
+            {errorCount} {errorCount !== 1 ? t("common.errors") : t("common.error")}
           </Badge>
         )}
       </div>
@@ -205,6 +207,7 @@ function AnalysisPanel({
   isAnalyzing,
   isMobile,
 }: AnalysisPanelProps) {
+  const { t, tArray } = useTranslation();
   const getComplexityColor = (complexity: string) => {
     switch (complexity) {
       case "O(1)":
@@ -236,11 +239,10 @@ function AnalysisPanel({
           <div>
             <div className="text-4xl sm:text-6xl mb-4">🔍</div>
             <h3 className="text-base sm:text-lg font-semibold mb-2">
-              Ready to Analyze
+              {t("common.readyToAnalyze")}
             </h3>
             <p className="text-sm sm:text-base text-muted-foreground px-4">
-              Write your algorithm and click &quot;Analyze&quot; to see its Big
-              O complexity
+              {t("common.writeYourAlgorithm")}
             </p>
           </div>
         </div>
@@ -251,7 +253,7 @@ function AnalysisPanel({
           <div className="text-center">
             <div className="animate-spin rounded-full h-10 w-10 sm:h-12 sm:w-12 border-b-2 border-primary mx-auto mb-4"></div>
             <p className="text-sm sm:text-base text-muted-foreground">
-              Analyzing your code...
+              {t("common.analyzingYourCode")}
             </p>
           </div>
         </div>
@@ -262,7 +264,7 @@ function AnalysisPanel({
           <Card>
             <CardHeader>
               <CardTitle className="text-base sm:text-lg">
-                Worst-Case Complexity
+                {t("common.worstCaseComplexity")}
               </CardTitle>
             </CardHeader>
             <CardContent className="flex items-center justify-center py-4 sm:py-8">
@@ -280,12 +282,12 @@ function AnalysisPanel({
           <Card>
             <CardHeader>
               <CardTitle className="text-base sm:text-lg">
-                Explanation
+                {t("common.explanation")}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-xs sm:text-sm leading-relaxed">
-                {analysis.explanation}
+                {t(`complexity.explanations.${analysis.complexity}` as any) || analysis.explanation}
               </p>
             </CardContent>
           </Card>
@@ -293,12 +295,12 @@ function AnalysisPanel({
           <Card>
             <CardHeader>
               <CardTitle className="text-base sm:text-lg">
-                Optimization Suggestions
+                {t("common.optimizationSuggestions")}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-2">
-                {analysis.suggestions.map((suggestion, index) => (
+                {(tArray(`complexity.suggestions.${analysis.complexity}` as any) || analysis.suggestions).map((suggestion, index) => (
                   <li
                     key={index}
                     className="text-xs sm:text-sm flex items-start gap-2"
@@ -314,29 +316,42 @@ function AnalysisPanel({
           <Card>
             <CardHeader>
               <CardTitle className="text-base sm:text-lg">
-                Complexity Reference
+                {t("common.complexityReference")}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-2 sm:space-y-3">
-                {COMPLEXITY_LEVELS.map((complexity) => (
-                  <div
-                    key={complexity.value}
-                    className="flex items-center gap-2 sm:gap-3"
-                  >
+                {COMPLEXITY_LEVELS.map((complexity) => {
+                  // Map complexity values to translation keys
+                  const complexityKeyMap: Record<string, string> = {
+                    "O(1)": "constant",
+                    "O(log n)": "logarithmic",
+                    "O(n)": "linear",
+                    "O(n log n)": "linearithmic",
+                    "O(n²)": "quadratic",
+                    "O(2ⁿ)": "exponential",
+                    "O(n!)": "factorial",
+                  };
+                  const complexityKey = complexityKeyMap[complexity.value] || complexity.value.toLowerCase().replace(/[()²ⁿ!]/g, "").replace(/\s+/g, "");
+                  return (
                     <div
-                      className={`w-3 h-3 sm:w-4 sm:h-4 ${getComplexityColor(
-                        complexity.value
-                      )} rounded`}
-                    ></div>
-                    <span className="text-xs sm:text-sm font-medium">
-                      {complexity.value}
-                    </span>
-                    <span className="text-xs text-muted-foreground hidden sm:inline">
-                      {complexity.label}
-                    </span>
-                  </div>
-                ))}
+                      key={complexity.value}
+                      className="flex items-center gap-2 sm:gap-3"
+                    >
+                      <div
+                        className={`w-3 h-3 sm:w-4 sm:h-4 ${getComplexityColor(
+                          complexity.value
+                        )} rounded`}
+                      ></div>
+                      <span className="text-xs sm:text-sm font-medium">
+                        {complexity.value}
+                      </span>
+                      <span className="text-xs text-muted-foreground hidden sm:inline">
+                        {t(`complexity.${complexityKey}` as any) || complexity.label}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             </CardContent>
           </Card>
@@ -347,6 +362,7 @@ function AnalysisPanel({
 }
 
 export default function BigOAnalyzer() {
+  const { t } = useTranslation();
   const isMobile = useIsMobile();
   const [language, setLanguage] = useState<Language>("javascript");
   const [theme, setTheme] = useState<string>("vs-dark");
@@ -505,9 +521,9 @@ export default function BigOAnalyzer() {
       <div className="border-b bg-card p-3 sm:p-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold">Analisador Big O</h1>
+            <h1 className="text-xl sm:text-2xl font-bold">{t("analyzer.title")}</h1>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Descubra a complexidade de seus algoritmos
+              {t("analyzer.subtitle")}
             </p>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-4">
@@ -531,9 +547,9 @@ export default function BigOAnalyzer() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {THEMES.map((t) => (
-                  <SelectItem key={t.value} value={t.value}>
-                    {t.label}
+                {THEMES.map((themeOption) => (
+                  <SelectItem key={themeOption.value} value={themeOption.value}>
+                    {t(themeOption.labelKey)}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -543,9 +559,10 @@ export default function BigOAnalyzer() {
               disabled={isAnalyzing || syntaxErrors.length > 0}
               title={
                 syntaxErrors.length > 0
-                  ? `Fix ${syntaxErrors.length} syntax error${
-                      syntaxErrors.length !== 1 ? "s" : ""
-                    } before analyzing`
+                  ? t("common.fixErrorsBeforeAnalyzing", {
+                      count: syntaxErrors.length,
+                      plural: syntaxErrors.length !== 1 ? "s" : "",
+                    })
                   : ""
               }
               className="relative rounded-md px-8 py-4 overflow-hidden group bg-primary text-white hover:bg-gradient-to-r hover:from-primary hover:to-primary/80 hover:ring-2 hover:ring-offset-2 hover:ring-primary/50 transition-all ease-out duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:ring-0 disabled:hover:bg-primary w-full sm:w-48 inline-flex items-center justify-center whitespace-nowrap text-sm font-medium disabled:pointer-events-none"
@@ -553,7 +570,7 @@ export default function BigOAnalyzer() {
               <span className="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white  opacity-10 rotate-12 group-hover:-translate-x-40 ease disabled:group-hover:translate-x-12"></span>
               <span className="relative inline-flex items-center justify-center gap-2">
                 <Sparkles className="h-4 w-4" />
-                {isAnalyzing ? "Analisando..." : "Analisar"}
+                {isAnalyzing ? t("common.analyzing") : t("common.analyze")}
               </span>
             </Button>
           </div>
