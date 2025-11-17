@@ -35,8 +35,8 @@
     "subtitle": "Descubra a complexidade de seus algoritmos",
     "selectLanguage": "Selecione a Linguagem",
     "selectTheme": "Selecione o Tema",
-    "defaultDark": "Padrão Escuro",
-    "defaultLight": "Padrão Claro",
+    "defaultDark": "Tema Escuro",
+    "defaultLight": "Tema Claro",
     "highContrast": "Alto Contraste"
   },
   "complexity": {
@@ -223,4 +223,3 @@
     "description": "Análise de complexidade de algoritmos"
   }
 }
-
