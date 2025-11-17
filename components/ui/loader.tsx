@@ -5,13 +5,13 @@ import { cn } from "@/lib/utils";
 
 interface LoaderProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: string;
-  subtitle?: string;
+
   size?: "sm" | "md" | "lg";
 }
 
 export default function Loader({
   title = "Configuring your account...",
-  subtitle = "Please wait while we prepare everything for you",
+
   size = "md",
   className,
   ...props
@@ -20,21 +20,21 @@ export default function Loader({
     sm: {
       container: "size-20",
       titleClass: "text-sm/tight font-medium",
-      subtitleClass: "text-xs/relaxed",
+
       spacing: "space-y-2",
       maxWidth: "max-w-48",
     },
     md: {
       container: "size-32",
       titleClass: "text-base/snug font-medium",
-      subtitleClass: "text-sm/relaxed",
+
       spacing: "space-y-3",
       maxWidth: "max-w-56",
     },
     lg: {
       container: "size-40",
       titleClass: "text-lg/tight font-semibold",
-      subtitleClass: "text-base/relaxed",
+
       spacing: "space-y-4",
       maxWidth: "max-w-64",
     },
@@ -57,7 +57,7 @@ export default function Loader({
           scale: [1, 1.02, 1],
         }}
         transition={{
-          duration: 4,
+          duration: 2,
           repeat: Number.POSITIVE_INFINITY,
           ease: [0.4, 0, 0.6, 1],
         }}
@@ -75,7 +75,7 @@ export default function Loader({
             rotate: [0, 360],
           }}
           transition={{
-            duration: 3,
+            duration: 1.5,
             repeat: Number.POSITIVE_INFINITY,
             ease: "linear",
           }}
@@ -94,7 +94,7 @@ export default function Loader({
             rotate: [0, 360],
           }}
           transition={{
-            duration: 2.5,
+            duration: 1.25,
             repeat: Number.POSITIVE_INFINITY,
             ease: [0.4, 0, 0.6, 1],
           }}
@@ -113,7 +113,7 @@ export default function Loader({
             rotate: [0, -360],
           }}
           transition={{
-            duration: 4,
+            duration: 2,
             repeat: Number.POSITIVE_INFINITY,
             ease: [0.4, 0, 0.6, 1],
           }}
@@ -132,7 +132,7 @@ export default function Loader({
             rotate: [0, 360],
           }}
           transition={{
-            duration: 3.5,
+            duration: 1.75,
             repeat: Number.POSITIVE_INFINITY,
             ease: "linear",
           }}
@@ -151,7 +151,7 @@ export default function Loader({
             rotate: [0, 360],
           }}
           transition={{
-            duration: 3,
+            duration: 1.5,
             repeat: Number.POSITIVE_INFINITY,
             ease: "linear",
           }}
@@ -169,7 +169,7 @@ export default function Loader({
             rotate: [0, 360],
           }}
           transition={{
-            duration: 2.5,
+            duration: 1.25,
             repeat: Number.POSITIVE_INFINITY,
             ease: [0.4, 0, 0.6, 1],
           }}
@@ -187,7 +187,7 @@ export default function Loader({
             rotate: [0, -360],
           }}
           transition={{
-            duration: 4,
+            duration: 2,
             repeat: Number.POSITIVE_INFINITY,
             ease: [0.4, 0, 0.6, 1],
           }}
@@ -205,7 +205,7 @@ export default function Loader({
             rotate: [0, 360],
           }}
           transition={{
-            duration: 3.5,
+            duration: 1.75,
             repeat: Number.POSITIVE_INFINITY,
             ease: "linear",
           }}
@@ -222,12 +222,12 @@ export default function Loader({
         }}
         transition={{
           delay: 0.4,
-          duration: 1,
+          duration: 0.5,
           ease: [0.4, 0, 0.2, 1],
         }}
       >
         {/* Clean title with subtle animation */}
-        <motion.h1
+        <motion.span
           className={cn(
             config.titleClass,
             "text-black/90 dark:text-white/90 font-medium tracking-[-0.02em] leading-[1.15] antialiased"
@@ -239,7 +239,7 @@ export default function Loader({
           }}
           transition={{
             delay: 0.6,
-            duration: 0.8,
+            duration: 0.4,
             ease: [0.4, 0, 0.2, 1],
           }}
         >
@@ -248,45 +248,14 @@ export default function Loader({
               opacity: [0.9, 0.7, 0.9],
             }}
             transition={{
-              duration: 3,
+              duration: 1.5,
               repeat: Number.POSITIVE_INFINITY,
               ease: [0.4, 0, 0.6, 1],
             }}
           >
             {title}
           </motion.span>
-        </motion.h1>
-
-        {/* Clean subtitle with subtle animation */}
-        <motion.p
-          className={cn(
-            config.subtitleClass,
-            "text-black/60 dark:text-white/60 font-normal tracking-[-0.01em] leading-[1.45] antialiased"
-          )}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            delay: 0.8,
-            duration: 0.8,
-            ease: [0.4, 0, 0.2, 1],
-          }}
-        >
-          <motion.span
-            animate={{
-              opacity: [0.6, 0.4, 0.6],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Number.POSITIVE_INFINITY,
-              ease: [0.4, 0, 0.6, 1],
-            }}
-          >
-            {subtitle}
-          </motion.span>
-        </motion.p>
+        </motion.span>
       </motion.div>
     </div>
   );
