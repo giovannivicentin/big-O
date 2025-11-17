@@ -15,7 +15,8 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Play, Settings, GripVertical, Sparkles } from "lucide-react";
+import { Settings, GripVertical, Sparkles } from "lucide-react";
+import Loader from "@/components/ui/loader";
 import type { Language, Analysis } from "../../lib/types";
 import { COMPLEXITY_LEVELS } from "../../lib/constants";
 import { AnalysisPipeline } from "../../lib/analysis/pipeline";
@@ -139,7 +140,8 @@ function EditorPanel({
         </span>
         {errorCount > 0 && (
           <Badge variant="destructive" className="text-xs">
-            {errorCount} {errorCount !== 1 ? t("common.errors") : t("common.error")}
+            {errorCount}{" "}
+            {errorCount !== 1 ? t("common.errors") : t("common.error")}
           </Badge>
         )}
       </div>
@@ -250,16 +252,14 @@ function AnalysisPanel({
 
       {isAnalyzing && (
         <div className="flex items-center justify-center h-full min-h-[200px]">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-10 w-10 sm:h-12 sm:w-12 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-sm sm:text-base text-muted-foreground">
-              {t("common.analyzingYourCode")}
-            </p>
-          </div>
+          <Loader
+            size={isMobile ? "sm" : "md"}
+            title={t("common.analyzingYourCode")}
+          />
         </div>
       )}
 
-      {analysis && (
+      {analysis && !isAnalyzing && (
         <div className="space-y-4 sm:space-y-6">
           <Card>
             <CardHeader>
@@ -287,7 +287,8 @@ function AnalysisPanel({
             </CardHeader>
             <CardContent>
               <p className="text-xs sm:text-sm leading-relaxed">
-                {t(`complexity.explanations.${analysis.complexity}` as any) || analysis.explanation}
+                {t(`complexity.explanations.${analysis.complexity}` as any) ||
+                  analysis.explanation}
               </p>
             </CardContent>
           </Card>
@@ -300,7 +301,11 @@ function AnalysisPanel({
             </CardHeader>
             <CardContent>
               <ul className="space-y-2">
-                {(tArray(`complexity.suggestions.${analysis.complexity}` as any) || analysis.suggestions).map((suggestion, index) => (
+                {(
+                  tArray(
+                    `complexity.suggestions.${analysis.complexity}` as any
+                  ) || analysis.suggestions
+                ).map((suggestion, index) => (
                   <li
                     key={index}
                     className="text-xs sm:text-sm flex items-start gap-2"
@@ -322,7 +327,6 @@ function AnalysisPanel({
             <CardContent>
               <div className="space-y-2 sm:space-y-3">
                 {COMPLEXITY_LEVELS.map((complexity) => {
-                  // Map complexity values to translation keys
                   const complexityKeyMap: Record<string, string> = {
                     "O(1)": "constant",
                     "O(log n)": "logarithmic",
@@ -332,7 +336,12 @@ function AnalysisPanel({
                     "O(2ⁿ)": "exponential",
                     "O(n!)": "factorial",
                   };
-                  const complexityKey = complexityKeyMap[complexity.value] || complexity.value.toLowerCase().replace(/[()²ⁿ!]/g, "").replace(/\s+/g, "");
+                  const complexityKey =
+                    complexityKeyMap[complexity.value] ||
+                    complexity.value
+                      .toLowerCase()
+                      .replace(/[()²ⁿ!]/g, "")
+                      .replace(/\s+/g, "");
                   return (
                     <div
                       key={complexity.value}
@@ -347,7 +356,8 @@ function AnalysisPanel({
                         {complexity.value}
                       </span>
                       <span className="text-xs text-muted-foreground hidden sm:inline">
-                        {t(`complexity.${complexityKey}` as any) || complexity.label}
+                        {t(`complexity.${complexityKey}` as any) ||
+                          complexity.label}
                       </span>
                     </div>
                   );
@@ -521,7 +531,9 @@ export default function BigOAnalyzer() {
       <div className="border-b bg-card p-3 sm:p-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold">{t("analyzer.title")}</h1>
+            <h1 className="text-xl sm:text-2xl font-bold">
+              {t("analyzer.title")}
+            </h1>
             <p className="text-xs sm:text-sm text-muted-foreground">
               {t("analyzer.subtitle")}
             </p>
