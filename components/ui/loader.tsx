@@ -222,7 +222,7 @@ export default function Loader({
         }}
         transition={{
           delay: 0.4,
-          duration: 0.5,
+          duration: 0.25, // was 0.5
           ease: [0.4, 0, 0.2, 1],
         }}
       >
@@ -239,7 +239,7 @@ export default function Loader({
           }}
           transition={{
             delay: 0.6,
-            duration: 0.4,
+            duration: 0.2, // was 0.4
             ease: [0.4, 0, 0.2, 1],
           }}
         >
@@ -248,7 +248,7 @@ export default function Loader({
               opacity: [0.9, 0.7, 0.9],
             }}
             transition={{
-              duration: 1.5,
+              duration: 0.75, // was 1.5
               repeat: Number.POSITIVE_INFINITY,
               ease: [0.4, 0, 0.6, 1],
             }}
