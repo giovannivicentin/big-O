@@ -19,23 +19,23 @@ import {
 export default function Faq() {
   const faqCategories = [
     {
-      title: "About Big-O Notation",
+      title: "About Big O Notation",
       icon: BookOpen,
       questions: [
         {
-          question: "What is Big-O notation?",
+          question: "What is Big O notation?",
           answer:
-            "Big-O notation is a mathematical way to describe the limiting behavior of a function when the argument tends towards a particular value or infinity. In computer science, it's used to classify algorithms according to how their run time or space requirements grow as the input size grows. It provides an upper bound on the time complexity, describing the worst-case scenario for an algorithm's performance.",
+            "Big O notation is a mathematical way to describe the limiting behavior of a function when the argument tends towards a particular value or infinity. In computer science, it's used to classify algorithms according to how their run time or space requirements grow as the input size grows. It provides an upper bound on the time complexity, describing the worst-case scenario for an algorithm's performance.",
         },
         {
-          question: "Why is Big-O notation important?",
+          question: "Why is Big O notation important?",
           answer:
-            "Big-O notation helps developers understand and compare the efficiency of different algorithms. It's crucial for making informed decisions about which algorithm to use, especially when dealing with large datasets. Understanding Big-O helps you write more efficient code, identify performance bottlenecks, and is essential for technical interviews and system design discussions.",
+            "Big O notation helps developers understand and compare the efficiency of different algorithms. It's crucial for making informed decisions about which algorithm to use, especially when dealing with large datasets. Understanding Big O helps you write more efficient code, identify performance bottlenecks, and is essential for technical interviews and system design discussions.",
         },
         {
-          question: "What does 'worst-case' mean in Big-O?",
+          question: "What does 'worst-case' mean in Big O?",
           answer:
-            "Worst-case complexity describes the maximum amount of time or space an algorithm will need for any input of size n. For example, a linear search has O(n) worst-case complexity because in the worst scenario, you might need to check every element in the array. It's important to note that Big-O focuses on worst-case to ensure your algorithm performs well even in the most challenging scenarios.",
+            "Worst-case complexity describes the maximum amount of time or space an algorithm will need for any input of size n. For example, a linear search has O(n) worst-case complexity because in the worst scenario, you might need to check every element in the array. It's important to note that Big O focuses on worst-case to ensure your algorithm performs well even in the most challenging scenarios.",
         },
         {
           question: "What's the difference between time and space complexity?",
@@ -43,7 +43,7 @@ export default function Faq() {
             "Time complexity measures how the runtime of an algorithm increases as the input size grows, while space complexity measures how the memory usage increases. This analyzer focuses on time complexity. For example, an algorithm with O(n) time complexity might process n elements, while O(n) space complexity means it uses memory proportional to n elements.",
         },
         {
-          question: "Is a lower Big-O always better?",
+          question: "Is a lower Big O always better?",
           answer:
             "Generally yes, but not always. O(1) is better than O(n), which is better than O(n²). However, constants and lower-order terms matter for small inputs. An O(n²) algorithm with very small constants might outperform an O(n log n) algorithm for small datasets. Also, space complexity and other factors like code readability and maintainability should be considered.",
         },
@@ -54,7 +54,7 @@ export default function Faq() {
       icon: Code2,
       questions: [
         {
-          question: "How accurate is the Big-O Analyzer?",
+          question: "How accurate is the Big O Analyzer?",
           answer:
             "The analyzer uses heuristic-based static analysis, which means it provides best-effort estimates based on common patterns and code structure. It's highly accurate for standard algorithms and common patterns like loops, recursion, and built-in methods. However, for complex metaprogramming, highly abstracted code, or edge cases, manual verification is recommended. The analyzer prioritizes educational clarity and speed over exhaustive correctness.",
         },
@@ -203,7 +203,7 @@ export default function Faq() {
             </h1>
           </div>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Find answers to common questions about Big-O notation and the Big-O
+            Find answers to common questions about Big O notation and the Big O
             Analyzer application.
           </p>
         </div>

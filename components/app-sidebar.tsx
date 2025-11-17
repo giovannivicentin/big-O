@@ -1,3 +1,5 @@
+"use client";
+
 import {
   BookOpen,
   HelpCircle,
@@ -23,56 +25,59 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-
-const documentationPages = [
-  {
-    title: "Introdução",
-    url: "/getting-started",
-    icon: BookOpen,
-  },
-  {
-    title: "Como Funciona",
-    url: "/how-it-works",
-    icon: Settings,
-  },
-  {
-    title: "Guia do Usuário",
-    url: "/user-guide",
-    icon: Code2,
-  },
-  {
-    title: "Tipos de Complexidade",
-    url: "/complexity-types",
-    icon: ChartSpline,
-  },
-  {
-    title: "FAQ",
-    url: "/faq",
-    icon: HelpCircle,
-  },
-];
-
-const evaluationPage = {
-  title: "Analisador Big O",
-  url: "/big-o-analyzer",
-  icon: Play,
-  description: "Avaliação com abas por linguagem",
-};
-
-const aboutPages = [
-  {
-    title: "Sobre o Projeto",
-    url: "/about",
-    icon: Info,
-  },
-  {
-    title: "Contato/Suporte",
-    url: "/contact",
-    icon: MessageCircle,
-  },
-];
+import { useTranslation } from "@/hooks/use-translation";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { t } = useTranslation();
+
+  const documentationPages = [
+    {
+      title: t("sidebar.introduction"),
+      url: "/getting-started",
+      icon: BookOpen,
+    },
+    {
+      title: t("sidebar.howItWorks"),
+      url: "/how-it-works",
+      icon: Settings,
+    },
+    {
+      title: t("sidebar.userGuide"),
+      url: "/user-guide",
+      icon: Code2,
+    },
+    {
+      title: t("sidebar.complexityTypes"),
+      url: "/complexity-types",
+      icon: ChartSpline,
+    },
+    {
+      title: t("sidebar.faq"),
+      url: "/faq",
+      icon: HelpCircle,
+    },
+  ];
+
+  const evaluationPage = {
+    title: t("sidebar.bigOAnalyzer"),
+    url: "/big-o-analyzer",
+    icon: Play,
+    description: t("sidebar.analyzerDescription"),
+  };
+
+  const aboutPages = [
+    {
+      title: t("sidebar.aboutProject"),
+      url: "/about",
+      icon: Info,
+    },
+    {
+      title: t("common.contactSupport"),
+      url: "/contact",
+      icon: MessageCircle,
+    },
+  ];
+
   return (
     <Sidebar {...props}>
       <SidebarHeader>
@@ -85,10 +90,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 </div>
                 <div className="flex flex-col leading-none">
                   <span className="font-semibold text-sm">
-                    Analisador Big O
+                    {t("sidebar.title")}
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    Descubra a complexidade
+                    {t("sidebar.subtitle")}
                   </span>
                 </div>
               </Link>
@@ -100,7 +105,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent className="gap-0">
         <SidebarGroup>
           <SidebarGroupLabel className="text-xs font-medium text-sidebar-foreground/70">
-            Documentação
+            {t("common.documentation")}
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
@@ -120,7 +125,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
         <SidebarGroup>
           <SidebarGroupLabel className="text-xs font-medium text-sidebar-foreground/70">
-            Aplicação
+            {t("common.application")}
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
@@ -140,7 +145,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarFooter>
         <SidebarGroup>
           <SidebarGroupLabel className="text-xs font-medium text-sidebar-foreground/70">
-            Sobre
+            {t("common.about")}
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>

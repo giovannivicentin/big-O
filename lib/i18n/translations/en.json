@@ -1,0 +1,226 @@
+{
+  "common": {
+    "analyze": "Analyze",
+    "analyzing": "Analyzing...",
+    "readyToAnalyze": "Ready to Analyze",
+    "writeYourAlgorithm": "Write your algorithm and click \"Analyze\" to see its Big O complexity",
+    "analyzingYourCode": "Analyzing your code...",
+    "worstCaseComplexity": "Worst-Case Complexity",
+    "explanation": "Explanation",
+    "optimizationSuggestions": "Optimization Suggestions",
+    "complexityReference": "Complexity Reference",
+    "errors": "Errors",
+    "error": "Error",
+    "fixErrorsBeforeAnalyzing": "Fix {count} syntax error{plural} before analyzing",
+    "documentation": "Documentation",
+    "application": "Application",
+    "about": "About",
+    "contact": "Contact",
+    "contactSupport": "Contact/Support"
+  },
+  "sidebar": {
+    "title": "Big O Analyzer",
+    "subtitle": "Discover complexity",
+    "introduction": "Introduction",
+    "howItWorks": "How It Works",
+    "userGuide": "User Guide",
+    "complexityTypes": "Complexity Types",
+    "faq": "FAQ",
+    "bigOAnalyzer": "Big O Analyzer",
+    "analyzerDescription": "Evaluation with tabs by language",
+    "aboutProject": "About the Project"
+  },
+  "analyzer": {
+    "title": "Big O Analyzer",
+    "subtitle": "Discover the complexity of your algorithms",
+    "selectLanguage": "Select Language",
+    "selectTheme": "Select Theme",
+    "defaultDark": "Default Dark",
+    "defaultLight": "Default Light",
+    "highContrast": "High Contrast"
+  },
+  "complexity": {
+    "constant": "Constant",
+    "logarithmic": "Logarithmic",
+    "linear": "Linear",
+    "linearithmic": "Linearithmic",
+    "quadratic": "Quadratic",
+    "exponential": "Exponential",
+    "factorial": "Factorial",
+    "explanations": {
+      "O(1)": "The algorithm performs a fixed number of operations regardless of input size.",
+      "O(log n)": "The algorithm uses a logarithmic approach (like binary search), dividing the problem in half with each iteration.",
+      "O(n)": "The algorithm processes each element once, scaling linearly with the input size.",
+      "O(n log n)": "The algorithm uses an efficient divide-and-conquer approach (like merge sort or quick sort), combining logarithmic divisions with linear merging.",
+      "O(n²)": "The algorithm contains nested iterations over the data. Each element is compared with every other element.",
+      "O(2ⁿ)": "The algorithm exhibits exponential growth, typically from recursive calls that branch multiple times (like naive Fibonacci). Performance degrades rapidly with larger inputs.",
+      "O(n!)": "The algorithm generates all permutations or combinations, resulting in factorial complexity. This is one of the slowest possible complexities and is only practical for very small inputs."
+    },
+    "suggestions": {
+      "O(1)": [
+        "Constant time complexity is optimal. Excellent performance regardless of input size."
+      ],
+      "O(log n)": [
+        "Logarithmic complexity is very efficient. Great for search operations on sorted data."
+      ],
+      "O(n)": [
+        "Linear complexity is efficient. This is often the best you can achieve when you need to examine each element."
+      ],
+      "O(n log n)": [
+        "This is optimal for comparison-based sorting. Good performance for most use cases."
+      ],
+      "O(n²)": [
+        "Quadratic complexity can be slow for large inputs. Consider more efficient algorithms like hash maps or sorting.",
+        "For sorting, consider O(n log n) algorithms like merge sort or quick sort."
+      ],
+      "O(2ⁿ)": [
+        "Exponential complexity grows very fast. Consider memoization or dynamic programming to optimize.",
+        "Look for overlapping subproblems that can be cached."
+      ],
+      "O(n!)": [
+        "Factorial complexity is extremely slow. Consider using dynamic programming or pruning techniques.",
+        "If generating permutations, consider if you really need all of them or if a greedy approach works."
+      ]
+    }
+  },
+  "home": {
+    "title": "Big O Analyzer",
+    "subtitle": "Discover the complexity of your algorithms",
+    "description": "A powerful tool to analyze the time complexity of algorithms in JavaScript, Python, and Java. Understand Big O notation and optimize your code.",
+    "getStarted": "Get Started",
+    "tryAnalyzer": "Try the Analyzer",
+    "features": {
+      "title": "Features",
+      "multiLanguage": {
+        "title": "Multiple Languages",
+        "description": "Support for JavaScript, Python, and Java with accurate analysis for each language."
+      },
+      "realTime": {
+        "title": "Real-Time Analysis",
+        "description": "Get instant results about your code's complexity as you write."
+      },
+      "detailed": {
+        "title": "Detailed Analysis",
+        "description": "Receive clear explanations and optimization suggestions to improve your algorithm's performance."
+      },
+      "educational": {
+        "title": "Educational",
+        "description": "Learn about algorithm complexity and Big O notation in an interactive and visual way."
+      }
+    },
+    "howItWorks": {
+      "title": "How It Works",
+      "description": "Our analyzer uses advanced static analysis to determine your code's time complexity without executing it.",
+      "step1": {
+        "title": "1. Write your code",
+        "description": "Use the integrated editor to write or paste your algorithm."
+      },
+      "step2": {
+        "title": "2. Select language",
+        "description": "Choose between JavaScript, Python, or Java."
+      },
+      "step3": {
+        "title": "3. Analyze",
+        "description": "Click analyze and receive instant results about complexity."
+      }
+    },
+    "cta": {
+      "title": "Ready to get started?",
+      "description": "Try the analyzer now and discover the complexity of your algorithms.",
+      "button": "Start Analyzing"
+    }
+  },
+  "about": {
+    "title": "About the Project",
+    "subtitle": "Learn about Big O Analyzer",
+    "mission": {
+      "title": "Our Mission",
+      "description": "Big O Analyzer was created to help developers, students, and programming enthusiasts better understand algorithm complexity. We believe that understanding Big O notation is fundamental to writing efficient code and making informed architectural decisions."
+    },
+    "features": {
+      "title": "Key Features",
+      "staticAnalysis": {
+        "title": "Static Analysis",
+        "description": "We analyze your code without executing it, ensuring complete security and privacy."
+      },
+      "multiLanguage": {
+        "title": "Multi-Language Support",
+        "description": "Native support for JavaScript (ES6+), Python (3.x), and Java (8+)."
+      },
+      "educational": {
+        "title": "Educational Focus",
+        "description": "Designed to help with learning and technical interview preparation."
+      },
+      "openSource": {
+        "title": "Open Source",
+        "description": "Open source project, contributions are welcome!"
+      }
+    },
+    "technology": {
+      "title": "Technology",
+      "description": "Built with modern technologies to ensure exceptional performance and user experience.",
+      "stack": "Tech Stack",
+      "frontend": "Frontend: Next.js 15, React 19, TypeScript, Tailwind CSS",
+      "analysis": "Analysis: Modular static analysis pipeline",
+      "editor": "Editor: Monaco Editor (same editor as VS Code)"
+    },
+    "goals": {
+      "title": "Goals",
+      "item1": "Facilitate learning of algorithm complexity",
+      "item2": "Help with technical interview preparation",
+      "item3": "Provide instant feedback on code efficiency",
+      "item4": "Promote good programming practices"
+    }
+  },
+  "contact": {
+    "title": "Contact and Support",
+    "subtitle": "We're here to help",
+    "description": "Have questions, suggestions, or found an issue? Get in touch with us!",
+    "support": {
+      "title": "Support",
+      "description": "For technical questions, bugs, or improvement suggestions, please open an issue on our GitHub repository.",
+      "github": "GitHub",
+      "githubLink": "Visit Repository"
+    },
+    "creators": {
+      "title": "Creators",
+      "description": "Meet the developers behind Big O Analyzer",
+      "giovanni": {
+        "name": "Giovanni Vicentin",
+        "role": "Developer"
+      },
+      "felipe": {
+        "name": "Felipe Destro",
+        "role": "Developer"
+      },
+      "linkedin": "LinkedIn",
+      "github": "GitHub"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "description": "Before contacting us, check our FAQ section for quick answers to the most common questions.",
+      "link": "View FAQ"
+    },
+    "community": {
+      "title": "Community",
+      "description": "Join our community of developers and contribute to the project!",
+      "contribute": "Contribute",
+      "contributeDescription": "Contributions are welcome! See our contribution guide on GitHub."
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "send": "Send",
+      "sending": "Sending...",
+      "success": "Message sent successfully!",
+      "error": "Error sending message. Please try again."
+    }
+  },
+  "metadata": {
+    "title": "Big O Analyzer",
+    "description": "Algorithm complexity analysis"
+  }
+}
+
