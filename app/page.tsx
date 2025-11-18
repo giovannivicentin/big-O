@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useTranslation } from "@/hooks/use-translation";
 import { Button } from "@/components/ui/button";
 import Threads from "../components/Threads";
-import BlurText from "../components/BlurText";
+import BlurText from "@/components/blur-text";
 import { useSidebar } from "@/components/ui/sidebar";
 
 import Link from "next/link";
