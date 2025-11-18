@@ -2,13 +2,13 @@
   "common": {
     "analyze": "Analisar",
     "analyzing": "Analisando...",
-    "readyToAnalyze": "Pronto para Analisar",
+    "readyToAnalyze": "Pronto para analisar",
     "writeYourAlgorithm": "Escreva seu algoritmo e clique em \"Analisar\" para ver sua complexidade Big O",
     "analyzingYourCode": "Analisando seu código...",
-    "worstCaseComplexity": "Complexidade do Pior Caso",
+    "worstCaseComplexity": "Complexidade do pior caso",
     "explanation": "Explicação",
-    "optimizationSuggestions": "Sugestões de Otimização",
-    "complexityReference": "Referência de Complexidade",
+    "optimizationSuggestions": "Sugestões de otimização",
+    "complexityReference": "Referência de complexidade",
     "errors": "Erros",
     "error": "Erro",
     "fixErrorsBeforeAnalyzing": "Corrija {count} erro{plural} de sintaxe antes de analisar",
@@ -19,98 +19,98 @@
     "contactSupport": "Contato/Suporte"
   },
   "sidebar": {
-    "title": "Analisador Big O",
+    "title": "Big-O Analyzer",
     "subtitle": "Descubra a complexidade",
     "introduction": "Introdução",
-    "howItWorks": "Como Funciona",
-    "userGuide": "Guia do Usuário",
-    "complexityTypes": "Tipos de Complexidade",
+    "howItWorks": "Como funciona",
+    "userGuide": "Guia do usuário",
+    "complexityTypes": "Tipos de complexidade",
     "faq": "FAQ",
-    "bigOAnalyzer": "Analisador Big O",
+    "bigOAnalyzer": "Big-O Analyzer",
     "analyzerDescription": "Avaliação com abas por linguagem",
-    "aboutProject": "Sobre o Projeto"
+    "aboutProject": "Sobre o projeto"
   },
   "analyzer": {
-    "title": "Analisador Big O",
-    "subtitle": "Descubra a complexidade de seus algoritmos",
-    "selectLanguage": "Selecione a Linguagem",
-    "selectTheme": "Selecione o Tema",
-    "defaultDark": "Tema Escuro",
-    "defaultLight": "Tema Claro",
-    "highContrast": "Alto Contraste"
+    "title": "Big-O Analyzer",
+    "subtitle": "Descubra a complexidade dos seus algoritmos",
+    "selectLanguage": "Selecione a linguagem",
+    "selectTheme": "Selecione o tema",
+    "defaultDark": "Tema escuro",
+    "defaultLight": "Tema claro",
+    "highContrast": "Alto contraste"
   },
   "complexity": {
     "constant": "Constante",
-    "logarithmic": "Logarítmico",
+    "logarithmic": "Logarítmica",
     "linear": "Linear",
-    "linearithmic": "Linearítmico",
-    "quadratic": "Quadrático",
+    "linearithmic": "Linearítmica",
+    "quadratic": "Quadrática",
     "exponential": "Exponencial",
     "factorial": "Fatorial",
     "explanations": {
-      "O(1)": "O algoritmo executa um número fixo de operações independentemente do tamanho da entrada.",
-      "O(log n)": "O algoritmo usa uma abordagem logarítmica (como busca binária), dividindo o problema pela metade a cada iteração.",
+      "O(1)": "O algoritmo executa um número fixo de operações, independentemente do tamanho da entrada.",
+      "O(log n)": "O algoritmo usa uma abordagem logarítmica (como a busca binária), dividindo o problema pela metade a cada iteração.",
       "O(n)": "O algoritmo processa cada elemento uma vez, escalando linearmente com o tamanho da entrada.",
-      "O(n log n)": "O algoritmo usa uma abordagem eficiente de dividir e conquistar (como merge sort ou quick sort), combinando divisões logarítmicas com mesclagem linear.",
+      "O(n log n)": "O algoritmo usa uma abordagem eficiente de dividir e conquistar (como merge sort ou quick sort), combinando divisões logarítmicas com processamento linear.",
       "O(n²)": "O algoritmo contém iterações aninhadas sobre os dados. Cada elemento é comparado com todos os outros elementos.",
-      "O(2ⁿ)": "O algoritmo exibe crescimento exponencial, tipicamente de chamadas recursivas que se ramificam múltiplas vezes (como Fibonacci ingênuo). O desempenho degrada rapidamente com entradas maiores.",
-      "O(n!)": "O algoritmo gera todas as permutações ou combinações, resultando em complexidade fatorial. Esta é uma das complexidades mais lentas possíveis e é prática apenas para entradas muito pequenas."
+      "O(2ⁿ)": "O algoritmo apresenta crescimento exponencial, normalmente devido a chamadas recursivas que se ramificam várias vezes (como o Fibonacci ingênuo). O desempenho degrada muito rápido com entradas maiores.",
+      "O(n!)": "O algoritmo gera todas as permutações ou combinações, resultando em complexidade fatorial. É uma das complexidades mais lentas possíveis e só é prática para entradas bem pequenas."
     },
     "suggestions": {
       "O(1)": [
-        "A complexidade de tempo constante é ótima. Desempenho excelente independentemente do tamanho da entrada."
+        "Complexidade constante é o cenário ideal. Desempenho excelente, independentemente do tamanho da entrada."
       ],
       "O(log n)": [
-        "A complexidade logarítmica é muito eficiente. Ótima para operações de busca em dados ordenados."
+        "Complexidade logarítmica é muito eficiente. Ótima para operações de busca em dados ordenados."
       ],
       "O(n)": [
-        "A complexidade linear é eficiente. Isso geralmente é o melhor que você pode alcançar quando precisa examinar cada elemento."
+        "Complexidade linear é eficiente. Geralmente é o melhor que você consegue quando precisa examinar cada elemento."
       ],
       "O(n log n)": [
-        "Isso é ótimo para ordenação baseada em comparação. Bom desempenho para a maioria dos casos de uso."
+        "Essa é a classe ideal para algoritmos de ordenação baseados em comparação. Ótimo desempenho para a maioria dos casos de uso."
       ],
       "O(n²)": [
-        "A complexidade quadrática pode ser lenta para entradas grandes. Considere algoritmos mais eficientes como tabelas hash ou ordenação.",
-        "Para ordenação, considere algoritmos O(n log n) como merge sort ou quick sort."
+        "Complexidade quadrática pode ser lenta para entradas grandes. Considere algoritmos mais eficientes ou estruturas como tabelas hash.",
+        "Para ordenação, prefira algoritmos O(n log n), como merge sort ou quick sort."
       ],
       "O(2ⁿ)": [
-        "A complexidade exponencial cresce muito rapidamente. Considere memoização ou programação dinâmica para otimizar.",
-        "Procure por subproblemas sobrepostos que possam ser armazenados em cache."
+        "Complexidade exponencial cresce muito rápido. Considere memoização ou programação dinâmica para otimizar.",
+        "Procure subproblemas sobrepostos que possam ser armazenados em cache."
       ],
       "O(n!)": [
-        "A complexidade fatorial é extremamente lenta. Considere usar programação dinâmica ou técnicas de poda.",
-        "Se estiver gerando permutações, considere se você realmente precisa de todas elas ou se uma abordagem gananciosa funciona."
+        "Complexidade fatorial é extremamente lenta. Considere programação dinâmica ou técnicas de poda.",
+        "Se estiver gerando permutações, avalie se realmente precisa de todas ou se uma abordagem gananciosa já resolve."
       ]
     }
   },
   "home": {
-    "title": "Analisador Big O",
-    "subtitle": "Descubra a complexidade de seus algoritmos",
-    "description": "Uma ferramenta poderosa para analisar a complexidade temporal de algoritmos em JavaScript, Python e Java. Entenda a notação Big O e otimize seu código.",
+    "title": "Big-O Analyzer",
+    "subtitle": "Descubra a complexidade dos seus algoritmos",
+    "description": "Uma ferramenta para analisar a complexidade de tempo de algoritmos em JavaScript, Python e Java. Entenda a notação Big-O e otimize seu código.",
     "getStarted": "Começar",
-    "tryAnalyzer": "Experimentar o Analisador",
+    "tryAnalyzer": "Experimentar o analisador",
     "features": {
       "title": "Recursos",
       "multiLanguage": {
-        "title": "Múltiplas Linguagens",
-        "description": "Suporte para JavaScript, Python e Java com análise precisa para cada linguagem."
+        "title": "Múltiplas linguagens",
+        "description": "Suporte para JavaScript, Python e Java com análise adaptada para cada linguagem."
       },
       "realTime": {
-        "title": "Análise em Tempo Real",
-        "description": "Obtenha resultados instantâneos sobre a complexidade do seu código enquanto você escreve."
+        "title": "Análise rápida",
+        "description": "Receba resultados sobre a complexidade do seu código em poucos instantes."
       },
       "detailed": {
-        "title": "Análise Detalhada",
-        "description": "Receba explicações claras e sugestões de otimização para melhorar o desempenho do seu algoritmo."
+        "title": "Resultados explicados",
+        "description": "Receba explicações claras e sugestões de otimização para melhorar o desempenho do algoritmo."
       },
       "educational": {
-        "title": "Educacional",
-        "description": "Aprenda sobre complexidade de algoritmos e notação Big O de forma interativa e visual."
+        "title": "Foco em aprendizado",
+        "description": "Aprenda sobre complexidade de algoritmos e Big-O de forma prática e visual."
       }
     },
     "howItWorks": {
-      "title": "Como Funciona",
-      "description": "Nosso analisador usa análise estática avançada para determinar a complexidade temporal do seu código sem executá-lo.",
+      "title": "Como funciona",
+      "description": "O analisador usa análise estática para determinar a complexidade de tempo do seu código sem executá-lo.",
       "step1": {
         "title": "1. Escreva seu código",
         "description": "Use o editor integrado para escrever ou colar seu algoritmo."
@@ -120,71 +120,71 @@
         "description": "Escolha entre JavaScript, Python ou Java."
       },
       "step3": {
-        "title": "3. Analise",
-        "description": "Clique em analisar e receba resultados instantâneos sobre a complexidade."
+        "title": "3. Clique em Analisar",
+        "description": "Receba o resultado da complexidade e sugestões em poucos instantes."
       }
     },
     "cta": {
       "title": "Pronto para começar?",
-      "description": "Experimente o analisador agora e descubra a complexidade dos seus algoritmos.",
-      "button": "Começar a Analisar"
+      "description": "Abra o analisador agora e descubra a complexidade dos seus algoritmos.",
+      "button": "Começar a analisar"
     }
   },
   "about": {
-    "title": "Sobre o Projeto",
-    "subtitle": "Conheça o Big O Analyzer",
+    "title": "Sobre o projeto",
+    "subtitle": "Conheça o Big-O Analyzer",
     "mission": {
-      "title": "Nossa Missão",
-      "description": "O Big O Analyzer foi criado para ajudar desenvolvedores, estudantes e entusiastas de programação a entender melhor a complexidade de algoritmos. Acreditamos que compreender a notação Big O é fundamental para escrever código eficiente e tomar decisões arquiteturais informadas."
+      "title": "Nossa missão",
+      "description": "O Big-O Analyzer foi criado para ajudar desenvolvedores, estudantes e entusiastas a entender melhor a complexidade de algoritmos. Acreditamos que dominar Big-O é fundamental para escrever código eficiente e tomar decisões arquiteturais mais conscientes."
     },
     "features": {
-      "title": "Características Principais",
+      "title": "Principais características",
       "staticAnalysis": {
-        "title": "Análise Estática",
-        "description": "Analisamos seu código sem executá-lo, garantindo segurança e privacidade total."
+        "title": "Análise estática",
+        "description": "Analisamos seu código sem executá-lo, garantindo segurança e privacidade."
       },
       "multiLanguage": {
-        "title": "Suporte Multi-linguagem",
+        "title": "Suporte a múltiplas linguagens",
         "description": "Suporte nativo para JavaScript (ES6+), Python (3.x) e Java (8+)."
       },
       "educational": {
-        "title": "Foco Educacional",
-        "description": "Projetado para ajudar no aprendizado e preparação para entrevistas técnicas."
+        "title": "Foco educacional",
+        "description": "Pensado para aprendizado, prática de entrevistas técnicas e construção de intuição sobre performance."
       },
       "openSource": {
-        "title": "Código Aberto",
-        "description": "Projeto open source, contribuições são bem-vindas!"
+        "title": "Código aberto",
+        "description": "Projeto open source – contribuições são bem-vindas!"
       }
     },
     "technology": {
       "title": "Tecnologias",
-      "description": "Construído com tecnologias modernas para garantir performance e experiência do usuário excepcionais.",
-      "stack": "Stack Tecnológico",
+      "description": "Construído com tecnologias modernas para garantir boa performance e uma experiência fluida.",
+      "stack": "Stack tecnológico",
       "frontend": "Frontend: Next.js 15, React 19, TypeScript, Tailwind CSS",
-      "analysis": "Análise: Pipeline modular de análise estática",
-      "editor": "Editor: Monaco Editor (mesmo editor do VS Code)"
+      "analysis": "Análise: pipeline modular de análise estática",
+      "editor": "Editor: Monaco Editor (o mesmo editor do VS Code)"
     },
     "goals": {
       "title": "Objetivos",
       "item1": "Facilitar o aprendizado de complexidade de algoritmos",
       "item2": "Ajudar na preparação para entrevistas técnicas",
-      "item3": "Fornecer feedback instantâneo sobre eficiência de código",
-      "item4": "Promover boas práticas de programação"
+      "item3": "Fornecer feedback rápido sobre eficiência de código",
+      "item4": "Incentivar boas práticas de programação"
     }
   },
   "contact": {
-    "title": "Contato e Suporte",
+    "title": "Contato e suporte",
     "subtitle": "Estamos aqui para ajudar",
-    "description": "Tem dúvidas, sugestões ou encontrou um problema? Entre em contato conosco!",
+    "description": "Tem dúvidas, sugestões ou encontrou algum problema? Fale com a gente!",
     "support": {
       "title": "Suporte",
-      "description": "Para questões técnicas, bugs ou sugestões de melhorias, por favor abra uma issue no nosso repositório GitHub.",
+      "description": "Para dúvidas técnicas, bugs ou sugestões, abra uma issue no repositório do GitHub.",
       "github": "GitHub",
-      "githubLink": "Visitar Repositório"
+      "githubLink": "Abrir repositório"
     },
     "creators": {
       "title": "Criadores",
-      "description": "Conheça os desenvolvedores por trás do Big O Analyzer",
+      "description": "Conheça quem está por trás do Big-O Analyzer",
       "giovanni": {
         "name": "Giovanni Vicentin",
         "role": "Desenvolvedor"
@@ -197,15 +197,15 @@
       "github": "GitHub"
     },
     "faq": {
-      "title": "Perguntas Frequentes",
-      "description": "Antes de entrar em contato, confira nossa seção de FAQ para respostas rápidas às perguntas mais comuns.",
+      "title": "FAQ",
+      "description": "Antes de entrar em contato, dê uma olhada nas perguntas mais frequentes.",
       "link": "Ver FAQ"
     },
     "community": {
       "title": "Comunidade",
-      "description": "Junte-se à nossa comunidade de desenvolvedores e contribua para o projeto!",
+      "description": "Junte-se à comunidade e contribua com o projeto!",
       "contribute": "Contribuir",
-      "contributeDescription": "Contribuições são bem-vindas! Veja nosso guia de contribuição no GitHub."
+      "contributeDescription": "Veja o guia de contribuição no GitHub e mande seu PR."
     },
     "form": {
       "name": "Nome",
@@ -219,7 +219,778 @@
     }
   },
   "metadata": {
-    "title": "Big O Analyzer",
+    "title": "Big-O Analyzer",
     "description": "Análise de complexidade de algoritmos"
+  },
+  "complexityTypes": {
+    "title": "Tudo o que você precisa saber sobre notação Big-O e tipos de complexidade",
+    "subtitle": "Um guia sobre complexidade de algoritmos e análise de eficiência.",
+    "whatYouNeedToKnow": "O que você precisa saber",
+    "intro1": "Software é, por natureza, movido a dados. Muitos dados. E fazer uso desses dados é o objetivo da programação. Para que um programa use esses dados, muitas vezes precisa começar ordenando tudo em uma ordem lógica – alfabética, cronológica, por tamanho, por data, etc.",
+    "intro2": "Ordenação acontece o tempo todo e representa uma fatia importante de tudo o que é processado em computadores e na internet. É comum ouvir que Quick Sort é um dos algoritmos fundamentais por trás de muito do que a web faz hoje.",
+    "intro3": "Ordenar dados é praticamente um subcampo inteiro em ciência da computação, com diversos algoritmos bem definidos: Quick Sort, Bubble Sort, Selection Sort, Merge Sort, Heap Sort e muitos outros. Cada um com abordagens diferentes para chegar em resultados semelhantes.",
+    "bestTitle": "Mas qual é o melhor?",
+    "best1": "Em geral, \"melhor\" significa \"mais rápido\". É aí que entra Big-O. A notação Big-O, às vezes chamada de análise assintótica, analisa principalmente quantas operações um algoritmo precisa para ordenar uma coleção muito grande de dados. Isso é uma medida de eficiência e permite comparar diretamente um algoritmo com outro.",
+    "best2": "Ao construir um aplicativo pequeno, com poucos dados, esse tipo de análise muitas vezes é desnecessária. Mas quando você trabalha com volumes enormes – como redes sociais ou grandes e-commerces com muitos usuários e produtos – pequenas diferenças entre algoritmos podem se tornar muito relevantes.",
+    "howItWorksTitle": "Como funciona a notação Big-O",
+    "howItWorks1": "Big-O classifica a eficiência de um algoritmo usando \"O\" e \"n\" (por exemplo, \"O(log n)\"), onde:",
+    "howItWorksO": "O representa a ordem de crescimento da função",
+    "howItWorksN": "n é o tamanho da entrada (por exemplo, o comprimento do array a ser processado)",
+    "howItWorks2": "Por exemplo, se um algoritmo exige o seguinte número de operações: f(n) = 6n⁴ − 2n³ + 5",
+    "howItWorks3": "À medida que n cresce muito (tende ao infinito), o termo dominante passa a ser 6n⁴. Os outros termos, 2n³ e 5, se tornam irrelevantes. O mesmo vale para o coeficiente 6. Por isso dizemos que a função tem crescimento O(n⁴).",
+    "typesTitle": "Tipos de complexidade",
+    "examplesLabel": "Exemplos:",
+    "O(1)": {
+      "title": "Tempo constante",
+      "rating": "Excelente",
+      "description": "O algoritmo leva sempre aproximadamente o mesmo tempo, independentemente do tamanho da entrada. Isso significa que ele não depende do número de elementos processados.",
+      "examples": [
+        "Acesso direto em array",
+        "Busca em tabela hash",
+        "Operações push/pop em pilha"
+      ]
+    },
+    "O(log n)": {
+      "title": "Tempo logarítmico",
+      "rating": "Excelente",
+      "description": "O tempo de execução cresce de forma logarítmica em relação ao tamanho da entrada. A cada passo, o problema é reduzido (por exemplo, pela metade).",
+      "examples": [
+        "Busca binária",
+        "Operações em árvores balanceadas",
+        "Busca em skip list"
+      ]
+    },
+    "O(n)": {
+      "title": "Tempo linear",
+      "rating": "Bom",
+      "description": "O tempo cresce proporcionalmente ao tamanho da entrada. Em geral, cada elemento é processado uma vez.",
+      "examples": [
+        "Busca linear",
+        "Percorrer um array",
+        "Encontrar mínimo/máximo"
+      ]
+    },
+    "O(n log n)": {
+      "title": "Tempo linearítmico",
+      "rating": "Bom",
+      "description": "Combina crescimento linear com logarítmico. É típico de algoritmos eficientes de ordenação baseados em dividir e conquistar.",
+      "examples": ["Merge sort", "Heap sort", "Quick sort (caso médio)"]
+    },
+    "O(n²)": {
+      "title": "Tempo quadrático",
+      "rating": "Regular",
+      "description": "O tempo cresce com o quadrado do tamanho da entrada. Costuma aparecer em loops aninhados, quando cada elemento é comparado com todos os outros.",
+      "examples": ["Bubble sort", "Selection sort", "Loops duplos aninhados"]
+    },
+    "O(2ⁿ)": {
+      "title": "Tempo exponencial",
+      "rating": "Ruim",
+      "description": "O tempo dobra a cada novo elemento na entrada. Fica rapidamente inviável, mesmo para tamanhos moderados.",
+      "examples": [
+        "Fibonacci recursivo ingênuo",
+        "Geração de subconjuntos",
+        "Combinações por força bruta"
+      ]
+    },
+    "O(n!)": {
+      "title": "Tempo fatorial",
+      "rating": "Ruim",
+      "description": "O tempo cresce de forma fatorial à medida que o tamanho da entrada aumenta. É extremamente lento, aceitável apenas para entradas bem pequenas.",
+      "examples": [
+        "Caixeiro viajante por força bruta",
+        "Geração de todas as permutações",
+        "Busca exaustiva em grafos"
+      ]
+    },
+    "commonAlgorithmsTitle": "Algoritmos comuns e suas classificações",
+    "commonAlgorithms1": "Entre os algoritmos de ordenação mais usados, O(n log n) costuma ser a melhor complexidade possível. Quick Sort, Heap Sort e Merge Sort são exemplos clássicos. Quick Sort é frequentemente o padrão em muitas bibliotecas de linguagens.",
+    "commonAlgorithms2": "Não existe um único algoritmo mais rápido em todos os cenários. O desempenho depende muito de como os dados chegam (ordenados, quase ordenados, aleatórios, etc.). Cada algoritmo tem casos melhores e piores.",
+    "quickSort": "Quick Sort: Normalmente o padrão, competindo com Merge Sort e Heap Sort, também classificados como O(n log n).",
+    "heapSort": "Heap Sort: Também O(n log n), mas na prática costuma ser mais lento que Quick Sort in-place.",
+    "mergeSort": "Merge Sort: É estável, ou seja, preserva a ordem relativa de elementos iguais na saída, ao contrário do Quick Sort in-place e do Heap Sort.",
+    "bubbleSort": "Bubble / Insertion / Selection Sort: Executam em O(n²), o que, para entradas grandes, pode ser muito mais lento do que algoritmos O(n log n).",
+    "whyItMattersTitle": "Por que isso importa?",
+    "whyItMatters1": "Se a linguagem já oferece um sort eficiente, por que se preocupar com algoritmos e Big-O? E por que empresas cobram isso em entrevistas?",
+    "whyItMatters2": "Porque estudar Big-O ajuda a desenvolver intuição de eficiência. Ao lidar com grandes volumes, você passa a enxergar onde estão os gargalos e onde otimizar gera mais ganho. Isso também se conecta com análise de sensibilidade, importante para resolver problemas reais.",
+    "whyItMatters3": "Se você está se preparando para entrevistas ou quer fortalecer sua base em ciência da computação, entender notação Big-O e complexidade vai te dar vantagem e ajudar a demonstrar melhor seu potencial.",
+    "conclusionTitle": "Conclusão",
+    "conclusion": "Entender complexidade de algoritmos não é só para passar em entrevista. É sobre escrever código mais eficiente, tomar decisões de arquitetura melhores e antecipar problemas de performance. Em muitos casos, você também precisa considerar a complexidade de espaço, escolhendo algoritmos que usam menos memória quando necessário.",
+    "footerText": "Este artigo se baseia em conceitos fundamentais de ciência da computação e práticas comuns da indústria."
+  },
+  "faq": {
+    "title": "Perguntas frequentes",
+    "subtitle": "Respostas sobre notação Big-O e o Big-O Analyzer.",
+    "quickNavigation": "Navegação rápida",
+    "aboutBigO": {
+      "title": "Sobre notação Big-O",
+      "whatIs": {
+        "question": "O que é notação Big-O?",
+        "answer": "Big-O é uma forma matemática de descrever o comportamento de uma função quando a entrada cresce muito. Em ciência da computação, é usada para classificar algoritmos conforme o tempo de execução ou o uso de memória crescem com o tamanho da entrada."
+      },
+      "whyImportant": {
+        "question": "Por que Big-O é importante?",
+        "answer": "Big-O ajuda a comparar algoritmos e escolher a solução mais adequada para cada tamanho de entrada. Em sistemas com grandes volumes de dados, diferenças de complexidade podem impactar diretamente custo, latência e experiência do usuário."
+      },
+      "worstCase": {
+        "question": "O que é o \"pior caso\"?",
+        "answer": "Complexidade de pior caso é o limite máximo de tempo ou memória que um algoritmo pode consumir para uma entrada de tamanho n. Ela garante que o desempenho será, no máximo, aquele, mesmo em cenários desfavoráveis."
+      },
+      "timeVsSpace": {
+        "question": "Tempo vs espaço: qual a diferença?",
+        "answer": "Complexidade de tempo mede como o tempo de execução cresce com o tamanho da entrada. Complexidade de espaço mede como o uso de memória cresce. O Big-O Analyzer foca em tempo, mas em situações reais você deve considerar também espaço."
+      },
+      "lowerBetter": {
+        "question": "Complexidade menor é sempre melhor?",
+        "answer": "Quase sempre, mas não é tão simples. Para entradas pequenas, a constante e a implementação podem fazer um algoritmo O(n²) ser mais rápido que um O(n log n). Além disso, fatores como consumo de memória, simplicidade e manutenção também importam."
+      }
+    },
+    "usingAnalyzer": {
+      "title": "Usando o analisador",
+      "accuracy": {
+        "question": "Quão preciso é o Big-O Analyzer?",
+        "answer": "Ele usa análise estática baseada em heurísticas. Para padrões comuns (loops, recursão, algoritmos clássicos), os resultados costumam ser bem alinhados com a teoria. Para código muito abstrato ou incomum, use o resultado como ponto de partida e complemente com análise manual."
+      },
+      "cantAnalyze": {
+        "question": "Por que não consigo analisar meu código?",
+        "answer": "Quando há erros de sintaxe, o botão de análise é desabilitado. Corrija todos os erros indicados no cabeçalho do editor e tente novamente. O botão também fica desativado durante uma análise em andamento."
+      },
+      "executeCode": {
+        "question": "Meu código é executado?",
+        "answer": "Não. Tudo é feito por análise estática – o código não é executado nem enviado para servidores. Isso torna o processo rápido, privado e seguro."
+      },
+      "multipleFunctions": {
+        "question": "Posso analisar várias funções de uma vez?",
+        "answer": "Pode. O analisador olha para o conjunto do código e, em geral, considera a parte mais custosa (em termos de complexidade) como representativa do algoritmo."
+      },
+      "recursiveUnexpected": {
+        "question": "Minha função recursiva deu um resultado estranho. E agora?",
+        "answer": "Confirme se o nome da função é o mesmo na declaração e nas chamadas recursivas. O analisador reconhece padrões comuns (como fatorial ou Fibonacci). Se o padrão for diferente, ele pode dar uma estimativa mais genérica – nesse caso, vale analisar manualmente."
+      },
+      "betterResults": {
+        "question": "Como obter resultados melhores?",
+        "answer": "Envie funções completas, com início e fim claros, nomes de variáveis descritivos e foco na lógica principal. Evite metaprogramação pesada e abstrações excessivas, pois elas dificultam a análise estática."
+      }
+    },
+    "languageSupport": {
+      "title": "Suporte a linguagens",
+      "supported": {
+        "question": "Quais linguagens são suportadas?",
+        "answer": "Atualmente: JavaScript (ES6+), Python (3.x) e Java (8+). Cada linguagem tem um parser próprio, adaptado à sua sintaxe."
+      },
+      "allFeatures": {
+        "question": "Todos os recursos da linguagem funcionam?",
+        "answer": "O foco está em estruturas que impactam complexidade: funções, loops, condicionais, recursão e alguns métodos de biblioteca. Recursos muito específicos ou avançados podem não ser reconhecidos em todos os casos."
+      },
+      "externalLibs": {
+        "question": "Posso usar bibliotecas externas?",
+        "answer": "Pode. O analisador reconhece a complexidade de alguns métodos de biblioteca padrão (.sort(), sorted(), Collections.sort(), etc.). Para bibliotecas de terceiros, ele geralmente não conhece a implementação interna e assume uma visão mais genérica."
+      },
+      "unsupported": {
+        "question": "E se eu usar um recurso não suportado?",
+        "answer": "O analisador ainda tenta seguir a estrutura do código, mas o resultado pode ser menos preciso. Se algo parecer errado, tente simplificar a função ou separar a parte central do algoritmo."
+      }
+    },
+    "complexityClasses": {
+      "title": "Classes de complexidade",
+      "O(1)": {
+        "question": "O que significa O(1)?",
+        "answer": "Complexidade constante: o tempo não cresce com o tamanho da entrada. Ex.: acessar um elemento por índice em um array."
+      },
+      "O(log n)": {
+        "question": "O que significa O(log n)?",
+        "answer": "Complexidade logarítmica: o tempo cresce como o logaritmo do tamanho da entrada. Ex.: busca binária."
+      },
+      "O(n)": {
+        "question": "O que significa O(n)?",
+        "answer": "Complexidade linear: o tempo cresce proporcionalmente ao tamanho da entrada. Ex.: percorrer um array inteiro."
+      },
+      "O(n log n)": {
+        "question": "O que significa O(n log n)?",
+        "answer": "Complexidade linearítmica: típica de algoritmos de ordenação eficientes como merge sort e quick sort (caso médio)."
+      },
+      "O(n²)": {
+        "question": "O que significa O(n²)?",
+        "answer": "Complexidade quadrática: o tempo cresce com o quadrado do tamanho da entrada. Muito comum em loops duplos aninhados."
+      },
+      "O(2ⁿ)": {
+        "question": "O que significa O(2ⁿ)?",
+        "answer": "Complexidade exponencial: cada elemento extra dobra aproximadamente o tempo. Surge em problemas que exploram todas as combinações."
+      },
+      "O(n!)": {
+        "question": "O que significa O(n!)?",
+        "answer": "Complexidade fatorial: cresce ainda mais rápido que exponencial, típica de algoritmos que geram todas as permutações possíveis."
+      }
+    },
+    "limitations": {
+      "title": "Limitações e solução de problemas",
+      "analyzerLimitations": {
+        "question": "Quais são as limitações do analisador?",
+        "answer": "Ele é heurístico, não uma prova formal. Não mede complexidade de espaço, pode não entender metaprogramação e bibliotecas externas complexas, e prioriza clareza didática em vez de exatidão absoluta."
+      },
+      "noSpace": {
+        "question": "Por que não analisa espaço?",
+        "answer": "O foco desta versão é tempo de execução. Analisar espaço exige rastrear alocações e estruturas em detalhes, o que é um passo futuro possível."
+      },
+      "incorrectResult": {
+        "question": "Achei o resultado errado. O que faço?",
+        "answer": "Revise se o código está claro, se não há truques sintáticos e, se necessário, simplifique a função principal para análise. Use o resultado como apoio, não como verdade absoluta."
+      },
+      "trustSuggestions": {
+        "question": "Posso confiar nas sugestões?",
+        "answer": "As sugestões são genéricas e baseadas em boas práticas. Elas são um ponto de partida; sempre avalie no contexto do seu problema e das suas restrições."
+      },
+      "offline": {
+        "question": "Funciona offline?",
+        "answer": "Sim. Depois que a página carrega, toda a análise é feita no seu navegador, sem envio de código para servidores."
+      },
+      "reportIssues": {
+        "question": "Como reportar problemas ou sugerir melhorias?",
+        "answer": "Abra uma issue no repositório do GitHub com um exemplo de código e a descrição do problema ou sugestão."
+      }
+    },
+    "stillHaveQuestions": "Ainda com dúvidas?",
+    "stillHaveQuestionsText": "Se não encontrou a resposta que procura, veja outros recursos ou entre em contato.",
+    "userGuide": "Guia do usuário",
+    "gettingStarted": "Primeiros passos",
+    "howItWorks": "Como funciona",
+    "contactUs": "Fale conosco",
+    "footerText": "Não encontrou o que procurava? Veja o {userGuide} ou {contact}.",
+    "userGuideLink": "Guia do usuário",
+    "contactLink": "contato"
+  },
+  "userGuide": {
+    "title": "Guia do usuário",
+    "subtitle": "Como usar o Big-O Analyzer, passo a passo.",
+    "tableOfContents": "Índice",
+    "interfaceOverview": {
+      "title": "Visão geral da interface",
+      "description": "A interface do Big-O Analyzer é dividida em três áreas principais:",
+      "codeEditor": {
+        "title": "Editor de código",
+        "description": "No painel esquerdo, o editor Monaco permite escrever ou colar seu código, com realce de sintaxe, IntelliSense e validação em tempo real."
+      },
+      "controlPanel": {
+        "title": "Painel de controle",
+        "description": "Na parte superior, você encontra o seletor de linguagem, de tema e o botão de análise."
+      },
+      "resultsPanel": {
+        "title": "Painel de resultados",
+        "description": "No painel direito, são exibidos a complexidade, a explicação e as sugestões de otimização."
+      },
+      "tip": "Dica: no desktop, arraste o divisor entre editor e resultados para redimensionar os painéis."
+    },
+    "editorFeatures": {
+      "title": "Recursos do editor",
+      "description": "O Monaco traz uma experiência parecida com VS Code:",
+      "syntaxHighlighting": {
+        "title": "Destaque de sintaxe",
+        "description": "Palavras-chave, strings, comentários e operadores têm cores distintas, facilitando a leitura."
+      },
+      "intelliSense": {
+        "title": "IntelliSense",
+        "description": "Sugestões de autocompletar enquanto você digita. Use Ctrl+Espaço (ou Cmd+Espaço no Mac) para forçar a sugestão."
+      },
+      "realTimeValidation": {
+        "title": "Validação em tempo real",
+        "description": "Erros de sintaxe aparecem sublinhados no código e o contador de erros é mostrado no cabeçalho do editor."
+      },
+      "keyboardShortcuts": {
+        "title": "Atalhos de teclado",
+        "formatDocument": "Formatar documento",
+        "find": "Localizar",
+        "replace": "Substituir",
+        "goToLine": "Ir para linha",
+        "toggleComment": "Comentar/descomentar"
+      }
+    },
+    "languageSelection": {
+      "title": "Seleção de linguagem",
+      "description": "Escolha a linguagem no painel superior.",
+      "javascript": {
+        "title": "JavaScript",
+        "description": "Suporte a ES6+ incluindo:",
+        "features": [
+          "Arrow functions",
+          "Async/await",
+          "Desestruturação",
+          "Template literals",
+          "Sintaxe moderna"
+        ]
+      },
+      "python": {
+        "title": "Python",
+        "description": "Suporte a Python 3.x incluindo:",
+        "features": [
+          "List comprehensions",
+          "Geradores",
+          "Type hints",
+          "f-strings",
+          "Biblioteca padrão"
+        ]
+      },
+      "java": {
+        "title": "Java",
+        "description": "Suporte a Java 8+ incluindo:",
+        "features": [
+          "Expressões lambda",
+          "Streams API",
+          "Collections Framework",
+          "Generics",
+          "Bibliotecas padrão"
+        ]
+      },
+      "warning": "Importante: ao trocar de linguagem, o editor pode carregar um exemplo padrão. Salve seu código antes de mudar, se quiser preservá-lo."
+    },
+    "themeCustomization": {
+      "title": "Personalização de tema",
+      "description": "Três temas de editor estão disponíveis:",
+      "defaultDark": {
+        "title": "Escuro padrão",
+        "description": "Ideal para ambientes com pouca luz."
+      },
+      "defaultLight": {
+        "title": "Claro padrão",
+        "description": "Melhor em ambientes bem iluminados."
+      },
+      "highContrast": {
+        "title": "Alto contraste",
+        "description": "Focado em acessibilidade, com contraste máximo."
+      },
+      "note": "O tema afeta apenas o editor; o restante da interface segue o tema do sistema."
+    },
+    "runningAnalysis": {
+      "title": "Executando a análise",
+      "analyzeButton": {
+        "title": "Botão Analisar",
+        "description": "Clique em \"Analisar\" para iniciar o processo. O botão fica desabilitado se:",
+        "reasons": [
+          "Há erros de sintaxe no código",
+          "Uma análise já está em andamento"
+        ]
+      },
+      "analysisProcess": {
+        "title": "O que acontece na análise",
+        "description": "Durante a análise, um loader é exibido. Em alto nível, o processo passa por:",
+        "steps": [
+          "Conversão para Árvore de Sintaxe Abstrata (AST)",
+          "Normalização em uma representação intermediária",
+          "Construção de um grafo de fluxo de controle (CFG)",
+          "Análise de loops e recursão",
+          "Cálculo da complexidade e geração dos resultados"
+        ]
+      },
+      "note": "Toda a análise é feita localmente no navegador."
+    },
+    "understandingResults": {
+      "title": "Entendendo os resultados",
+      "description": "Ao final da análise, você verá:",
+      "worstCase": {
+        "title": "Complexidade do pior caso",
+        "description": "A notação Big-O final. O badge é colorido conforme a classe:",
+        "green": "O(1), O(log n)",
+        "yellow": "O(n)",
+        "orange": "O(n log n), O(n²)",
+        "red": "O(2ⁿ), O(n!)"
+      },
+      "explanation": {
+        "title": "Explicação",
+        "description": "Um texto que justifica a complexidade calculada, apontando loops, recursão e padrões relevantes."
+      },
+      "suggestions": {
+        "title": "Sugestões de otimização",
+        "description": "Ideias para reduzir a complexidade ou tornar o algoritmo mais eficiente.",
+        "items": [
+          "Trocar estruturas de dados",
+          "Reduzir níveis de loops aninhados",
+          "Aplicar dividir e conquistar",
+          "Aproveitar métodos nativos otimizados",
+          "Remover cálculos redundantes"
+        ]
+      },
+      "reference": {
+        "title": "Referência de complexidade",
+        "description": "Uma visão geral das classes de O(1) até O(n!), para comparar o seu resultado com outras complexidades possíveis."
+      }
+    },
+    "commonScenarios": {
+      "title": "Cenários comuns",
+      "singleFunction": {
+        "title": "Função única",
+        "description": "De preferência, envie uma função completa, com parâmetros e return, em vez de apenas o corpo."
+      },
+      "multipleFunctions": {
+        "title": "Múltiplas funções",
+        "description": "Você pode incluir mais de uma função; o analisador considera o fluxo como um todo e foca na parte mais custosa."
+      },
+      "javaClasses": {
+        "title": "Classes em Java",
+        "description": "Inclua a classe e os métodos relevantes. A análise foca na implementação dos métodos, não nos detalhes de encapsulamento."
+      },
+      "recursiveFunctions": {
+        "title": "Recursão",
+        "description": "Para boa detecção de recursão, mantenha o mesmo nome na definição e nas chamadas. Padrões clássicos (como fatorial) são reconhecidos com mais facilidade."
+      }
+    },
+    "troubleshooting": {
+      "title": "Solução de problemas",
+      "buttonDisabled": {
+        "title": "Botão desabilitado",
+        "causes": "Possíveis causas:",
+        "reasons": [
+          "Erros de sintaxe ainda presentes",
+          "Análise em andamento",
+          "Código vazio"
+        ],
+        "solution": "Corrija os erros, aguarde a análise atual terminar ou adicione código antes de tentar novamente."
+      },
+      "unexpectedComplexity": {
+        "title": "Resultado inesperado",
+        "causes": "Possíveis causas:",
+        "reasons": [
+          "Uso de metaprogramação",
+          "Padrões de código muito abstratos",
+          "Funções muito grandes sem divisão em partes menores"
+        ],
+        "solution": "Tente isolar a função principal, remover detalhes não essenciais e rodar a análise novamente."
+      },
+      "syntaxErrors": {
+        "title": "Erros de sintaxe não aparecem",
+        "causes": "Possíveis causas:",
+        "reasons": [
+          "Em JavaScript, os erros vêm do próprio Monaco",
+          "Em Python/Java, validadores específicos podem levar um instante para acusar erro"
+        ],
+        "solution": "Espere alguns segundos, tente rodar a análise ou reformatar o código para facilitar a detecção."
+      },
+      "takesTooLong": {
+        "title": "Análise demorando",
+        "description": "Em geral, a análise leva milissegundos. Se parecer travada, tente:",
+        "solutions": [
+          "Diminuir o tamanho do código",
+          "Simplificar estruturas muito aninhadas",
+          "Recarregar a página"
+        ]
+      }
+    },
+    "bestPractices": {
+      "title": "Boas práticas",
+      "completeCode": {
+        "title": "Código completo",
+        "description": "Prefira funções completas com início, meio e fim claros."
+      },
+      "descriptiveNames": {
+        "title": "Nomes descritivos",
+        "description": "Variáveis como left/right/mid facilitam a identificação de padrões como busca binária."
+      },
+      "coreLogic": {
+        "title": "Foque na lógica central",
+        "description": "Imports, wrappers de I/O e detalhes de interface geralmente não são necessários para entender a complexidade."
+      },
+      "verifyManually": {
+        "title": "Confirme manualmente",
+        "description": "Use o resultado como apoio para seu próprio raciocínio, especialmente em problemas mais complexos."
+      },
+      "learning": {
+        "title": "Use como ferramenta de estudo",
+        "description": "Compare o que você esperava de complexidade com o que o analisador retorna e veja onde seu raciocínio pode ser refinado."
+      }
+    },
+    "additionalResources": {
+      "title": "Recursos adicionais",
+      "description": "Aprofunde seus estudos em algoritmos e Big-O:",
+      "gettingStarted": "Primeiros passos",
+      "howItWorks": "Como funciona",
+      "complexityTypes": "Tipos de complexidade",
+      "continue": "Ir para Tipos de complexidade"
+    },
+    "footerText": "Precisa de mais ajuda? Veja o {faq} ou {contact}.",
+    "faqLink": "FAQ",
+    "contactLink": "contato"
+  },
+  "howItWorks": {
+    "title": "Como funciona o Big-O Analyzer",
+    "subtitle": "Entenda o pipeline de análise por trás do resultado.",
+    "overview": {
+      "title": "Visão geral",
+      "description1": "O Big-O Analyzer usa um pipeline de análise estática para estimar a complexidade de tempo do código sem executá-lo.",
+      "description2": "Esse pipeline é dividido em estágios, cada um enriquecendo a análise anterior até chegar a uma classificação final de complexidade."
+    },
+    "pipeline": {
+      "title": "Pipeline de análise",
+      "stage1": {
+        "title": "Estágio 1: Parsing",
+        "subtitle": "Código-fonte → AST",
+        "description": "O código é convertido em uma Árvore de Sintaxe Abstrata (AST), com nós representando estruturas como funções, loops e condicionais.",
+        "points": [
+          "Remoção de comentários e strings para reduzir falsos positivos",
+          "Tokenização por regex e palavras-chave",
+          "Geração de uma AST específica para cada linguagem",
+          "Coleta de metadados relevantes (nome de função, posição, etc.)"
+        ],
+        "note": "O parser é leve: foca em estrutura, não em todos os detalhes da linguagem."
+      },
+      "stage2": {
+        "title": "Estágio 2: Normalização",
+        "subtitle": "AST → IR",
+        "description": "Transforma a AST em uma Representação Intermediária (IR) agnóstica de linguagem.",
+        "points": [
+          "Mapeia nós específicos para tipos genéricos (FUNCTION_DEF, LOOP, CONDITIONAL, CALL, STATEMENT)",
+          "Preserva nomes de funções e informações de escopo",
+          "Gera uma lista plana de nós IR com IDs estáveis"
+        ]
+      },
+      "stage3": {
+        "title": "Estágio 3: Construção do IR",
+        "subtitle": "IR → Grafo básico",
+        "description": "Constrói um grafo base de fluxo de execução a partir do IR.",
+        "points": [
+          "Criação de nós de entrada (ENTRY) e saída (EXIT)",
+          "Conexão sequencial de nós, refletindo a ordem de execução",
+          "Preparação para enriquecer o grafo com estruturas de controle no próximo estágio"
+        ],
+        "note": "Esse grafo é a base para entender o fluxo do programa."
+      },
+      "stage4": {
+        "title": "Estágio 4: CFG",
+        "subtitle": "Grafo de fluxo de controle completo",
+        "description": "Enriquece o grafo com estruturas de decisão e repetição.",
+        "points": [
+          "Ramificações para condicionais (true/false)",
+          "Arestas de volta para loops",
+          "Marcação de pontos de entrada e saída em blocos condicionais",
+          "Identificação de chamadas recursivas"
+        ],
+        "utilities": {
+          "title": "Com isso, é possível:",
+          "items": [
+            "Contar loops e profundidade de aninhamento",
+            "Detectar recursão",
+            "Identificar caminhos mais custosos"
+          ]
+        }
+      },
+      "stage5": {
+        "title": "Estágio 5: Análise de limites",
+        "subtitle": "Loops e recursão",
+        "description": "Um analisador de limites passa pelo código para entender quantas vezes cada parte pode executar.",
+        "points": [
+          "Detecção de loops e cálculo de profundidade máxima",
+          "Detecção de padrões de recursão por nome de função",
+          "Identificação de hints de dividir e conquistar (particionamentos, divisão por 2, etc.)",
+          "Reconhecimento de padrões específicos como busca binária"
+        ],
+        "note": "O resultado é um objeto com informações de laços, recursão e profundidade que alimentam a etapa final."
+      },
+      "stage6": {
+        "title": "Estágio 6: Avaliação de complexidade",
+        "subtitle": "Classificação final",
+        "description": "Combina todos os dados anteriores para chegar a um Big-O final.",
+        "points": [
+          "Reconhecimento de chamadas nativas com complexidade conhecida",
+          "Matching de padrões (busca binária, sorts clássicos, etc.)",
+          "Análise de recursões exponenciais e fatoriais",
+          "Uso da profundidade de loops e das ramificações para estimar O(n), O(n²), O(n log n)…"
+        ],
+        "output": "Saída: uma única classe de pior caso (O(1), O(n), O(n log n), O(n²), O(2ⁿ), O(n!) etc.)."
+      }
+    },
+    "patternRecognition": {
+      "title": "Reconhecimento de padrões",
+      "description": "Além da estrutura, o analisador tenta reconhecer algoritmos e chamadas típicas.",
+      "nativeMethods": {
+        "title": "Métodos nativos",
+        "description": "Alguns métodos de biblioteca têm complexidades bem conhecidas:",
+        "javascript": "JavaScript: .sort(), .map(), .filter()…",
+        "python": "Python: sorted(), heapq, bisect…",
+        "java": "Java: Collections.sort(), Arrays.sort(), etc."
+      },
+      "algorithmPatterns": {
+        "title": "Padrões de algoritmo",
+        "description": "Entre os padrões reconhecidos, estão:",
+        "items": [
+          "Busca binária (left/right/mid)",
+          "Merge sort",
+          "Quick sort (particionamento)",
+          "Loops aninhados",
+          "Backtracking recursivo"
+        ]
+      }
+    },
+    "exampleWalkthrough": {
+      "title": "Exemplo: busca binária",
+      "description": "Um exemplo simplificado de como o código é processado:",
+      "inputCode": "Código de entrada",
+      "step1": {
+        "title": "Parsing",
+        "description": "Identifica a função, o loop while e as condicionais."
+      },
+      "step2": {
+        "title": "Normalização",
+        "description": "Transforma nodes da AST em nós FUNCTION_DEF, LOOP, CONDITIONAL no IR."
+      },
+      "step3": {
+        "title": "CFG",
+        "description": "Cria o grafo com uma aresta de volta no loop."
+      },
+      "step4": {
+        "title": "Limites",
+        "description": "Detecta um único loop com divisão por 2 usando left/right/mid."
+      },
+      "step5": {
+        "title": "Complexidade",
+        "description": "Reconhece o padrão de busca binária e classifica como O(log n)."
+      }
+    },
+    "limitations": {
+      "title": "Limitações e decisões de design",
+      "heuristicBased": {
+        "title": "Heurístico, não formal",
+        "description": "O objetivo é ser rápido e útil para estudo, não provar matematicamente a complexidade."
+      },
+      "doesNotAnalyze": {
+        "title": "O que não entra na análise",
+        "items": [
+          "Complexidade de espaço em detalhes",
+          "Metaprogramação (eval, reflection avançada, geração dinâmica de código)",
+          "Detalhes internos de bibliotecas externas",
+          "Casos extremamente otimizados ou não convencionais"
+        ]
+      },
+      "designPhilosophy": {
+        "title": "Filosofia",
+        "description": "O foco é:",
+        "items": [
+          "Feedback rápido",
+          "Facilidade de compreensão",
+          "Prática para entrevistas",
+          "Apoio para aprendizado de algoritmos"
+        ],
+        "note": "Para cenários críticos de produção, combine com testes de performance reais e ferramentas de profiling."
+      }
+    },
+    "architecture": {
+      "title": "Visão geral da arquitetura",
+      "description": "Cada estágio do pipeline é modular, facilitando evolução e suporte a novas linguagens.",
+      "modularDesign": {
+        "title": "Design modular",
+        "parsers": "Parsers: um por linguagem",
+        "normalizer": "Normalizador: converte para IR comum",
+        "cfgBuilder": "CFG Builder: monta e analisa o grafo",
+        "boundsAnalyzer": "Bounds Analyzer: foca em loops e recursão",
+        "evaluator": "Evaluator: decide a classe de complexidade"
+      },
+      "conclusion": "Essa separação torna mais simples adicionar melhorias pontuais sem quebrar o restante do sistema."
+    },
+    "nextSteps": {
+      "title": "Próximos passos",
+      "description": "Agora que você viu os bastidores da análise, experimente com seus próprios algoritmos.",
+      "tryAnalyzer": "Abrir analisador",
+      "viewComplexity": "Ver tipos de complexidade",
+      "continue": "Ir para o Guia do usuário"
+    },
+    "footerText": "Para mais detalhes, veja o {faq} ou o {userGuide}.",
+    "faqLink": "FAQ",
+    "userGuideLink": "Guia do usuário"
+  },
+  "gettingStarted": {
+    "title": "Primeiros passos com o Big-O Analyzer",
+    "subtitle": "Use o Big-O Analyzer para entender a complexidade de tempo dos seus algoritmos.",
+    "quickStart": {
+      "title": "Início rápido",
+      "description1": "Cole ou escreva seu algoritmo, selecione a linguagem e clique em Analisar. Em poucos instantes você vê a complexidade, uma explicação e sugestões.",
+      "tryAnalyzer": "Experimentar o analisador",
+      "learnHow": "Ver como funciona"
+    },
+    "stepByStep": {
+      "title": "Guia passo a passo",
+      "step1": {
+        "title": "1. Selecione a linguagem",
+        "description": "Escolha JavaScript, Python ou Java."
+      },
+      "step2": {
+        "title": "2. Escreva ou cole seu código",
+        "description": "Use o editor integrado, com destaque de sintaxe e IntelliSense, para escrever sua solução."
+      },
+      "step3": {
+        "title": "3. Corrija erros de sintaxe",
+        "description": "Verifique o contador de erros e corrija todos antes de analisar.",
+        "validation": "Sem sintaxe válida não há análise confiável."
+      },
+      "step4": {
+        "title": "4. Clique em Analisar",
+        "description": "O pipeline de análise é executado e gera a classificação de complexidade.",
+        "note": "Tudo acontece em milissegundos, direto no navegador."
+      },
+      "step5": {
+        "title": "5. Revise o resultado",
+        "description": "Veja a complexidade de pior caso, a explicação e as sugestões para possíveis melhorias.",
+        "worstCase": "Complexidade do pior caso (Big-O)",
+        "explanation": "Texto explicando como a complexidade foi inferida",
+        "suggestions": "Sugestões de otimização em linguagem simples"
+      }
+    },
+    "supportedLanguages": {
+      "title": "Linguagens suportadas",
+      "javascript": {
+        "title": "JavaScript",
+        "description": "Pensado para código de entrevistas, scripts e exemplos em ES6+."
+      },
+      "python": {
+        "title": "Python",
+        "description": "Suporta estruturas e padrões típicos de algoritmos em Python 3."
+      },
+      "java": {
+        "title": "Java",
+        "description": "Focado em Java 8+, com atenção a coleções e streams."
+      }
+    },
+    "tips": {
+      "title": "Dicas e boas práticas",
+      "completeFunctions": {
+        "title": "Envie funções completas",
+        "description": "Funções bem definidas (com parâmetros, corpo e return) geram análises mais claras."
+      },
+      "meaningfulNames": {
+        "title": "Nomes que explicam o código",
+        "description": "Nomes descritivos deixam mais fácil tanto para você quanto para o analisador entender a intenção do algoritmo."
+      },
+      "coreLogic": {
+        "title": "Foque no núcleo do algoritmo",
+        "description": "Você não precisa incluir código de interface, I/O ou configuração; mantenha apenas a parte que realmente faz o cálculo."
+      },
+      "limitations": {
+        "title": "Conheça os limites",
+        "description": "Lembre que o resultado é uma estimativa baseada em heurísticas; use em conjunto com o seu próprio raciocínio."
+      }
+    },
+    "useCases": {
+      "title": "Casos de uso",
+      "learning": {
+        "title": "Estudo de algoritmos",
+        "description": "Implemente um algoritmo, tente prever sua complexidade e use o analisador para conferir sua resposta."
+      },
+      "interviews": {
+        "title": "Preparação para entrevistas",
+        "description": "Pratique soluções de problemas clássicos e veja se está chegando na complexidade esperada."
+      },
+      "optimization": {
+        "title": "Otimizar código existente",
+        "description": "Cole trechos de código reais e veja onde há espaço para reduzir complexidade."
+      },
+      "educational": {
+        "title": "Uso em sala de aula",
+        "description": "Professores podem usar o Big-O Analyzer para demonstrar, ao vivo, como pequenas mudanças no código impactam a complexidade."
+      }
+    },
+    "nextSteps": {
+      "title": "Pronto para testar?",
+      "description": "Abra o analisador, escreva seu primeiro algoritmo e veja o resultado. Depois, explore a seção de tipos de complexidade para aprofundar seu entendimento.",
+      "openAnalyzer": "Abrir analisador",
+      "viewComplexity": "Ver tipos de complexidade",
+      "continue": "Ir para Como funciona"
+    },
+    "footerText": "Precisa de ajuda? Veja o {faq} ou o {userGuide}.",
+    "faqLink": "FAQ",
+    "userGuideLink": "Guia do usuário"
   }
 }
