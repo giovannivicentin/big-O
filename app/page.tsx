@@ -84,7 +84,7 @@ export default function Home() {
             color={[0.3, 0.8, 1]}
             amplitude={1.4}
             distance={0.3}
-            enableMouseInteraction={true}
+            enableMouseInteraction={false}
           />
         </div>
 
