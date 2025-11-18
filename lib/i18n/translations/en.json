@@ -35,8 +35,8 @@
     "subtitle": "Discover the complexity of your algorithms",
     "selectLanguage": "Select Language",
     "selectTheme": "Select Theme",
-    "defaultDark": "Default Dark",
-    "defaultLight": "Default Light",
+    "defaultDark": "Dark Theme",
+    "defaultLight": "Light Theme",
     "highContrast": "High Contrast"
   },
   "complexity": {
