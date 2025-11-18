@@ -1,5 +1,6 @@
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import {
@@ -16,20 +17,36 @@ import {
   Sparkles,
   ArrowRight,
 } from "lucide-react";
+import { useTranslation } from "@/hooks/use-translation";
 
 export default function UserGuide() {
+  const { t, tArray } = useTranslation();
+
+  // Safely get feature arrays (avoid "Object is possibly undefined")
+  const jsFeatures =
+    (tArray("userGuide.languageSelection.javascript.features") as string[]) ??
+    [];
+  const pythonFeatures =
+    (tArray("userGuide.languageSelection.python.features") as string[]) ?? [];
+  const javaFeatures =
+    (tArray("userGuide.languageSelection.java.features") as string[]) ?? [];
+
+  // Footer text: string interpolations only (avoid JSX in t())
+  const footerText = t("userGuide.footerText", {
+    faq: t("userGuide.faqLink"),
+    contact: t("userGuide.contactLink"),
+  });
+
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b border-border bg-card">
         <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
           <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            User Guide
+            {t("userGuide.title")}
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Complete guide to using the Big-O Analyzer. Learn about all
-            features, interface elements, and how to get the most accurate
-            results.
+            {t("userGuide.subtitle")}
           </p>
         </div>
       </header>
@@ -39,7 +56,7 @@ export default function UserGuide() {
         {/* Table of Contents */}
         <section className="mb-12">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
-            Table of Contents
+            {t("userGuide.tableOfContents")}
           </h2>
           <Card>
             <CardContent className="pt-6">
@@ -106,25 +123,23 @@ export default function UserGuide() {
         {/* Interface Overview */}
         <section id="interface-overview" className="mb-12 scroll-mt-8">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
-            1. Interface Overview
+            {t("userGuide.interfaceOverview.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>
-              The Big-O Analyzer interface is divided into three main areas:
-            </p>
+            <p>{t("userGuide.interfaceOverview.description")}</p>
             <div className="grid gap-4 md:grid-cols-3">
               <Card>
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <Code className="h-5 w-5 text-primary" />
-                    <CardTitle className="text-lg">Code Editor</CardTitle>
+                    <CardTitle className="text-lg">
+                      {t("userGuide.interfaceOverview.codeEditor.title")}
+                    </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    The left panel contains the Monaco editor where you write or
-                    paste your code. It features syntax highlighting,
-                    IntelliSense, and real-time validation.
+                    {t("userGuide.interfaceOverview.codeEditor.description")}
                   </p>
                 </CardContent>
               </Card>
@@ -133,14 +148,14 @@ export default function UserGuide() {
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <Settings className="h-5 w-5 text-primary" />
-                    <CardTitle className="text-lg">Control Panel</CardTitle>
+                    <CardTitle className="text-lg">
+                      {t("userGuide.interfaceOverview.controlPanel.title")}
+                    </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    The top bar contains language selector, theme selector, and
-                    the Analyze button. Use these to configure your analysis
-                    environment.
+                    {t("userGuide.interfaceOverview.controlPanel.description")}
                   </p>
                 </CardContent>
               </Card>
@@ -149,22 +164,21 @@ export default function UserGuide() {
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <FileText className="h-5 w-5 text-primary" />
-                    <CardTitle className="text-lg">Results Panel</CardTitle>
+                    <CardTitle className="text-lg">
+                      {t("userGuide.interfaceOverview.resultsPanel.title")}
+                    </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    The right panel displays analysis results including
-                    complexity classification, explanations, and optimization
-                    suggestions.
+                    {t("userGuide.interfaceOverview.resultsPanel.description")}
                   </p>
                 </CardContent>
               </Card>
             </div>
             <div className="bg-muted p-4 rounded-lg">
               <p className="text-sm text-muted-foreground">
-                <strong>Tip:</strong> You can resize the panels by dragging the
-                divider between the editor and results panel (desktop only).
+                {t("userGuide.interfaceOverview.tip")}
               </p>
             </div>
           </div>
@@ -173,26 +187,23 @@ export default function UserGuide() {
         {/* Editor Features */}
         <section id="editor-features" className="mb-12 scroll-mt-8">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
-            2. Editor Features
+            {t("userGuide.editorFeatures.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>
-              The Monaco editor provides a professional coding experience with
-              features similar to VS Code:
-            </p>
+            <p>{t("userGuide.editorFeatures.description")}</p>
             <div className="space-y-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Code className="h-5 w-5" />
-                    Syntax Highlighting
+                    {t("userGuide.editorFeatures.syntaxHighlighting.title")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Code is automatically colorized based on syntax. Keywords,
-                    strings, comments, and operators are highlighted differently
-                    for better readability.
+                    {t(
+                      "userGuide.editorFeatures.syntaxHighlighting.description"
+                    )}
                   </p>
                 </CardContent>
               </Card>
@@ -201,20 +212,12 @@ export default function UserGuide() {
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Code className="h-5 w-5" />
-                    IntelliSense
+                    {t("userGuide.editorFeatures.intelliSense.title")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Get code completion suggestions as you type. Press{" "}
-                    <kbd className="bg-muted px-2 py-1 rounded text-xs">
-                      Ctrl+Space
-                    </kbd>{" "}
-                    (or{" "}
-                    <kbd className="bg-muted px-2 py-1 rounded text-xs">
-                      Cmd+Space
-                    </kbd>{" "}
-                    on Mac) to trigger autocomplete.
+                    {t("userGuide.editorFeatures.intelliSense.description")}
                   </p>
                 </CardContent>
               </Card>
@@ -223,14 +226,14 @@ export default function UserGuide() {
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <AlertCircle className="h-5 w-5" />
-                    Real-Time Validation
+                    {t("userGuide.editorFeatures.realTimeValidation.title")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Syntax errors are detected and highlighted in real-time.
-                    Error count is displayed in the editor header. You must fix
-                    all errors before running analysis.
+                    {t(
+                      "userGuide.editorFeatures.realTimeValidation.description"
+                    )}
                   </p>
                 </CardContent>
               </Card>
@@ -239,37 +242,55 @@ export default function UserGuide() {
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Code className="h-5 w-5" />
-                    Keyboard Shortcuts
+                    {t("userGuide.editorFeatures.keyboardShortcuts.title")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2 text-sm text-muted-foreground">
                     <div className="flex items-center justify-between">
-                      <span>Format Document</span>
+                      <span>
+                        {t(
+                          "userGuide.editorFeatures.keyboardShortcuts.formatDocument"
+                        )}
+                      </span>
                       <kbd className="bg-muted px-2 py-1 rounded text-xs">
                         Shift+Alt+F
                       </kbd>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span>Find</span>
+                      <span>
+                        {t("userGuide.editorFeatures.keyboardShortcuts.find")}
+                      </span>
                       <kbd className="bg-muted px-2 py-1 rounded text-xs">
                         Ctrl+F
                       </kbd>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span>Replace</span>
+                      <span>
+                        {t(
+                          "userGuide.editorFeatures.keyboardShortcuts.replace"
+                        )}
+                      </span>
                       <kbd className="bg-muted px-2 py-1 rounded text-xs">
                         Ctrl+H
                       </kbd>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span>Go to Line</span>
+                      <span>
+                        {t(
+                          "userGuide.editorFeatures.keyboardShortcuts.goToLine"
+                        )}
+                      </span>
                       <kbd className="bg-muted px-2 py-1 rounded text-xs">
                         Ctrl+G
                       </kbd>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span>Toggle Comment</span>
+                      <span>
+                        {t(
+                          "userGuide.editorFeatures.keyboardShortcuts.toggleComment"
+                        )}
+                      </span>
                       <kbd className="bg-muted px-2 py-1 rounded text-xs">
                         Ctrl+/
                       </kbd>
@@ -284,82 +305,80 @@ export default function UserGuide() {
         {/* Language Selection */}
         <section id="language-selection" className="mb-12 scroll-mt-8">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
-            3. Language Selection
+            {t("userGuide.languageSelection.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>
-              Select your programming language from the dropdown in the control
-              panel. The analyzer supports three languages:
-            </p>
+            <p>{t("userGuide.languageSelection.description")}</p>
             <div className="grid gap-4 md:grid-cols-3">
+              {/* JavaScript */}
               <Card>
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <Languages className="h-5 w-5 text-primary" />
-                    <CardTitle className="text-lg">JavaScript</CardTitle>
+                    <CardTitle className="text-lg">
+                      {t("userGuide.languageSelection.javascript.title")}
+                    </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground mb-3">
-                    Supports ES6+ features including:
+                    {t("userGuide.languageSelection.javascript.description")}
                   </p>
                   <ul className="space-y-1 text-sm text-muted-foreground ml-4 list-disc">
-                    <li>Arrow functions</li>
-                    <li>Async/await</li>
-                    <li>Destructuring</li>
-                    <li>Template literals</li>
-                    <li>Modern syntax</li>
+                    {jsFeatures.map((feature, idx) => (
+                      <li key={idx}>{feature}</li>
+                    ))}
                   </ul>
                 </CardContent>
               </Card>
 
+              {/* Python */}
               <Card>
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <Languages className="h-5 w-5 text-primary" />
-                    <CardTitle className="text-lg">Python</CardTitle>
+                    <CardTitle className="text-lg">
+                      {t("userGuide.languageSelection.python.title")}
+                    </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground mb-3">
-                    Supports Python 3.x features including:
+                    {t("userGuide.languageSelection.python.description")}
                   </p>
                   <ul className="space-y-1 text-sm text-muted-foreground ml-4 list-disc">
-                    <li>List comprehensions</li>
-                    <li>Generators</li>
-                    <li>Type hints</li>
-                    <li>f-strings</li>
-                    <li>Standard library</li>
+                    {pythonFeatures.map((feature, idx) => (
+                      <li key={idx}>{feature}</li>
+                    ))}
                   </ul>
                 </CardContent>
               </Card>
 
+              {/* Java */}
               <Card>
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <Languages className="h-5 w-5 text-primary" />
-                    <CardTitle className="text-lg">Java</CardTitle>
+                    <CardTitle className="text-lg">
+                      {t("userGuide.languageSelection.java.title")}
+                    </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground mb-3">
-                    Supports Java 8+ features including:
+                    {t("userGuide.languageSelection.java.description")}
                   </p>
                   <ul className="space-y-1 text-sm text-muted-foreground ml-4 list-disc">
-                    <li>Lambda expressions</li>
-                    <li>Streams API</li>
-                    <li>Collections framework</li>
-                    <li>Generics</li>
-                    <li>Standard libraries</li>
+                    {javaFeatures.map((feature, idx) => (
+                      <li key={idx}>{feature}</li>
+                    ))}
                   </ul>
                 </CardContent>
               </Card>
             </div>
             <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 p-4 rounded-lg">
               <p className="text-sm text-yellow-800 dark:text-yellow-200">
-                <strong>Important:</strong> When you change languages, the
-                editor content is reset to a default example. Make sure to save
-                your code before switching languages if you want to keep it.
+                {t("userGuide.languageSelection.warning")}
               </p>
             </div>
           </div>
@@ -368,22 +387,23 @@ export default function UserGuide() {
         {/* Theme Customization */}
         <section id="theme-customization" className="mb-12 scroll-mt-8">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
-            4. Theme Customization
+            {t("userGuide.themeCustomization.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>Choose from three editor themes to match your preference:</p>
+            <p>{t("userGuide.themeCustomization.description")}</p>
             <div className="grid gap-4 md:grid-cols-3">
               <Card>
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <Palette className="h-5 w-5 text-primary" />
-                    <CardTitle className="text-lg">Default Dark</CardTitle>
+                    <CardTitle className="text-lg">
+                      {t("userGuide.themeCustomization.defaultDark.title")}
+                    </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Dark theme optimized for low-light environments. Easy on the
-                    eyes for extended coding sessions.
+                    {t("userGuide.themeCustomization.defaultDark.description")}
                   </p>
                 </CardContent>
               </Card>
@@ -392,13 +412,14 @@ export default function UserGuide() {
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <Palette className="h-5 w-5 text-primary" />
-                    <CardTitle className="text-lg">Default Light</CardTitle>
+                    <CardTitle className="text-lg">
+                      {t("userGuide.themeCustomization.defaultLight.title")}
+                    </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Light theme for bright environments. High contrast for
-                    better visibility in well-lit spaces.
+                    {t("userGuide.themeCustomization.defaultLight.description")}
                   </p>
                 </CardContent>
               </Card>
@@ -407,21 +428,20 @@ export default function UserGuide() {
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <Palette className="h-5 w-5 text-primary" />
-                    <CardTitle className="text-lg">High Contrast</CardTitle>
+                    <CardTitle className="text-lg">
+                      {t("userGuide.themeCustomization.highContrast.title")}
+                    </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Maximum contrast theme for accessibility. Ideal for users
-                    with visual impairments or when working in challenging
-                    lighting conditions.
+                    {t("userGuide.themeCustomization.highContrast.description")}
                   </p>
                 </CardContent>
               </Card>
             </div>
             <p className="text-sm text-muted-foreground">
-              The theme selection only affects the editor. The rest of the
-              interface follows your system theme preference.
+              {t("userGuide.themeCustomization.note")}
             </p>
           </div>
         </section>
@@ -429,7 +449,7 @@ export default function UserGuide() {
         {/* Running Analysis */}
         <section id="running-analysis" className="mb-12 scroll-mt-8">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
-            5. Running Analysis
+            {t("userGuide.runningAnalysis.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
             <Card>
@@ -850,34 +870,33 @@ export default function UserGuide() {
         {/* Additional Resources */}
         <section className="mb-12 rounded-lg border border-border bg-muted/30 p-6">
           <h2 className="mb-3 text-xl font-semibold text-foreground">
-            Additional Resources
+            {t("userGuide.additionalResources.title")}
           </h2>
           <p className="mb-4 text-base leading-relaxed text-muted-foreground">
-            Explore more resources to deepen your understanding of Big-O
-            notation and algorithm complexity:
+            {t("userGuide.additionalResources.description")}
           </p>
           <div className="flex flex-wrap gap-4">
             <Button asChild variant="outline">
               <Link href="/getting-started">
                 <BookOpen className="mr-2 h-4 w-4" />
-                Getting Started
+                {t("userGuide.additionalResources.gettingStarted")}
               </Link>
             </Button>
             <Button asChild variant="outline">
               <Link href="/how-it-works">
                 <Lightbulb className="mr-2 h-4 w-4" />
-                How It Works
+                {t("userGuide.additionalResources.howItWorks")}
               </Link>
             </Button>
             <Button asChild variant="outline">
               <Link href="/complexity-types">
                 <FileText className="mr-2 h-4 w-4" />
-                Complexity Types
+                {t("userGuide.additionalResources.complexityTypes")}
               </Link>
             </Button>
             <Button asChild className="text-white">
               <Link href="/complexity-types">
-                Continue to Complexity Types
+                {t("userGuide.additionalResources.continue")}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
@@ -887,17 +906,21 @@ export default function UserGuide() {
 
       {/* Footer */}
       <footer className="border-t border-border bg-muted/20">
-        <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12 space-y-2">
+          {/* Interpolated text (strings only) */}
           <p className="text-center text-sm text-muted-foreground">
-            Need more help? Check out the{" "}
+            {footerText}
+          </p>
+
+          {/* Actual links rendered as JSX */}
+          <p className="text-center text-xs text-muted-foreground space-x-3">
             <Link href="/faq" className="text-primary hover:underline">
-              FAQ
-            </Link>{" "}
-            or{" "}
-            <Link href="/contact" className="text-primary hover:underline">
-              contact us
+              {t("userGuide.faqLink")}
             </Link>
-            .
+            <span>•</span>
+            <Link href="/contact" className="text-primary hover:underline">
+              {t("userGuide.contactLink")}
+            </Link>
           </p>
         </div>
       </footer>
