@@ -112,15 +112,15 @@
       "title": "How It Works",
       "description": "Our analyzer uses advanced static analysis to determine your code's time complexity without executing it.",
       "step1": {
-        "title": "1. Write your code",
+        "title": "Write your code",
         "description": "Use the integrated editor to write or paste your algorithm."
       },
       "step2": {
-        "title": "2. Select language",
+        "title": "Select language",
         "description": "Choose between JavaScript, Python, or Java."
       },
       "step3": {
-        "title": "3. Analyze",
+        "title": "Analyze",
         "description": "Click analyze and receive instant results about complexity."
       }
     },
@@ -460,11 +460,11 @@
   },
   "userGuide": {
     "title": "User Guide",
-    "subtitle": "Complete guide to using the Big-O Analyzer. Learn about all features, interface elements, and how to get the most accurate results.",
+    "subtitle": "Complete guide to using the Big O Analyzer. Learn about all features, interface elements, and how to get the most accurate results.",
     "tableOfContents": "Table of Contents",
     "interfaceOverview": {
       "title": "Interface Overview",
-      "description": "The Big-O Analyzer interface is divided into three main areas:",
+      "description": "The Big O Analyzer interface is divided into three main areas:",
       "codeEditor": {
         "title": "Code Editor",
         "description": "The left panel contains the Monaco editor where you write or paste your code. It features syntax highlighting, IntelliSense, and real-time validation."
@@ -586,7 +586,7 @@
       "description": "After analysis completes, the results panel displays three key sections:",
       "worstCase": {
         "title": "Worst-Case Complexity",
-        "description": "This is the Big-O notation representing the worst-case time complexity of your algorithm. The badge is color-coded:",
+        "description": "This is the Big O notation representing the worst-case time complexity of your algorithm. The badge is color-coded:",
         "green": "O(1), O(log n)",
         "yellow": "O(n)",
         "orange": "O(n log n), O(n²)",
@@ -704,7 +704,7 @@
     },
     "additionalResources": {
       "title": "Additional Resources",
-      "description": "Explore more resources to deepen your understanding of Big-O notation and algorithm complexity:",
+      "description": "Explore more resources to deepen your understanding of Big O notation and algorithm complexity:",
       "gettingStarted": "Getting Started",
       "howItWorks": "How It Works",
       "complexityTypes": "Complexity Types",
@@ -715,11 +715,11 @@
     "contactLink": "contact us"
   },
   "howItWorks": {
-    "title": "How Big-O Analyzer Works",
-    "subtitle": "Discover the sophisticated multi-stage analysis pipeline that powers the Big-O Analyzer. Learn how we transform your source code into complexity analysis.",
+    "title": "How Big O Analyzer Works",
+    "subtitle": "Discover the sophisticated multi-stage analysis pipeline that powers the Big O Analyzer. Learn how we transform your source code into complexity analysis.",
     "overview": {
       "title": "Overview",
-      "description1": "The Big-O Analyzer uses a sophisticated static analysis pipeline to determine the time complexity of your algorithms. Unlike runtime profiling, this tool analyzes your code statically—without executing it—to provide instant feedback on algorithmic complexity.",
+      "description1": "The Big O Analyzer uses a sophisticated static analysis pipeline to determine the time complexity of your algorithms. Unlike runtime profiling, this tool analyzes your code statically—without executing it—to provide instant feedback on algorithmic complexity.",
       "description2": "The analysis process consists of six main stages, each building upon the previous one to transform raw source code into a complexity classification. This approach allows us to provide fast, accurate analysis while supporting multiple programming languages."
     },
     "pipeline": {
@@ -791,7 +791,7 @@
       "stage6": {
         "title": "Stage 6: Complexity Evaluation",
         "subtitle": "Final Complexity Classification",
-        "description": "The evaluator combines all previous analysis to determine the final Big-O complexity class:",
+        "description": "The evaluator combines all previous analysis to determine the final Big O complexity class:",
         "points": [
           "Native Method Recognition: Identifies library calls with known complexity (e.g., .sort(), sorted(), Collections.sort())",
           "Pattern Matching: Recognizes common algorithms (binary search, merge sort, etc.)",
@@ -878,7 +878,7 @@
     },
     "architecture": {
       "title": "Architecture Overview",
-      "description": "The Big-O Analyzer follows a modular architecture where each stage is independent and can be extended or improved without affecting others:",
+      "description": "The Big O Analyzer follows a modular architecture where each stage is independent and can be extended or improved without affecting others:",
       "modularDesign": {
         "title": "Modular Design",
         "parsers": "Parsers: Language-specific, easily extensible",
@@ -891,7 +891,7 @@
     },
     "nextSteps": {
       "title": "Want to Learn More?",
-      "description": "Now that you understand how the analyzer works, try it out with your own code or explore the complexity types reference to deepen your understanding of Big-O notation.",
+      "description": "Now that you understand how the analyzer works, try it out with your own code or explore the complexity types reference to deepen your understanding of Big O notation.",
       "tryAnalyzer": "Try the Analyzer",
       "viewComplexity": "View Complexity Types",
       "continue": "Continue to User Guide"
@@ -901,11 +901,11 @@
     "userGuideLink": "User Guide"
   },
   "gettingStarted": {
-    "title": "Getting Started with Big-O Analyzer",
-    "subtitle": "Learn how to use the Big-O Analyzer to understand the time complexity of your algorithms. Get started in minutes with our step-by-step guide.",
+    "title": "Getting Started with Big O Analyzer",
+    "subtitle": "Learn how to use the Big O Analyzer to understand the time complexity of your algorithms. Get started in minutes with our step-by-step guide.",
     "quickStart": {
       "title": "Quick Start",
-      "description1": "The Big-O Analyzer is a powerful tool that automatically analyzes your source code and determines its time complexity. Whether you're learning algorithms, preparing for technical interviews, or optimizing your code, this tool provides instant feedback.",
+      "description1": "The Big O Analyzer is a powerful tool that automatically analyzes your source code and determines its time complexity. Whether you're learning algorithms, preparing for technical interviews, or optimizing your code, this tool provides instant feedback.",
       "tryAnalyzer": "Try the Analyzer",
       "learnHow": "Learn How It Works"
     },
@@ -932,7 +932,7 @@
       "step5": {
         "title": "Review Your Results",
         "description": "The analyzer displays three key pieces of information:",
-        "worstCase": "Worst-Case Complexity: The Big-O notation (e.g., O(n log n))",
+        "worstCase": "Worst-Case Complexity: The Big O notation (e.g., O(n log n))",
         "explanation": "Explanation: A human-readable description of why your code has that complexity",
         "suggestions": "Optimization Suggestions: Actionable recommendations to improve performance"
       }
@@ -992,7 +992,7 @@
     },
     "nextSteps": {
       "title": "Ready to Get Started?",
-      "description": "Now that you understand how to use the Big-O Analyzer, head over to the analyzer page and start analyzing your code. You can also explore the complexity types reference or learn more about how the analysis works under the hood.",
+      "description": "Now that you understand how to use the Big O Analyzer, head over to the analyzer page and start analyzing your code. You can also explore the complexity types reference or learn more about how the analysis works under the hood.",
       "openAnalyzer": "Open Analyzer",
       "viewComplexity": "View Complexity Types",
       "continue": "Continue to How It Works"
