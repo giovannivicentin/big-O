@@ -3,6 +3,8 @@
 import { useTranslation } from "@/hooks/use-translation";
 import { Button } from "@/components/ui/button";
 import Threads from "../components/Threads";
+import BlurText from "../components/BlurText";
+
 import Link from "next/link";
 import {
   Code2,
@@ -85,19 +87,20 @@ export default function Home() {
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none animate-pulse" />
         <div className="absolute top-1/3 -left-20 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none animate-pulse" />
 
-        {/* Content */}
         <div className="relative z-10 mx-auto max-w-6xl px-6 py-8 sm:px-8 lg:px-12 flex flex-col items-center justify-center min-h-[90dvh] w-full">
-          {/* Main Headline */}
-          <h1 className="text-balance text-5xl sm:text-6xl lg:text-7xl mb-1 font-bold text-foreground leading-tight tracking-tighter ">
-            {t("home.title")}
+          <h1>
+            <BlurText
+              text={t("home.title")}
+              delay={200}
+              animateBy="words"
+              direction="top"
+              className="text-balance text-5xl sm:text-6xl lg:text-7xl mb-1 font-bold text-foreground leading-tight tracking-tighter"
+              animationFrom={undefined}
+              animationTo={undefined}
+              onAnimationComplete={undefined}
+            />
           </h1>
 
-          {/* Subtitle */}
-          <p className="max-w-2xl text-xl text-muted-foreground text-center mb-4">
-            {t("home.subtitle")}
-          </p>
-
-          {/* Description with accent */}
           <p className="max-w-xl text-center text-sm text-muted-foreground/80 mb-10">
             {t("home.description")}
           </p>
