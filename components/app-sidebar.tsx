@@ -24,11 +24,19 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { useTranslation } from "@/hooks/use-translation";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { t } = useTranslation();
+  const { setOpenMobile, isMobile } = useSidebar();
+
+  const handleLinkClick = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  };
 
   const documentationPages = [
     {
@@ -84,7 +92,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <Link href="/">
+              <Link href="/" onClick={handleLinkClick}>
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-white">
                   <ChartSpline className="size-4" />
                 </div>
@@ -112,7 +120,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               {documentationPages.map((page) => (
                 <SidebarMenuItem key={page.title}>
                   <SidebarMenuButton asChild>
-                    <Link href={page.url}>
+                    <Link href={page.url} onClick={handleLinkClick}>
                       <page.icon className="size-4" />
                       <span>{page.title}</span>
                     </Link>
@@ -131,7 +139,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild tooltip={evaluationPage.description}>
-                  <Link href={evaluationPage.url}>
+                  <Link href={evaluationPage.url} onClick={handleLinkClick}>
                     <evaluationPage.icon className="size-4" />
                     <span>{evaluationPage.title}</span>
                   </Link>
@@ -152,7 +160,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               {aboutPages.map((page) => (
                 <SidebarMenuItem key={page.title}>
                   <SidebarMenuButton asChild>
-                    <Link href={page.url}>
+                    <Link href={page.url} onClick={handleLinkClick}>
                       <page.icon className="size-4" />
                       <span>{page.title}</span>
                     </Link>
