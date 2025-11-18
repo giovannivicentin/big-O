@@ -10,14 +10,15 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import {
-  HelpCircle,
-  MessageSquare,
-  Github,
-  Linkedin,
-  ArrowRight,
-  User,
-  Users,
+import Image from "next/image";
+import { 
+  HelpCircle, 
+  MessageSquare, 
+  Github, 
+  Linkedin, 
+  ArrowRight, 
+  User, 
+  Users, 
 } from "lucide-react";
 
 export default function Contact() {
@@ -29,12 +30,14 @@ export default function Contact() {
       role: t("contact.creators.giovanni.role"),
       linkedin: "https://www.linkedin.com/in/giovannivicentin/",
       github: "https://github.com/giovannivicentin",
+      picture: "https://github.com/giovannivicentin.png",
     },
     {
       name: t("contact.creators.felipe.name"),
       role: t("contact.creators.felipe.role"),
       linkedin: "https://www.linkedin.com/in/felipedestro/",
       github: "https://github.com/felipedestroo",
+      picture: "https://github.com/felipedestroo.png",
     },
   ];
 
@@ -80,8 +83,13 @@ export default function Contact() {
                 className="transition-all hover:shadow-lg hover:border-primary/20"
               >
                 <CardHeader className="text-center pb-4">
-                  <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/10 border-2 border-primary/20">
-                    <User className="h-10 w-10 text-primary" />
+                  <div className="mx-auto mb-4 relative h-20 w-20 overflow-hidden rounded-full border-2 border-primary/20">
+                    <Image
+                      src={creator.picture}
+                      alt={`${creator.name}`}
+                      fill
+                      className="object-cover"
+                    />
                   </div>
                   <CardTitle className="text-xl">{creator.name}</CardTitle>
                   <CardDescription className="text-base">
