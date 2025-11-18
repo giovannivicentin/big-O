@@ -112,7 +112,7 @@ export default function Home() {
             />
           </h1>
 
-          <p className="max-w-xl text-center text-sm text-muted-foreground/80 mb-10">
+          <p className="max-w-xl text-center text-sm text-muted-foreground/80 mb-10 animate-delay-[800ms] animate-fade animate-duration-400">
             {t("home.description")}
           </p>
 
@@ -121,7 +121,7 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="w-full sm:w-auto relative rounded-lg px-8 py-6 overflow-hidden group bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/50 transition-all ease-out duration-300"
+              className="w-full sm:w-auto relative rounded-lg px-8 py-6 overflow-hidden group bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/50 transition-all ease-out duration-300 animate-delay-[900ms] animate-fade animate-duration-400"
             >
               <Link
                 href="/big-o-analyzer"
@@ -142,7 +142,7 @@ export default function Home() {
               asChild
               variant="outline"
               size="lg"
-              className="w-full sm:w-auto rounded-lg px-8 py-6 border border-border/50 dark:hover:bg-white/5 transition-all ease-out duration-300 group"
+              className="w-full sm:w-auto rounded-lg px-8 py-6 border border-border/50 dark:hover:bg-white/5 transition-all ease-out duration-300 group animate-delay-[1000ms] animate-fade animate-duration-400"
             >
               <Link
                 href="/getting-started"
