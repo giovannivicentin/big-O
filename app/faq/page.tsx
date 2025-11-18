@@ -15,177 +15,151 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { useTranslation } from "@/hooks/use-translation";
 
 export default function Faq() {
+  const { t } = useTranslation();
+
   const faqCategories = [
     {
-      title: "About Big O Notation",
+      title: t("faq.aboutBigO.title"),
       icon: BookOpen,
       questions: [
         {
-          question: "What is Big O notation?",
-          answer:
-            "Big O notation is a mathematical way to describe the limiting behavior of a function when the argument tends towards a particular value or infinity. In computer science, it's used to classify algorithms according to how their run time or space requirements grow as the input size grows. It provides an upper bound on the time complexity, describing the worst-case scenario for an algorithm's performance.",
+          question: t("faq.aboutBigO.whatIs.question"),
+          answer: t("faq.aboutBigO.whatIs.answer"),
         },
         {
-          question: "Why is Big O notation important?",
-          answer:
-            "Big O notation helps developers understand and compare the efficiency of different algorithms. It's crucial for making informed decisions about which algorithm to use, especially when dealing with large datasets. Understanding Big O helps you write more efficient code, identify performance bottlenecks, and is essential for technical interviews and system design discussions.",
+          question: t("faq.aboutBigO.whyImportant.question"),
+          answer: t("faq.aboutBigO.whyImportant.answer"),
         },
         {
-          question: "What does 'worst-case' mean in Big O?",
-          answer:
-            "Worst-case complexity describes the maximum amount of time or space an algorithm will need for any input of size n. For example, a linear search has O(n) worst-case complexity because in the worst scenario, you might need to check every element in the array. It's important to note that Big O focuses on worst-case to ensure your algorithm performs well even in the most challenging scenarios.",
+          question: t("faq.aboutBigO.worstCase.question"),
+          answer: t("faq.aboutBigO.worstCase.answer"),
         },
         {
-          question: "What's the difference between time and space complexity?",
-          answer:
-            "Time complexity measures how the runtime of an algorithm increases as the input size grows, while space complexity measures how the memory usage increases. This analyzer focuses on time complexity. For example, an algorithm with O(n) time complexity might process n elements, while O(n) space complexity means it uses memory proportional to n elements.",
+          question: t("faq.aboutBigO.timeVsSpace.question"),
+          answer: t("faq.aboutBigO.timeVsSpace.answer"),
         },
         {
-          question: "Is a lower Big O always better?",
-          answer:
-            "Generally yes, but not always. O(1) is better than O(n), which is better than O(n²). However, constants and lower-order terms matter for small inputs. An O(n²) algorithm with very small constants might outperform an O(n log n) algorithm for small datasets. Also, space complexity and other factors like code readability and maintainability should be considered.",
+          question: t("faq.aboutBigO.lowerBetter.question"),
+          answer: t("faq.aboutBigO.lowerBetter.answer"),
         },
       ],
     },
     {
-      title: "Using the Analyzer",
+      title: t("faq.usingAnalyzer.title"),
       icon: Code2,
       questions: [
         {
-          question: "How accurate is the Big O Analyzer?",
-          answer:
-            "The analyzer uses heuristic-based static analysis, which means it provides best-effort estimates based on common patterns and code structure. It's highly accurate for standard algorithms and common patterns like loops, recursion, and built-in methods. However, for complex metaprogramming, highly abstracted code, or edge cases, manual verification is recommended. The analyzer prioritizes educational clarity and speed over exhaustive correctness.",
+          question: t("faq.usingAnalyzer.accuracy.question"),
+          answer: t("faq.usingAnalyzer.accuracy.answer"),
         },
         {
-          question: "Why can't I analyze my code?",
-          answer:
-            "The Analyze button is disabled when there are syntax errors in your code. Check the error count in the editor header and fix any syntax issues. The button may also be disabled if analysis is already running. Make sure your code is valid for the selected programming language.",
+          question: t("faq.usingAnalyzer.cantAnalyze.question"),
+          answer: t("faq.usingAnalyzer.cantAnalyze.answer"),
         },
         {
-          question: "Does the analyzer execute my code?",
-          answer:
-            "No, the analyzer uses static analysis, meaning it analyzes your code without executing it. This makes it fast and safe - your code never leaves your browser and is never executed. The analysis is based on code structure, patterns, and heuristics rather than runtime behavior.",
+          question: t("faq.usingAnalyzer.executeCode.question"),
+          answer: t("faq.usingAnalyzer.executeCode.answer"),
         },
         {
-          question: "Can I analyze code with multiple functions?",
-          answer:
-            "Yes, you can analyze code with multiple functions. The analyzer will evaluate the overall complexity, typically focusing on the most complex operation or the main function's complexity. For best results, provide complete, well-structured code.",
+          question: t("faq.usingAnalyzer.multipleFunctions.question"),
+          answer: t("faq.usingAnalyzer.multipleFunctions.answer"),
         },
         {
-          question:
-            "Why does my recursive function show unexpected complexity?",
-          answer:
-            "Recursive functions are detected by matching function names in definitions and calls. Make sure the function name is consistent. The analyzer recognizes patterns like factorial (O(n!)) and exponential (O(2ⁿ)) recursion. If the pattern doesn't match common algorithms, the result might be a general estimate. Try using more explicit patterns or verify manually.",
+          question: t("faq.usingAnalyzer.recursiveUnexpected.question"),
+          answer: t("faq.usingAnalyzer.recursiveUnexpected.answer"),
         },
         {
-          question: "How do I get better analysis results?",
-          answer:
-            "Write complete, runnable functions with clear structure. Use descriptive variable names (like 'left', 'right', 'mid' for binary search) to help pattern recognition. Focus on the core algorithmic logic. Avoid highly abstracted or metaprogramming-heavy code. The analyzer works best with standard algorithm implementations.",
+          question: t("faq.usingAnalyzer.betterResults.question"),
+          answer: t("faq.usingAnalyzer.betterResults.answer"),
         },
       ],
     },
     {
-      title: "Language Support",
+      title: t("faq.languageSupport.title"),
       icon: Code2,
       questions: [
         {
-          question: "Which programming languages are supported?",
-          answer:
-            "Currently, the analyzer supports JavaScript (ES6+), Python (3.x), and Java (8+). Each language has its own parser that understands language-specific syntax and features. Support for additional languages may be added in the future.",
+          question: t("faq.languageSupport.supported.question"),
+          answer: t("faq.languageSupport.supported.answer"),
         },
         {
-          question: "Does it support all language features?",
-          answer:
-            "The analyzer focuses on structural elements that affect complexity: functions, loops, conditionals, and common patterns. It supports modern features like arrow functions, async/await, list comprehensions, and lambda expressions. However, it may not fully understand every edge case or advanced metaprogramming feature.",
+          question: t("faq.languageSupport.allFeatures.question"),
+          answer: t("faq.languageSupport.allFeatures.answer"),
         },
         {
-          question: "Can I use external libraries?",
-          answer:
-            "You can use external libraries in your code, but the analyzer recognizes common standard library methods (like .sort(), sorted(), Collections.sort()) and their typical complexities. For custom or third-party libraries, the analyzer may not know their internal complexity, which could affect the accuracy of results.",
+          question: t("faq.languageSupport.externalLibs.question"),
+          answer: t("faq.languageSupport.externalLibs.answer"),
         },
         {
-          question: "What if my code uses features not yet supported?",
-          answer:
-            "The analyzer will still attempt to analyze your code, but results may be less accurate. If you encounter issues, try simplifying the code structure or using more standard patterns. You can also manually verify the complexity for edge cases.",
+          question: t("faq.languageSupport.unsupported.question"),
+          answer: t("faq.languageSupport.unsupported.answer"),
         },
       ],
     },
     {
-      title: "Complexity Classes",
+      title: t("faq.complexityClasses.title"),
       icon: BookOpen,
       questions: [
         {
-          question: "What does O(1) mean?",
-          answer:
-            "O(1) means constant time complexity. The algorithm takes the same amount of time regardless of input size. Examples include accessing an array element by index, hash table lookups, or simple arithmetic operations.",
+          question: t("faq.complexityClasses.O(1).question"),
+          answer: t("faq.complexityClasses.O(1).answer"),
         },
         {
-          question: "What does O(log n) mean?",
-          answer:
-            "O(log n) means logarithmic time complexity. The time grows logarithmically with input size. Each step typically reduces the problem size by half. Common examples include binary search, operations on balanced binary trees, and some divide-and-conquer algorithms.",
+          question: t("faq.complexityClasses.O(log n).question"),
+          answer: t("faq.complexityClasses.O(log n).answer"),
         },
         {
-          question: "What does O(n) mean?",
-          answer:
-            "O(n) means linear time complexity. The time grows proportionally with input size. If you double the input, the time roughly doubles. Examples include iterating through an array, linear search, or finding the maximum element.",
+          question: t("faq.complexityClasses.O(n).question"),
+          answer: t("faq.complexityClasses.O(n).answer"),
         },
         {
-          question: "What does O(n log n) mean?",
-          answer:
-            "O(n log n) means linearithmic time complexity. It's common in efficient sorting algorithms like merge sort, heap sort, and quick sort (average case). It combines linear and logarithmic growth, making it efficient for large datasets.",
+          question: t("faq.complexityClasses.O(n log n).question"),
+          answer: t("faq.complexityClasses.O(n log n).answer"),
         },
         {
-          question: "What does O(n²) mean?",
-          answer:
-            "O(n²) means quadratic time complexity. The time grows with the square of input size. This often occurs with nested loops where each element is compared with every other element. Examples include bubble sort, selection sort, and checking for duplicates with nested loops.",
+          question: t("faq.complexityClasses.O(n²).question"),
+          answer: t("faq.complexityClasses.O(n²).answer"),
         },
         {
-          question: "What does O(2ⁿ) mean?",
-          answer:
-            "O(2ⁿ) means exponential time complexity. The time doubles with each additional element. This is very inefficient and becomes impractical for larger inputs. Examples include naive recursive Fibonacci, generating all subsets, or brute-force solutions to certain problems.",
+          question: t("faq.complexityClasses.O(2ⁿ).question"),
+          answer: t("faq.complexityClasses.O(2ⁿ).answer"),
         },
         {
-          question: "What does O(n!) mean?",
-          answer:
-            "O(n!) means factorial time complexity. The time grows factorially with input size. This is extremely inefficient and is typically only acceptable for very small inputs. Examples include generating all permutations, brute-force solutions to the traveling salesman problem, or exhaustive search algorithms.",
+          question: t("faq.complexityClasses.O(n!).question"),
+          answer: t("faq.complexityClasses.O(n!).answer"),
         },
       ],
     },
     {
-      title: "Limitations & Troubleshooting",
+      title: t("faq.limitations.title"),
       icon: AlertCircle,
       questions: [
         {
-          question: "What are the limitations of the analyzer?",
-          answer:
-            "The analyzer uses heuristic-based analysis, not formal verification. It doesn't analyze space complexity (memory usage). Complex metaprogramming, dynamic code generation, or highly abstracted code may not be fully understood. Results are best-effort worst-case estimates focused on educational clarity rather than exhaustive correctness.",
+          question: t("faq.limitations.analyzerLimitations.question"),
+          answer: t("faq.limitations.analyzerLimitations.answer"),
         },
         {
-          question: "Why doesn't it analyze space complexity?",
-          answer:
-            "The current version focuses on time complexity analysis. Space complexity analysis would require tracking memory allocations, data structure sizes, and recursive call stacks, which is more complex. Future versions may include space complexity analysis.",
+          question: t("faq.limitations.noSpace.question"),
+          answer: t("faq.limitations.noSpace.answer"),
         },
         {
-          question: "The result seems incorrect. What should I do?",
-          answer:
-            "First, verify your code structure is clear and follows standard patterns. Check if the code uses features that might not be fully supported. Try simplifying the code or using more explicit patterns. You can also manually trace through your algorithm to verify. Remember, the analyzer provides estimates, and manual verification is always recommended for critical code.",
+          question: t("faq.limitations.incorrectResult.question"),
+          answer: t("faq.limitations.incorrectResult.answer"),
         },
         {
-          question: "Can I trust the optimization suggestions?",
-          answer:
-            "The optimization suggestions are general recommendations based on common patterns. They're helpful starting points, but you should evaluate them in the context of your specific use case. Consider factors like input size, data characteristics, and other requirements beyond just time complexity.",
+          question: t("faq.limitations.trustSuggestions.question"),
+          answer: t("faq.limitations.trustSuggestions.answer"),
         },
         {
-          question: "Does the analyzer work offline?",
-          answer:
-            "Yes! All analysis happens in your browser using client-side JavaScript. No code is sent to any server, and no internet connection is required after the initial page load. This ensures your code remains private and secure.",
+          question: t("faq.limitations.offline.question"),
+          answer: t("faq.limitations.offline.answer"),
         },
         {
-          question: "How can I report issues or suggest improvements?",
-          answer:
-            "You can report issues or suggest improvements through the project's GitHub repository. Check the README or contact page for links to issue trackers and contribution guidelines.",
+          question: t("faq.limitations.reportIssues.question"),
+          answer: t("faq.limitations.reportIssues.answer"),
         },
       ],
     },
@@ -199,12 +173,11 @@ export default function Faq() {
           <div className="flex items-center gap-3 mb-6">
             <HelpCircle className="h-8 w-8 text-primary" />
             <h1 className="text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-              Frequently Asked Questions
+              {t("faq.title")}
             </h1>
           </div>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Find answers to common questions about Big O notation and the Big O
-            Analyzer application.
+            {t("faq.subtitle")}
           </p>
         </div>
       </header>
@@ -215,7 +188,7 @@ export default function Faq() {
         <section className="mb-12">
           <Card>
             <CardHeader>
-              <CardTitle>Quick Navigation</CardTitle>
+              <CardTitle>{t("faq.quickNavigation")}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-3">
@@ -226,6 +199,7 @@ export default function Faq() {
                     variant="outline"
                     size="sm"
                   >
+                    {/* Anchor simples pra navegação na mesma página */}
                     <a
                       href={`#${category.title
                         .toLowerCase()
@@ -307,27 +281,26 @@ export default function Faq() {
         {/* Still Have Questions */}
         <section className="mb-12 rounded-lg">
           <h2 className="mb-3 text-xl font-semibold text-foreground">
-            Still Have Questions?
+            {t("faq.stillHaveQuestions")}
           </h2>
           <p className="mb-4 text-base leading-relaxed text-muted-foreground">
-            If you couldn&apos;t find the answer you&apos;re looking for, check
-            out our other resources or get in touch.
+            {t("faq.stillHaveQuestionsText")}
           </p>
           <div className="flex flex-wrap gap-4">
             <Button asChild variant="outline">
               <Link href="/user-guide">
                 <BookOpen className="mr-2 h-4 w-4" />
-                User Guide
+                {t("faq.userGuide")}
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/getting-started">Getting Started</Link>
+              <Link href="/getting-started">{t("faq.gettingStarted")}</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/how-it-works">How It Works</Link>
+              <Link href="/how-it-works">{t("faq.howItWorks")}</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/contact">Contact Us</Link>
+              <Link href="/contact">{t("faq.contactUs")}</Link>
             </Button>
           </div>
         </section>
@@ -337,15 +310,15 @@ export default function Faq() {
       <footer className="border-t border-border bg-muted/20">
         <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12">
           <p className="text-center text-sm text-muted-foreground">
-            Can&apos;t find what you&apos;re looking for? Check the{" "}
+            {t("faq.footerText.beforeUserGuide")}{" "}
             <Link href="/user-guide" className="text-primary hover:underline">
-              User Guide
+              {t("faq.footerText.userGuideLink")}
             </Link>{" "}
-            or{" "}
+            {t("faq.footerText.betweenLinks")}{" "}
             <Link href="/contact" className="text-primary hover:underline">
-              contact us
-            </Link>
-            .
+              {t("faq.footerText.contactLink")}
+            </Link>{" "}
+            {t("faq.footerText.afterContact")}
           </p>
         </div>
       </footer>
