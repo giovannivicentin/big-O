@@ -58,7 +58,7 @@ export default function Home() {
   return (
     <div className="bg-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
+      <section className="relative w-full overflow-hidden">
         <div
           style={{
             width: "100%",
@@ -69,7 +69,7 @@ export default function Home() {
         >
           <Threads
             color={[0.3, 0.8, 1]}
-            amplitude={1.2}
+            amplitude={1.4}
             distance={0.3}
             enableMouseInteraction={true}
           />
@@ -143,7 +143,7 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="border-t border-border/50 mx-auto max-w-6xl px-6 py-20 sm:px-8 lg:px-12">
+      <section className="border-t border-border/50 mx-auto  px-6 py-20 sm:px-8 lg:px-12 bg-zinc-50 dark:bg-card w-full">
         <div className="text-center mb-16">
           <h2 className="mb-4 text-3xl sm:text-4xl font-bold text-foreground">
             {t("home.features.title") || "Powerful Features"}
@@ -208,7 +208,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="border-t border-border/50">
+      <section className="border-t border-border/50 bg-zinc-50 dark:bg-card">
         <div className="mx-auto max-w-4xl px-6 py-20 sm:px-8 lg:px-12">
           <div className="relative rounded-xl border border-primary/20 bg-gradient-to-br from-primary/5 via-accent/5 to-primary/5 p-12 overflow-hidden">
             {/* Background accent */}
