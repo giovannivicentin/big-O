@@ -1,7 +1,13 @@
 "use client";
 
 import { useTranslation } from "@/hooks/use-translation";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   Target,
@@ -51,7 +57,7 @@ export default function About() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-card">
+      <header className="border-b border-border bg-zinc-50 dark:bg-card">
         <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
           <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             {t("about.title")}
@@ -70,7 +76,9 @@ export default function About() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <Target className="h-6 w-6 text-primary" />
-                <CardTitle className="text-2xl">{t("about.mission.title")}</CardTitle>
+                <CardTitle className="text-2xl">
+                  {t("about.mission.title")}
+                </CardTitle>
               </div>
             </CardHeader>
             <CardContent>
@@ -114,9 +122,13 @@ export default function About() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <Code2 className="h-6 w-6 text-primary" />
-                <CardTitle className="text-2xl">{t("about.technology.title")}</CardTitle>
+                <CardTitle className="text-2xl">
+                  {t("about.technology.title")}
+                </CardTitle>
               </div>
-              <CardDescription>{t("about.technology.description")}</CardDescription>
+              <CardDescription>
+                {t("about.technology.description")}
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">

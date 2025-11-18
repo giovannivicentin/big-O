@@ -1,3 +1,5 @@
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,20 +13,26 @@ import {
   FileCode,
   Layers,
 } from "lucide-react";
+import { useTranslation } from "@/hooks/use-translation";
 
 export default function HowItWorks() {
+  const { t, tArray } = useTranslation();
+
+  const footerText = t("howItWorks.footerText", {
+    faq: t("howItWorks.faqLink"),
+    userGuide: t("howItWorks.userGuideLink"),
+  });
+
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-card">
+      <header className="border-b border-border bg-zinc-50 dark:bg-card">
         <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
           <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            How Big-O Analyzer Works
+            {t("howItWorks.title")}
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Discover the sophisticated multi-stage analysis pipeline that powers
-            the Big-O Analyzer. Learn how we transform your source code into
-            complexity analysis.
+            {t("howItWorks.subtitle")}
           </p>
         </div>
       </header>
@@ -34,30 +42,18 @@ export default function HowItWorks() {
         {/* Overview */}
         <section className="mb-12">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
-            Overview
+            {t("howItWorks.overview.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>
-              The Big-O Analyzer uses a sophisticated static analysis pipeline
-              to determine the time complexity of your algorithms. Unlike
-              runtime profiling, this tool analyzes your code statically—without
-              executing it—to provide instant feedback on algorithmic
-              complexity.
-            </p>
-            <p>
-              The analysis process consists of six main stages, each building
-              upon the previous one to transform raw source code into a
-              complexity classification. This approach allows us to provide
-              fast, accurate analysis while supporting multiple programming
-              languages.
-            </p>
+            <p>{t("howItWorks.overview.description1")}</p>
+            <p>{t("howItWorks.overview.description2")}</p>
           </div>
         </section>
 
         {/* Analysis Pipeline */}
         <section className="mb-12">
           <h2 className="mb-6 text-2xl font-semibold text-foreground">
-            The Analysis Pipeline
+            {t("howItWorks.pipeline.title")}
           </h2>
           <div className="space-y-6">
             {/* Stage 1: Parsing */}
@@ -661,23 +657,25 @@ export default function HowItWorks() {
         {/* Next Steps */}
         <section className="mb-12 rounded-lg border border-border bg-muted/30 p-6">
           <h2 className="mb-3 text-xl font-semibold text-foreground">
-            Want to Learn More?
+            {t("howItWorks.nextSteps.title")}
           </h2>
           <p className="mb-4 text-base leading-relaxed text-muted-foreground">
-            Now that you understand how the analyzer works, try it out with your
-            own code or explore the complexity types reference to deepen your
-            understanding of Big-O notation.
+            {t("howItWorks.nextSteps.description")}
           </p>
           <div className="flex flex-wrap gap-4">
             <Button asChild variant="outline">
-              <Link href="/big-o-analyzer">Try the Analyzer</Link>
+              <Link href="/big-o-analyzer">
+                {t("howItWorks.nextSteps.tryAnalyzer")}
+              </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/complexity-types">View Complexity Types</Link>
+              <Link href="/complexity-types">
+                {t("howItWorks.nextSteps.viewComplexity")}
+              </Link>
             </Button>
             <Button asChild className="text-white">
               <Link href="/user-guide">
-                Continue to User Guide
+                {t("howItWorks.nextSteps.continue")}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
@@ -687,17 +685,21 @@ export default function HowItWorks() {
 
       {/* Footer */}
       <footer className="border-t border-border bg-muted/20">
-        <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12 space-y-2">
+          {/* Text-only interpolation (string only) */}
           <p className="text-center text-sm text-muted-foreground">
-            For more information, check out the{" "}
+            {footerText}
+          </p>
+
+          {/* Actual links rendered separately */}
+          <p className="text-center text-xs text-muted-foreground space-x-3">
             <Link href="/faq" className="text-primary hover:underline">
-              FAQ
-            </Link>{" "}
-            or{" "}
-            <Link href="/user-guide" className="text-primary hover:underline">
-              User Guide
+              {t("howItWorks.faqLink")}
             </Link>
-            .
+            <span>•</span>
+            <Link href="/user-guide" className="text-primary hover:underline">
+              {t("howItWorks.userGuideLink")}
+            </Link>
           </p>
         </div>
       </footer>

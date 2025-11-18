@@ -19,19 +19,19 @@
     "contactSupport": "Contato/Suporte"
   },
   "sidebar": {
-    "title": "Big-O Analyzer",
+    "title": "Big O Analyzer",
     "subtitle": "Descubra a complexidade",
     "introduction": "Introdução",
     "howItWorks": "Como funciona",
     "userGuide": "Guia do usuário",
     "complexityTypes": "Tipos de complexidade",
     "faq": "FAQ",
-    "bigOAnalyzer": "Big-O Analyzer",
+    "bigOAnalyzer": "Big O Analyzer",
     "analyzerDescription": "Avaliação com abas por linguagem",
     "aboutProject": "Sobre o projeto"
   },
   "analyzer": {
-    "title": "Big-O Analyzer",
+    "title": "Big O Analyzer",
     "subtitle": "Descubra a complexidade dos seus algoritmos",
     "selectLanguage": "Selecione a linguagem",
     "selectTheme": "Selecione o tema",
@@ -84,9 +84,9 @@
     }
   },
   "home": {
-    "title": "Big-O Analyzer",
+    "title": "Big O Analyzer",
     "subtitle": "Descubra a complexidade dos seus algoritmos",
-    "description": "Uma ferramenta para analisar a complexidade de tempo de algoritmos em JavaScript, Python e Java. Entenda a notação Big-O e otimize seu código.",
+    "description": "Uma ferramenta para analisar a complexidade de tempo de algoritmos em JavaScript, Python e Java. Entenda a notação Big O e otimize seu código.",
     "getStarted": "Começar",
     "tryAnalyzer": "Experimentar o analisador",
     "features": {
@@ -105,22 +105,22 @@
       },
       "educational": {
         "title": "Foco em aprendizado",
-        "description": "Aprenda sobre complexidade de algoritmos e Big-O de forma prática e visual."
+        "description": "Aprenda sobre complexidade de algoritmos e Big O de forma prática e visual."
       }
     },
     "howItWorks": {
       "title": "Como funciona",
       "description": "O analisador usa análise estática para determinar a complexidade de tempo do seu código sem executá-lo.",
       "step1": {
-        "title": "1. Escreva seu código",
+        "title": "Escreva seu código",
         "description": "Use o editor integrado para escrever ou colar seu algoritmo."
       },
       "step2": {
-        "title": "2. Selecione a linguagem",
+        "title": "Selecione a linguagem",
         "description": "Escolha entre JavaScript, Python ou Java."
       },
       "step3": {
-        "title": "3. Clique em Analisar",
+        "title": "Clique em Analisar",
         "description": "Receba o resultado da complexidade e sugestões em poucos instantes."
       }
     },
@@ -132,10 +132,10 @@
   },
   "about": {
     "title": "Sobre o projeto",
-    "subtitle": "Conheça o Big-O Analyzer",
+    "subtitle": "Conheça o Big O Analyzer",
     "mission": {
       "title": "Nossa missão",
-      "description": "O Big-O Analyzer foi criado para ajudar desenvolvedores, estudantes e entusiastas a entender melhor a complexidade de algoritmos. Acreditamos que dominar Big-O é fundamental para escrever código eficiente e tomar decisões arquiteturais mais conscientes."
+      "description": "O Big O Analyzer foi criado para ajudar desenvolvedores, estudantes e entusiastas a entender melhor a complexidade de algoritmos. Acreditamos que dominar Big O é fundamental para escrever código eficiente e tomar decisões arquiteturais mais conscientes."
     },
     "features": {
       "title": "Principais características",
@@ -184,7 +184,7 @@
     },
     "creators": {
       "title": "Criadores",
-      "description": "Conheça quem está por trás do Big-O Analyzer",
+      "description": "Conheça quem está por trás do Big O Analyzer",
       "giovanni": {
         "name": "Giovanni Vicentin",
         "role": "Desenvolvedor"
@@ -219,21 +219,21 @@
     }
   },
   "metadata": {
-    "title": "Big-O Analyzer",
+    "title": "Big O Analyzer",
     "description": "Análise de complexidade de algoritmos"
   },
   "complexityTypes": {
-    "title": "Tudo o que você precisa saber sobre notação Big-O e tipos de complexidade",
+    "title": "Tudo o que você precisa saber sobre notação Big O e tipos de complexidade",
     "subtitle": "Um guia sobre complexidade de algoritmos e análise de eficiência.",
     "whatYouNeedToKnow": "O que você precisa saber",
     "intro1": "Software é, por natureza, movido a dados. Muitos dados. E fazer uso desses dados é o objetivo da programação. Para que um programa use esses dados, muitas vezes precisa começar ordenando tudo em uma ordem lógica – alfabética, cronológica, por tamanho, por data, etc.",
     "intro2": "Ordenação acontece o tempo todo e representa uma fatia importante de tudo o que é processado em computadores e na internet. É comum ouvir que Quick Sort é um dos algoritmos fundamentais por trás de muito do que a web faz hoje.",
     "intro3": "Ordenar dados é praticamente um subcampo inteiro em ciência da computação, com diversos algoritmos bem definidos: Quick Sort, Bubble Sort, Selection Sort, Merge Sort, Heap Sort e muitos outros. Cada um com abordagens diferentes para chegar em resultados semelhantes.",
     "bestTitle": "Mas qual é o melhor?",
-    "best1": "Em geral, \"melhor\" significa \"mais rápido\". É aí que entra Big-O. A notação Big-O, às vezes chamada de análise assintótica, analisa principalmente quantas operações um algoritmo precisa para ordenar uma coleção muito grande de dados. Isso é uma medida de eficiência e permite comparar diretamente um algoritmo com outro.",
+    "best1": "Em geral, \"melhor\" significa \"mais rápido\". É aí que entra Big O. A notação Big O, às vezes chamada de análise assintótica, analisa principalmente quantas operações um algoritmo precisa para ordenar uma coleção muito grande de dados. Isso é uma medida de eficiência e permite comparar diretamente um algoritmo com outro.",
     "best2": "Ao construir um aplicativo pequeno, com poucos dados, esse tipo de análise muitas vezes é desnecessária. Mas quando você trabalha com volumes enormes – como redes sociais ou grandes e-commerces com muitos usuários e produtos – pequenas diferenças entre algoritmos podem se tornar muito relevantes.",
-    "howItWorksTitle": "Como funciona a notação Big-O",
-    "howItWorks1": "Big-O classifica a eficiência de um algoritmo usando \"O\" e \"n\" (por exemplo, \"O(log n)\"), onde:",
+    "howItWorksTitle": "Como funciona a notação Big O",
+    "howItWorks1": "Big O classifica a eficiência de um algoritmo usando \"O\" e \"n\" (por exemplo, \"O(log n)\"), onde:",
     "howItWorksO": "O representa a ordem de crescimento da função",
     "howItWorksN": "n é o tamanho da entrada (por exemplo, o comprimento do array a ser processado)",
     "howItWorks2": "Por exemplo, se um algoritmo exige o seguinte número de operações: f(n) = 6n⁴ − 2n³ + 5",
@@ -310,26 +310,26 @@
     "mergeSort": "Merge Sort: É estável, ou seja, preserva a ordem relativa de elementos iguais na saída, ao contrário do Quick Sort in-place e do Heap Sort.",
     "bubbleSort": "Bubble / Insertion / Selection Sort: Executam em O(n²), o que, para entradas grandes, pode ser muito mais lento do que algoritmos O(n log n).",
     "whyItMattersTitle": "Por que isso importa?",
-    "whyItMatters1": "Se a linguagem já oferece um sort eficiente, por que se preocupar com algoritmos e Big-O? E por que empresas cobram isso em entrevistas?",
-    "whyItMatters2": "Porque estudar Big-O ajuda a desenvolver intuição de eficiência. Ao lidar com grandes volumes, você passa a enxergar onde estão os gargalos e onde otimizar gera mais ganho. Isso também se conecta com análise de sensibilidade, importante para resolver problemas reais.",
-    "whyItMatters3": "Se você está se preparando para entrevistas ou quer fortalecer sua base em ciência da computação, entender notação Big-O e complexidade vai te dar vantagem e ajudar a demonstrar melhor seu potencial.",
+    "whyItMatters1": "Se a linguagem já oferece um sort eficiente, por que se preocupar com algoritmos e Big O? E por que empresas cobram isso em entrevistas?",
+    "whyItMatters2": "Porque estudar Big O ajuda a desenvolver intuição de eficiência. Ao lidar com grandes volumes, você passa a enxergar onde estão os gargalos e onde otimizar gera mais ganho. Isso também se conecta com análise de sensibilidade, importante para resolver problemas reais.",
+    "whyItMatters3": "Se você está se preparando para entrevistas ou quer fortalecer sua base em ciência da computação, entender notação Big O e complexidade vai te dar vantagem e ajudar a demonstrar melhor seu potencial.",
     "conclusionTitle": "Conclusão",
     "conclusion": "Entender complexidade de algoritmos não é só para passar em entrevista. É sobre escrever código mais eficiente, tomar decisões de arquitetura melhores e antecipar problemas de performance. Em muitos casos, você também precisa considerar a complexidade de espaço, escolhendo algoritmos que usam menos memória quando necessário.",
     "footerText": "Este artigo se baseia em conceitos fundamentais de ciência da computação e práticas comuns da indústria."
   },
   "faq": {
     "title": "Perguntas frequentes",
-    "subtitle": "Respostas sobre notação Big-O e o Big-O Analyzer.",
+    "subtitle": "Respostas sobre notação Big O e o Big O Analyzer.",
     "quickNavigation": "Navegação rápida",
     "aboutBigO": {
-      "title": "Sobre notação Big-O",
+      "title": "Sobre notação Big O",
       "whatIs": {
-        "question": "O que é notação Big-O?",
-        "answer": "Big-O é uma forma matemática de descrever o comportamento de uma função quando a entrada cresce muito. Em ciência da computação, é usada para classificar algoritmos conforme o tempo de execução ou o uso de memória crescem com o tamanho da entrada."
+        "question": "O que é notação Big O?",
+        "answer": "Big O é uma forma matemática de descrever o comportamento de uma função quando a entrada cresce muito. Em ciência da computação, é usada para classificar algoritmos conforme o tempo de execução ou o uso de memória crescem com o tamanho da entrada."
       },
       "whyImportant": {
-        "question": "Por que Big-O é importante?",
-        "answer": "Big-O ajuda a comparar algoritmos e escolher a solução mais adequada para cada tamanho de entrada. Em sistemas com grandes volumes de dados, diferenças de complexidade podem impactar diretamente custo, latência e experiência do usuário."
+        "question": "Por que Big O é importante?",
+        "answer": "Big O ajuda a comparar algoritmos e escolher a solução mais adequada para cada tamanho de entrada. Em sistemas com grandes volumes de dados, diferenças de complexidade podem impactar diretamente custo, latência e experiência do usuário."
       },
       "worstCase": {
         "question": "O que é o \"pior caso\"?",
@@ -337,7 +337,7 @@
       },
       "timeVsSpace": {
         "question": "Tempo vs espaço: qual a diferença?",
-        "answer": "Complexidade de tempo mede como o tempo de execução cresce com o tamanho da entrada. Complexidade de espaço mede como o uso de memória cresce. O Big-O Analyzer foca em tempo, mas em situações reais você deve considerar também espaço."
+        "answer": "Complexidade de tempo mede como o tempo de execução cresce com o tamanho da entrada. Complexidade de espaço mede como o uso de memória cresce. O Big O Analyzer foca em tempo, mas em situações reais você deve considerar também espaço."
       },
       "lowerBetter": {
         "question": "Complexidade menor é sempre melhor?",
@@ -347,7 +347,7 @@
     "usingAnalyzer": {
       "title": "Usando o analisador",
       "accuracy": {
-        "question": "Quão preciso é o Big-O Analyzer?",
+        "question": "Quão preciso é o Big O Analyzer?",
         "answer": "Ele usa análise estática baseada em heurísticas. Para padrões comuns (loops, recursão, algoritmos clássicos), os resultados costumam ser bem alinhados com a teoria. Para código muito abstrato ou incomum, use o resultado como ponto de partida e complemente com análise manual."
       },
       "cantAnalyze": {
@@ -460,11 +460,11 @@
   },
   "userGuide": {
     "title": "Guia do usuário",
-    "subtitle": "Como usar o Big-O Analyzer, passo a passo.",
+    "subtitle": "Como usar o Big O Analyzer, passo a passo.",
     "tableOfContents": "Índice",
     "interfaceOverview": {
       "title": "Visão geral da interface",
-      "description": "A interface do Big-O Analyzer é dividida em três áreas principais:",
+      "description": "A interface do Big O Analyzer é dividida em três áreas principais:",
       "codeEditor": {
         "title": "Editor de código",
         "description": "No painel esquerdo, o editor Monaco permite escrever ou colar seu código, com realce de sintaxe, IntelliSense e validação em tempo real."
@@ -586,7 +586,7 @@
       "description": "Ao final da análise, você verá:",
       "worstCase": {
         "title": "Complexidade do pior caso",
-        "description": "A notação Big-O final. O badge é colorido conforme a classe:",
+        "description": "A notação Big O final. O badge é colorido conforme a classe:",
         "green": "O(1), O(log n)",
         "yellow": "O(n)",
         "orange": "O(n log n), O(n²)",
@@ -697,7 +697,7 @@
     },
     "additionalResources": {
       "title": "Recursos adicionais",
-      "description": "Aprofunde seus estudos em algoritmos e Big-O:",
+      "description": "Aprofunde seus estudos em algoritmos e Big O:",
       "gettingStarted": "Primeiros passos",
       "howItWorks": "Como funciona",
       "complexityTypes": "Tipos de complexidade",
@@ -708,11 +708,11 @@
     "contactLink": "contato"
   },
   "howItWorks": {
-    "title": "Como funciona o Big-O Analyzer",
+    "title": "Como funciona o Big O Analyzer",
     "subtitle": "Entenda o pipeline de análise por trás do resultado.",
     "overview": {
       "title": "Visão geral",
-      "description1": "O Big-O Analyzer usa um pipeline de análise estática para estimar a complexidade de tempo do código sem executá-lo.",
+      "description1": "O Big O Analyzer usa um pipeline de análise estática para estimar a complexidade de tempo do código sem executá-lo.",
       "description2": "Esse pipeline é dividido em estágios, cada um enriquecendo a análise anterior até chegar a uma classificação final de complexidade."
     },
     "pipeline": {
@@ -784,7 +784,7 @@
       "stage6": {
         "title": "Estágio 6: Avaliação de complexidade",
         "subtitle": "Classificação final",
-        "description": "Combina todos os dados anteriores para chegar a um Big-O final.",
+        "description": "Combina todos os dados anteriores para chegar a um Big O final.",
         "points": [
           "Reconhecimento de chamadas nativas com complexidade conhecida",
           "Matching de padrões (busca binária, sorts clássicos, etc.)",
@@ -893,8 +893,8 @@
     "userGuideLink": "Guia do usuário"
   },
   "gettingStarted": {
-    "title": "Primeiros passos com o Big-O Analyzer",
-    "subtitle": "Use o Big-O Analyzer para entender a complexidade de tempo dos seus algoritmos.",
+    "title": "Primeiros passos com o Big O Analyzer",
+    "subtitle": "Use o Big O Analyzer para entender a complexidade de tempo dos seus algoritmos.",
     "quickStart": {
       "title": "Início rápido",
       "description1": "Cole ou escreva seu algoritmo, selecione a linguagem e clique em Analisar. Em poucos instantes você vê a complexidade, uma explicação e sugestões.",
@@ -924,7 +924,7 @@
       "step5": {
         "title": "5. Revise o resultado",
         "description": "Veja a complexidade de pior caso, a explicação e as sugestões para possíveis melhorias.",
-        "worstCase": "Complexidade do pior caso (Big-O)",
+        "worstCase": "Complexidade do pior caso (Big O)",
         "explanation": "Texto explicando como a complexidade foi inferida",
         "suggestions": "Sugestões de otimização em linguagem simples"
       }
@@ -979,7 +979,7 @@
       },
       "educational": {
         "title": "Uso em sala de aula",
-        "description": "Professores podem usar o Big-O Analyzer para demonstrar, ao vivo, como pequenas mudanças no código impactam a complexidade."
+        "description": "Professores podem usar o Big O Analyzer para demonstrar, ao vivo, como pequenas mudanças no código impactam a complexidade."
       }
     },
     "nextSteps": {
