@@ -87,7 +87,7 @@
     "title": "Big O Analyzer",
     "subtitle": "Descubra a complexidade dos seus algoritmos",
     "description": "Uma ferramenta para analisar a complexidade de tempo de algoritmos em JavaScript, Python e Java. Entenda a notação Big O e otimize seu código.",
-    "getStarted": "Começar",
+    "getStarted": "Comece agora",
     "tryAnalyzer": "Experimentar o analisador",
     "features": {
       "title": "Recursos",
