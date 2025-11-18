@@ -221,6 +221,784 @@
   "metadata": {
     "title": "Big O Analyzer",
     "description": "Algorithm complexity analysis"
+  },
+  "complexityTypes": {
+    "title": "Everything You Need to Know About 'Big O Notation' and Its Complexity Types",
+    "subtitle": "A comprehensive guide on algorithm complexity and efficiency analysis.",
+    "whatYouNeedToKnow": "What You Need to Know",
+    "intro1": "Software is, naturally, data-driven. Mountains of data. And making use of that data is the purpose of programming. For a program to use that data, it often needs to start by sorting it into a logical order. Whether alphabetically, chronologically, by size, by date, and so on.",
+    "intro2": "Sorting happens constantly and represents a significant portion of all computing activity and the internet. It's common to hear that Quick Sort is one of the fundamental algorithms that underpin much of how the web works.",
+    "intro3": "Sorting data is an entire subsection within the study of computer science, and there are many well-defined algorithms for sorting: Quick Sort, Bubble Sort, Selection Sort, Merge Sort, Heap Sort, and many others. Each with different approaches to arriving at the same or similar results.",
+    "bestTitle": "But Which Is the Best?",
+    "best1": "Best generally means which is the fastest. This is where 'Big O' comes in. Big O notation, sometimes also called 'asymptotic analysis,' primarily analyzes how many operations a sorting algorithm performs to completely sort a very large collection of data. This is a measure of efficiency and is how you can directly compare one algorithm to another.",
+    "best2": "When building a simple application with only a little data to process, this kind of analysis is unnecessary. But when working with very large amounts of data, like a social media site or a large e-commerce site with many customers and products, small differences between algorithms can be significant.",
+    "howItWorksTitle": "How Big O Notation Works",
+    "howItWorks1": "Big O notation classifies an algorithm's efficiency in relation to 'O' and 'n' (example: 'O(log n)'), where:",
+    "howItWorksO": "O refers to the order of the function, or its growth rate",
+    "howItWorksN": "n is the length of the array to be sorted",
+    "howItWorks2": "For example, if an algorithm has the formula for number of operations needed: f(n) = 6n⁴ - 2n³ + 5",
+    "howItWorks3": "As 'n' approaches infinity (for very large data sets), of the three terms present, 6n⁴ is the only one that matters. So the smaller terms, 2n³ and 5, are actually omitted because they are insignificant. The same goes for the '6' in 6n⁴. Therefore, this function would have a growth rate, or 'Big O' classification, of O(n⁴).",
+    "typesTitle": "Complexity Types",
+    "examplesLabel": "Examples:",
+    "O(1)": {
+      "title": "Constant Time",
+      "rating": "Excellent",
+      "description": "The algorithm executes in the same amount of time regardless of input size. This means it doesn't depend on the number of elements processed. Examples include accessing a specific index in an array or performing a simple operation.",
+      "examples": [
+        "Direct array access",
+        "Hash table lookup",
+        "Stack push/pop operations"
+      ]
+    },
+    "O(log n)": {
+      "title": "Logarithmic Time",
+      "rating": "Excellent",
+      "description": "Execution time grows logarithmically relative to input size. At each step, the problem size is reduced by half. This type of complexity is highly efficient for large volumes of data.",
+      "examples": [
+        "Binary search",
+        "Balanced tree operations",
+        "Skip list search"
+      ]
+    },
+    "O(n)": {
+      "title": "Linear Time",
+      "rating": "Good",
+      "description": "Execution time grows proportionally to input size. Typically, each element is processed once. It's a common and predictable complexity, suitable for most practical cases.",
+      "examples": ["Linear search", "Traversing an array", "Finding min/max"]
+    },
+    "O(n log n)": {
+      "title": "Linearithmic Time",
+      "rating": "Good",
+      "description": "Combines linear and logarithmic behavior. Common in efficient algorithms using divide and conquer techniques, like the fastest sorting algorithms.",
+      "examples": ["Merge sort", "Heap sort", "Quick sort (average)"]
+    },
+    "O(n²)": {
+      "title": "Quadratic Time",
+      "rating": "Fair",
+      "description": "Execution time grows quadratically relative to input size. This usually occurs when there are nested loops (loop within another loop), where each element is compared with all others.",
+      "examples": ["Bubble sort", "Selection sort", "Nested loops"]
+    },
+    "O(2ⁿ)": {
+      "title": "Exponential Time",
+      "rating": "Poor",
+      "description": "Execution time doubles with each new element added to the input. This type of algorithm becomes impractical quickly, even for moderate input sizes. Generally appears in recursive problems that explore all possible combinations.",
+      "examples": [
+        "Recursive Fibonacci sequence",
+        "Subset generation",
+        "Brute force combinations"
+      ]
+    },
+    "O(n!)": {
+      "title": "Factorial Time",
+      "rating": "Poor",
+      "description": "Execution time grows factorially as input size increases. This type of algorithm is extremely slow and should only be used for very small sets. It considers all possible permutations.",
+      "examples": [
+        "Traveling salesman problem (brute force)",
+        "Permutation generation",
+        "Traversing all possible graphs"
+      ]
+    },
+    "commonAlgorithmsTitle": "Most Common Algorithms and Their Classifications",
+    "commonAlgorithms1": "When analyzing many of the most commonly used sorting algorithms, the classification of O(n log n) in general is the best that can be achieved. Algorithms that perform at this classification include Quick Sort, Heap Sort, and Merge Sort. Quick Sort is the standard and is used as the default in almost all software languages.",
+    "commonAlgorithms2": "It's important to note that there is no single algorithm that is the fastest in all cases, since data can be input into a program in all kinds of states. And each algorithm's approaches will have a best and worst case scenario where they perform at their best or worst.",
+    "quickSort": "Quick Sort: It's the standard, but also competes with Merge Sort and Heap Sort, which are other algorithms classified as O(n log n).",
+    "heapSort": "Heap Sort: Runtime is also O(n log n), but Heap Sort's average runtime is generally considered slower than in-place Quick Sort.",
+    "mergeSort": "Merge Sort: It's a stable sort, meaning it preserves the input order of equal elements in the output, unlike standard in-place Quick Sort and Heap Sort.",
+    "bubbleSort": "Bubble / Insertion / Selection Sort: Perform at O(n²), which in terms of number of operations can take significantly more time than those listed above classified as O(n log n) when dealing with really large data.",
+    "whyItMattersTitle": "Why You Need to Know All This?",
+    "whyItMatters1": "If you always resort to using a language's built-in sorting algorithm (which is based on Quick Sort), then why worry about sorting algorithms and 'Big O'? Why would companies ask about this in an interview?",
+    "whyItMatters2": "The answer is that studying Big O notation makes you understand the very important concept of code efficiency. So, when you work with huge data sets, you'll have a good sense of where major slowdowns are likely to cause bottlenecks, and where more attention should be devoted to achieve the greatest improvements. This is also called sensitivity analysis, and it's an important part of problem-solving and writing quality software.",
+    "whyItMatters3": "If you're trying to prepare for your first interview, or perhaps struggled in the last one, increasing your knowledge in concepts like Big O Notation and other computer science topics will help give you an edge. You'll be better equipped to demonstrate your potential and impress to land that position.",
+    "conclusionTitle": "Conclusion",
+    "conclusion": "Understanding algorithm complexity isn't just about passing technical interviews. It's about developing the ability to write efficient code, make better architectural decisions, and understand where your software might have performance issues. Sometimes, you not only need to consider an algorithm's time demands, but also space data demands (or perhaps even more). Some algorithms also operate with a smaller storage footprint.",
+    "footerText": "This article is based on fundamental computer science knowledge and common software industry practices."
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Find answers to common questions about Big O notation and the Big O Analyzer application.",
+    "quickNavigation": "Quick Navigation",
+    "aboutBigO": {
+      "title": "About Big O Notation",
+      "whatIs": {
+        "question": "What is Big O notation?",
+        "answer": "Big O notation is a mathematical way to describe the limiting behavior of a function when the argument tends towards a particular value or infinity. In computer science, it's used to classify algorithms according to how their run time or space requirements grow as the input size grows. It provides an upper bound on the time complexity, describing the worst-case scenario for an algorithm's performance."
+      },
+      "whyImportant": {
+        "question": "Why is Big O notation important?",
+        "answer": "Big O notation helps developers understand and compare the efficiency of different algorithms. It's crucial for making informed decisions about which algorithm to use, especially when dealing with large datasets. Understanding Big O helps you write more efficient code, identify performance bottlenecks, and is essential for technical interviews and system design discussions."
+      },
+      "worstCase": {
+        "question": "What does 'worst-case' mean in Big O?",
+        "answer": "Worst-case complexity describes the maximum amount of time or space an algorithm will need for any input of size n. For example, a linear search has O(n) worst-case complexity because in the worst scenario, you might need to check every element in the array. It's important to note that Big O focuses on worst-case to ensure your algorithm performs well even in the most challenging scenarios."
+      },
+      "timeVsSpace": {
+        "question": "What's the difference between time and space complexity?",
+        "answer": "Time complexity measures how the runtime of an algorithm increases as the input size grows, while space complexity measures how the memory usage increases. This analyzer focuses on time complexity. For example, an algorithm with O(n) time complexity might process n elements, while O(n) space complexity means it uses memory proportional to n elements."
+      },
+      "lowerBetter": {
+        "question": "Is a lower Big O always better?",
+        "answer": "Generally yes, but not always. O(1) is better than O(n), which is better than O(n²). However, constants and lower-order terms matter for small inputs. An O(n²) algorithm with very small constants might outperform an O(n log n) algorithm for small datasets. Also, space complexity and other factors like code readability and maintainability should be considered."
+      }
+    },
+    "usingAnalyzer": {
+      "title": "Using the Analyzer",
+      "accuracy": {
+        "question": "How accurate is the Big O Analyzer?",
+        "answer": "The analyzer uses heuristic-based static analysis, which means it provides best-effort estimates based on common patterns and code structure. It's highly accurate for standard algorithms and common patterns like loops, recursion, and built-in methods. However, for complex metaprogramming, highly abstracted code, or edge cases, manual verification is recommended. The analyzer prioritizes educational clarity and speed over exhaustive correctness."
+      },
+      "cantAnalyze": {
+        "question": "Why can't I analyze my code?",
+        "answer": "The Analyze button is disabled when there are syntax errors in your code. Check the error count in the editor header and fix any syntax issues. The button may also be disabled if analysis is already running. Make sure your code is valid for the selected programming language."
+      },
+      "executeCode": {
+        "question": "Does the analyzer execute my code?",
+        "answer": "No, the analyzer uses static analysis, meaning it analyzes your code without executing it. This makes it fast and safe - your code never leaves your browser and is never executed. The analysis is based on code structure, patterns, and heuristics rather than runtime behavior."
+      },
+      "multipleFunctions": {
+        "question": "Can I analyze code with multiple functions?",
+        "answer": "Yes, you can analyze code with multiple functions. The analyzer will evaluate the overall complexity, typically focusing on the most complex operation or the main function's complexity. For best results, provide complete, well-structured code."
+      },
+      "recursiveUnexpected": {
+        "question": "Why does my recursive function show unexpected complexity?",
+        "answer": "Recursive functions are detected by matching function names in definitions and calls. Make sure the function name is consistent. The analyzer recognizes patterns like factorial (O(n!)) and exponential (O(2ⁿ)) recursion. If the pattern doesn't match common algorithms, the result might be a general estimate. Try using more explicit patterns or verify manually."
+      },
+      "betterResults": {
+        "question": "How do I get better analysis results?",
+        "answer": "Write complete, runnable functions with clear structure. Use descriptive variable names (like 'left', 'right', 'mid' for binary search) to help pattern recognition. Focus on the core algorithmic logic. Avoid highly abstracted or metaprogramming-heavy code. The analyzer works best with standard algorithm implementations."
+      }
+    },
+    "languageSupport": {
+      "title": "Language Support",
+      "supported": {
+        "question": "Which programming languages are supported?",
+        "answer": "Currently, the analyzer supports JavaScript (ES6+), Python (3.x), and Java (8+). Each language has its own parser that understands language-specific syntax and features. Support for additional languages may be added in the future."
+      },
+      "allFeatures": {
+        "question": "Does it support all language features?",
+        "answer": "The analyzer focuses on structural elements that affect complexity: functions, loops, conditionals, and common patterns. It supports modern features like arrow functions, async/await, list comprehensions, and lambda expressions. However, it may not fully understand every edge case or advanced metaprogramming feature."
+      },
+      "externalLibs": {
+        "question": "Can I use external libraries?",
+        "answer": "You can use external libraries in your code, but the analyzer recognizes common standard library methods (like .sort(), sorted(), Collections.sort()) and their typical complexities. For custom or third-party libraries, the analyzer may not know their internal complexity, which could affect the accuracy of results."
+      },
+      "unsupported": {
+        "question": "What if my code uses features not yet supported?",
+        "answer": "The analyzer will still attempt to analyze your code, but results may be less accurate. If you encounter issues, try simplifying the code structure or using more standard patterns. You can also manually verify the complexity for edge cases."
+      }
+    },
+    "complexityClasses": {
+      "title": "Complexity Classes",
+      "O(1)": {
+        "question": "What does O(1) mean?",
+        "answer": "O(1) means constant time complexity. The algorithm takes the same amount of time regardless of input size. Examples include accessing an array element by index, hash table lookups, or simple arithmetic operations."
+      },
+      "O(log n)": {
+        "question": "What does O(log n) mean?",
+        "answer": "O(log n) means logarithmic time complexity. The time grows logarithmically with input size. Each step typically reduces the problem size by half. Common examples include binary search, operations on balanced binary trees, and some divide-and-conquer algorithms."
+      },
+      "O(n)": {
+        "question": "What does O(n) mean?",
+        "answer": "O(n) means linear time complexity. The time grows proportionally with input size. If you double the input, the time roughly doubles. Examples include iterating through an array, linear search, or finding the maximum element."
+      },
+      "O(n log n)": {
+        "question": "What does O(n log n) mean?",
+        "answer": "O(n log n) means linearithmic time complexity. It's common in efficient sorting algorithms like merge sort, heap sort, and quick sort (average case). It combines linear and logarithmic growth, making it efficient for large datasets."
+      },
+      "O(n²)": {
+        "question": "What does O(n²) mean?",
+        "answer": "O(n²) means quadratic time complexity. The time grows with the square of input size. This often occurs with nested loops where each element is compared with every other element. Examples include bubble sort, selection sort, and checking for duplicates with nested loops."
+      },
+      "O(2ⁿ)": {
+        "question": "What does O(2ⁿ) mean?",
+        "answer": "O(2ⁿ) means exponential time complexity. The time doubles with each additional element. This is very inefficient and becomes impractical for larger inputs. Examples include naive recursive Fibonacci, generating all subsets, or brute-force solutions to certain problems."
+      },
+      "O(n!)": {
+        "question": "What does O(n!) mean?",
+        "answer": "O(n!) means factorial time complexity. The time grows factorially with input size. This is extremely inefficient and is typically only acceptable for very small inputs. Examples include generating all permutations, brute-force solutions to the traveling salesman problem, or exhaustive search algorithms."
+      }
+    },
+    "limitations": {
+      "title": "Limitations & Troubleshooting",
+      "analyzerLimitations": {
+        "question": "What are the limitations of the analyzer?",
+        "answer": "The analyzer uses heuristic-based analysis, not formal verification. It doesn't analyze space complexity (memory usage). Complex metaprogramming, dynamic code generation, or highly abstracted code may not be fully understood. Results are best-effort worst-case estimates focused on educational clarity rather than exhaustive correctness."
+      },
+      "noSpace": {
+        "question": "Why doesn't it analyze space complexity?",
+        "answer": "The current version focuses on time complexity analysis. Space complexity analysis would require tracking memory allocations, data structure sizes, and recursive call stacks, which is more complex. Future versions may include space complexity analysis."
+      },
+      "incorrectResult": {
+        "question": "The result seems incorrect. What should I do?",
+        "answer": "First, verify your code structure is clear and follows standard patterns. Check if the code uses features that might not be fully supported. Try simplifying the code or using more explicit patterns. You can also manually trace through your algorithm to verify. Remember, the analyzer provides estimates, and manual verification is always recommended for critical code."
+      },
+      "trustSuggestions": {
+        "question": "Can I trust the optimization suggestions?",
+        "answer": "The optimization suggestions are general recommendations based on common patterns. They're helpful starting points, but you should evaluate them in the context of your specific use case. Consider factors like input size, data characteristics, and other requirements beyond just time complexity."
+      },
+      "offline": {
+        "question": "Does the analyzer work offline?",
+        "answer": "Yes! All analysis happens in your browser using client-side JavaScript. No code is sent to any server, and no internet connection is required after the initial page load. This ensures your code remains private and secure."
+      },
+      "reportIssues": {
+        "question": "How can I report issues or suggest improvements?",
+        "answer": "You can report issues or suggest improvements through the project's GitHub repository. Check the README or contact page for links to issue trackers and contribution guidelines."
+      }
+    },
+    "stillHaveQuestions": "Still Have Questions?",
+    "stillHaveQuestionsText": "If you couldn't find the answer you're looking for, check out our other resources or get in touch.",
+    "userGuide": "User Guide",
+    "gettingStarted": "Getting Started",
+    "howItWorks": "How It Works",
+    "contactUs": "Contact Us",
+    "footerText": {
+      "beforeUserGuide": "Can't find what you're looking for? Check the",
+      "betweenLinks": "or",
+      "afterContact": ".",
+      "userGuideLink": "User Guide",
+      "contactLink": "contact us"
+    }
+  },
+  "userGuide": {
+    "title": "User Guide",
+    "subtitle": "Complete guide to using the Big-O Analyzer. Learn about all features, interface elements, and how to get the most accurate results.",
+    "tableOfContents": "Table of Contents",
+    "interfaceOverview": {
+      "title": "Interface Overview",
+      "description": "The Big-O Analyzer interface is divided into three main areas:",
+      "codeEditor": {
+        "title": "Code Editor",
+        "description": "The left panel contains the Monaco editor where you write or paste your code. It features syntax highlighting, IntelliSense, and real-time validation."
+      },
+      "controlPanel": {
+        "title": "Control Panel",
+        "description": "The top bar contains language selector, theme selector, and the Analyze button. Use these to configure your analysis environment."
+      },
+      "resultsPanel": {
+        "title": "Results Panel",
+        "description": "The right panel displays analysis results including complexity classification, explanations, and optimization suggestions."
+      },
+      "tip": "Tip: You can resize the panels by dragging the divider between the editor and results panel (desktop only)."
+    },
+    "editorFeatures": {
+      "title": "Editor Features",
+      "description": "The Monaco editor provides a professional coding experience with features similar to VS Code:",
+      "syntaxHighlighting": {
+        "title": "Syntax Highlighting",
+        "description": "Code is automatically colorized based on syntax. Keywords, strings, comments, and operators are highlighted differently for better readability."
+      },
+      "intelliSense": {
+        "title": "IntelliSense",
+        "description": "Get code completion suggestions as you type. Press Ctrl+Space (or Cmd+Space on Mac) to trigger autocomplete."
+      },
+      "realTimeValidation": {
+        "title": "Real-Time Validation",
+        "description": "Syntax errors are detected and highlighted in real-time. Error count is displayed in the editor header. You must fix all errors before running analysis."
+      },
+      "keyboardShortcuts": {
+        "title": "Keyboard Shortcuts",
+        "formatDocument": "Format Document",
+        "find": "Find",
+        "replace": "Replace",
+        "goToLine": "Go to Line",
+        "toggleComment": "Toggle Comment"
+      }
+    },
+    "languageSelection": {
+      "title": "Language Selection",
+      "description": "Select your programming language from the dropdown in the control panel. The analyzer supports three languages:",
+      "javascript": {
+        "title": "JavaScript",
+        "description": "Supports ES6+ features including:",
+        "features": [
+          "Arrow functions",
+          "Async/await",
+          "Destructuring",
+          "Template literals",
+          "Modern syntax"
+        ]
+      },
+      "python": {
+        "title": "Python",
+        "description": "Supports Python 3.x features including:",
+        "features": [
+          "List comprehensions",
+          "Generators",
+          "Type hints",
+          "f-strings",
+          "Standard library"
+        ]
+      },
+      "java": {
+        "title": "Java",
+        "description": "Supports Java 8+ features including:",
+        "features": [
+          "Lambda expressions",
+          "Streams API",
+          "Collections framework",
+          "Generics",
+          "Standard libraries"
+        ]
+      },
+      "warning": "Important: When you change languages, the editor content is reset to a default example. Make sure to save your code before switching languages if you want to keep it."
+    },
+    "themeCustomization": {
+      "title": "Theme Customization",
+      "description": "Choose from three editor themes to match your preference:",
+      "defaultDark": {
+        "title": "Default Dark",
+        "description": "Dark theme optimized for low-light environments. Easy on the eyes for extended coding sessions."
+      },
+      "defaultLight": {
+        "title": "Default Light",
+        "description": "Light theme for bright environments. High contrast for better visibility in well-lit spaces."
+      },
+      "highContrast": {
+        "title": "High Contrast",
+        "description": "Maximum contrast theme for accessibility. Ideal for users with visual impairments or when working in challenging lighting conditions."
+      },
+      "note": "The theme selection only affects the editor. The rest of the interface follows your system theme preference."
+    },
+    "runningAnalysis": {
+      "title": "Running Analysis",
+      "analyzeButton": {
+        "title": "Analyze Button",
+        "description": "Click the \"Analyze\" button in the control panel to start the analysis. The button will be disabled if:",
+        "reasons": [
+          "There are syntax errors in your code",
+          "Analysis is already in progress"
+        ]
+      },
+      "analysisProcess": {
+        "title": "Analysis Process",
+        "description": "During analysis, you'll see a loading spinner. The process typically completes in milliseconds and involves:",
+        "steps": [
+          "Parsing your code into an Abstract Syntax Tree",
+          "Normalizing to an Intermediate Representation",
+          "Building a Control Flow Graph",
+          "Analyzing loops and recursion patterns",
+          "Evaluating complexity and generating results"
+        ]
+      },
+      "note": "Note: Analysis is performed entirely in your browser. No code is sent to any server, ensuring your code remains private and secure."
+    },
+    "understandingResults": {
+      "title": "Understanding Results",
+      "description": "After analysis completes, the results panel displays three key sections:",
+      "worstCase": {
+        "title": "Worst-Case Complexity",
+        "description": "This is the Big-O notation representing the worst-case time complexity of your algorithm. The badge is color-coded:",
+        "green": "O(1), O(log n)",
+        "yellow": "O(n)",
+        "orange": "O(n log n), O(n²)",
+        "red": "O(2ⁿ), O(n!)"
+      },
+      "explanation": {
+        "title": "Explanation",
+        "description": "A human-readable description explaining why your code has that particular complexity. This helps you understand the factors contributing to the complexity classification."
+      },
+      "suggestions": {
+        "title": "Optimization Suggestions",
+        "description": "Actionable recommendations to improve your algorithm's performance. Suggestions may include:",
+        "items": [
+          "Using more efficient data structures",
+          "Reducing nested loops",
+          "Applying divide-and-conquer techniques",
+          "Leveraging built-in optimized methods",
+          "Eliminating redundant operations"
+        ]
+      },
+      "reference": {
+        "title": "Complexity Reference",
+        "description": "A visual reference showing all complexity classes from best (O(1)) to worst (O(n!)). This helps you understand where your algorithm stands relative to other complexity classes."
+      }
+    },
+    "commonScenarios": {
+      "title": "Common Scenarios",
+      "singleFunction": {
+        "title": "Analyzing a Single Function",
+        "description": "For best results, provide a complete function definition. Include:",
+        "items": [
+          "Function signature with parameters",
+          "Complete function body",
+          "Return statements"
+        ]
+      },
+      "multipleFunctions": {
+        "title": "Analyzing Multiple Functions",
+        "description": "You can analyze multiple functions in one go. The analyzer will evaluate the overall complexity, typically focusing on the most complex operation or the main function's complexity."
+      },
+      "javaClasses": {
+        "title": "Analyzing Classes (Java)",
+        "description": "When analyzing Java classes, include the class definition and the methods you want analyzed. The analyzer will focus on the method implementations rather than class structure."
+      },
+      "recursiveFunctions": {
+        "title": "Analyzing Recursive Functions",
+        "description": "Recursive functions are automatically detected. Make sure the function name matches in both the definition and recursive calls. The analyzer will identify patterns like factorial (O(n!)) or exponential (O(2ⁿ)) recursion."
+      }
+    },
+    "troubleshooting": {
+      "title": "Troubleshooting",
+      "buttonDisabled": {
+        "title": "Analysis Button is Disabled",
+        "causes": "Possible causes:",
+        "reasons": [
+          "Syntax errors in your code - check the error count in the editor header",
+          "Analysis is already running - wait for it to complete",
+          "Empty code - write some code before analyzing"
+        ],
+        "solution": "Solution: Fix all syntax errors and ensure your code is valid for the selected language."
+      },
+      "unexpectedComplexity": {
+        "title": "Unexpected Complexity Result",
+        "causes": "Possible causes:",
+        "reasons": [
+          "Complex metaprogramming or dynamic code",
+          "Highly abstracted code patterns",
+          "Edge cases not covered by heuristics",
+          "Code structure that doesn't match common patterns"
+        ],
+        "solution": "Solution: Simplify your code structure, use more explicit patterns, or manually verify the complexity. The analyzer provides best-effort estimates."
+      },
+      "syntaxErrors": {
+        "title": "Syntax Errors Not Showing",
+        "causes": "Possible causes:",
+        "reasons": [
+          "JavaScript errors are shown by Monaco editor",
+          "Python/Java use custom validators - errors may appear after typing",
+          "Some syntax issues may not be caught immediately"
+        ],
+        "solution": "Solution: Wait a moment after typing, or try clicking the Analyze button - it will show if there are blocking errors."
+      },
+      "takesTooLong": {
+        "title": "Analysis Takes Too Long",
+        "description": "Analysis should complete in milliseconds. If it takes longer, try:",
+        "solutions": [
+          "Reducing the code size",
+          "Simplifying complex nested structures",
+          "Refreshing the page if it seems stuck"
+        ]
+      }
+    },
+    "bestPractices": {
+      "title": "Best Practices",
+      "completeCode": {
+        "title": "Write Complete, Runnable Code",
+        "description": "Provide complete function definitions rather than code snippets. Include all necessary parameters, return statements, and control structures. This helps the analyzer understand the full context."
+      },
+      "descriptiveNames": {
+        "title": "Use Descriptive Variable Names",
+        "description": "While not required, using meaningful variable names helps the analyzer recognize common algorithm patterns. For example, using left, right, and mid helps identify binary search."
+      },
+      "coreLogic": {
+        "title": "Focus on Core Algorithm Logic",
+        "description": "Include the main algorithmic logic but you don't need helper functions, imports, or class definitions unless they're essential to the complexity. The analyzer focuses on the operations that affect time complexity."
+      },
+      "verifyManually": {
+        "title": "Verify Results Manually",
+        "description": "While the analyzer is accurate for common patterns, always verify results manually for complex or unusual code. Use the explanation and suggestions as guidance, but apply your own judgment."
+      },
+      "learning": {
+        "title": "Use for Learning and Practice",
+        "description": "The analyzer is excellent for learning, interview preparation, and understanding algorithm complexity. For production code, consider using formal verification tools or runtime profiling for more precise analysis."
+      }
+    },
+    "additionalResources": {
+      "title": "Additional Resources",
+      "description": "Explore more resources to deepen your understanding of Big-O notation and algorithm complexity:",
+      "gettingStarted": "Getting Started",
+      "howItWorks": "How It Works",
+      "complexityTypes": "Complexity Types",
+      "continue": "Continue to Complexity Types"
+    },
+    "footerText": "Need more help? Check out the {faq} or {contact}.",
+    "faqLink": "FAQ",
+    "contactLink": "contact us"
+  },
+  "howItWorks": {
+    "title": "How Big-O Analyzer Works",
+    "subtitle": "Discover the sophisticated multi-stage analysis pipeline that powers the Big-O Analyzer. Learn how we transform your source code into complexity analysis.",
+    "overview": {
+      "title": "Overview",
+      "description1": "The Big-O Analyzer uses a sophisticated static analysis pipeline to determine the time complexity of your algorithms. Unlike runtime profiling, this tool analyzes your code statically—without executing it—to provide instant feedback on algorithmic complexity.",
+      "description2": "The analysis process consists of six main stages, each building upon the previous one to transform raw source code into a complexity classification. This approach allows us to provide fast, accurate analysis while supporting multiple programming languages."
+    },
+    "pipeline": {
+      "title": "The Analysis Pipeline",
+      "stage1": {
+        "title": "Stage 1: Parsing",
+        "subtitle": "Source Code → Abstract Syntax Tree",
+        "description": "The first stage converts your source code into an Abstract Syntax Tree (AST). Each language has its own parser (JavaScript, Python, or Java) that:",
+        "points": [
+          "Strips comments and string literals to avoid false positives",
+          "Tokenizes the code using regex patterns and keyword recognition",
+          "Identifies key structures: functions, loops, conditionals, and statements",
+          "Produces a language-specific AST with node types and metadata"
+        ],
+        "note": "Why simple parsing? We trade completeness for portability and speed. The parser focuses on structural elements that affect complexity, not full language semantics."
+      },
+      "stage2": {
+        "title": "Stage 2: Normalization",
+        "subtitle": "AST → Intermediate Representation",
+        "description": "The normalization stage transforms language-specific AST nodes into a language-agnostic Intermediate Representation (IR). This allows the rest of the pipeline to work uniformly across all supported languages.",
+        "points": [
+          "Maps language-specific constructs to generic IR node types",
+          "IR node types include: FUNCTION_DEF, LOOP, CONDITIONAL, CALL, STATEMENT",
+          "Preserves essential metadata like function names and loop types",
+          "Produces a flat list of IR nodes with stable IDs"
+        ]
+      },
+      "stage3": {
+        "title": "Stage 3: IR Building",
+        "subtitle": "IR Nodes → Control Flow Graph",
+        "description": "The IR builder constructs a minimal Control Flow Graph (CFG) from the IR nodes. This graph represents the program's structure with:",
+        "points": [
+          "Synthetic ENTRY and EXIT nodes",
+          "Sequential edges connecting nodes in execution order",
+          "A baseline graph structure that will be enhanced in the next stage"
+        ],
+        "note": "This stage creates the foundation for control flow analysis, establishing the basic structure of how code executes."
+      },
+      "stage4": {
+        "title": "Stage 4: CFG Construction",
+        "subtitle": "Enhanced Control Flow Graph",
+        "description": "The CFG builder enhances the graph with proper control flow patterns:",
+        "points": [
+          "Conditionals: Branch edges for true/false paths",
+          "Loops: Forward edges (entry) and back edges (iteration)",
+          "Recursion: Detected from function call/define pairs"
+        ],
+        "utilities": {
+          "title": "CFG Analysis Utilities:",
+          "items": [
+            "Count loops and branches",
+            "Detect recursion patterns",
+            "Identify nested structures"
+          ]
+        }
+      },
+      "stage5": {
+        "title": "Stage 5: Bounds Analysis",
+        "subtitle": "Heuristic Loop and Recursion Detection",
+        "description": "The bounds analyzer scans the raw source code (not just the AST) to detect patterns that affect complexity:",
+        "points": [
+          "Loop Detection: Identifies loops and measures nesting depth",
+          "Recursion Detection: Finds recursive function calls by matching function names",
+          "Divide-and-Conquer Hints: Recognizes patterns like binary division, partitioning",
+          "Pattern Recognition: Detects binary search markers (left/right/mid variables)"
+        ],
+        "note": "Returns a BoundsAnalysis object containing loop information, recursion patterns, and maximum loop depth."
+      },
+      "stage6": {
+        "title": "Stage 6: Complexity Evaluation",
+        "subtitle": "Final Complexity Classification",
+        "description": "The evaluator combines all previous analysis to determine the final Big-O complexity class:",
+        "points": [
+          "Native Method Recognition: Identifies library calls with known complexity (e.g., .sort(), sorted(), Collections.sort())",
+          "Pattern Matching: Recognizes common algorithms (binary search, merge sort, etc.)",
+          "Recursion Analysis: Detects factorial (O(n!)) and exponential (O(2ⁿ)) patterns",
+          "Loop Nesting: Uses depth to distinguish O(n), O(n²), O(n log n)",
+          "Divide-and-Conquer: Identifies algorithms that split problems in half"
+        ],
+        "output": "Output: A single worst-case complexity class from:"
+      }
+    },
+    "patternRecognition": {
+      "title": "Pattern Recognition",
+      "description": "The analyzer recognizes common algorithmic patterns through a combination of structural analysis and heuristic matching:",
+      "nativeMethods": {
+        "title": "Native Methods",
+        "description": "Recognizes standard library methods with known complexity:",
+        "javascript": "JavaScript: .sort(), .map(), .filter()",
+        "python": "Python: sorted(), heapq, bisect",
+        "java": "Java: Collections.sort(), Arrays.sort()"
+      },
+      "algorithmPatterns": {
+        "title": "Algorithm Patterns",
+        "description": "Detects common algorithm implementations:",
+        "items": [
+          "Binary search (left/right/mid variables)",
+          "Merge sort (divide and conquer)",
+          "Quick sort (partitioning patterns)",
+          "Nested loops (quadratic complexity)",
+          "Recursive backtracking"
+        ]
+      }
+    },
+    "exampleWalkthrough": {
+      "title": "Example Walkthrough: Binary Search",
+      "description": "Let's trace how the analyzer processes a binary search implementation:",
+      "inputCode": "Input Code",
+      "step1": {
+        "title": "Parsing",
+        "description": "Identifies: function declaration, while loop, conditionals"
+      },
+      "step2": {
+        "title": "Normalization",
+        "description": "Converts to IR: FUNCTION_DEF, LOOP, CONDITIONAL nodes"
+      },
+      "step3": {
+        "title": "CFG Building",
+        "description": "Creates graph with loop back edge"
+      },
+      "step4": {
+        "title": "Bounds Analysis",
+        "description": "Detects single loop, recognizes binary search markers (left/right/mid)"
+      },
+      "step5": {
+        "title": "Evaluation",
+        "description": "Maps to O(log n) based on binary division pattern"
+      }
+    },
+    "limitations": {
+      "title": "Limitations and Design Decisions",
+      "heuristicBased": {
+        "title": "Heuristic-Based Analysis",
+        "description": "The analyzer uses heuristic patterns rather than formal verification. This means it prioritizes speed and pedagogical clarity over exhaustive correctness. Results are best-effort worst-case estimates."
+      },
+      "doesNotAnalyze": {
+        "title": "What It Doesn't Analyze",
+        "items": [
+          "Space Complexity: Only time complexity is analyzed, not memory usage",
+          "Metaprogramming: Dynamic code generation, eval(), or reflection may not be fully understood",
+          "External Dependencies: Code that heavily relies on external libraries may have incomplete analysis",
+          "Edge Cases: Highly optimized or unusual implementations may not match expected patterns"
+        ]
+      },
+      "designPhilosophy": {
+        "title": "Design Philosophy",
+        "description": "The analyzer is designed for:",
+        "items": [
+          "Fast, instant feedback",
+          "Educational purposes and learning",
+          "Common algorithm patterns",
+          "Interview preparation"
+        ],
+        "note": "It's not designed for production code verification or formal program analysis."
+      }
+    },
+    "architecture": {
+      "title": "Architecture Overview",
+      "description": "The Big-O Analyzer follows a modular architecture where each stage is independent and can be extended or improved without affecting others:",
+      "modularDesign": {
+        "title": "Modular Design",
+        "parsers": "Parsers: Language-specific, easily extensible",
+        "normalizer": "Normalizer: Language-agnostic IR conversion",
+        "cfgBuilder": "CFG Builder: Graph construction and analysis",
+        "boundsAnalyzer": "Bounds Analyzer: Pattern detection and heuristics",
+        "evaluator": "Evaluator: Complexity classification logic"
+      },
+      "conclusion": "This architecture makes it straightforward to add support for new languages or improve analysis accuracy in specific areas."
+    },
+    "nextSteps": {
+      "title": "Want to Learn More?",
+      "description": "Now that you understand how the analyzer works, try it out with your own code or explore the complexity types reference to deepen your understanding of Big-O notation.",
+      "tryAnalyzer": "Try the Analyzer",
+      "viewComplexity": "View Complexity Types",
+      "continue": "Continue to User Guide"
+    },
+    "footerText": "For more information, check out the {faq} or {userGuide}.",
+    "faqLink": "FAQ",
+    "userGuideLink": "User Guide"
+  },
+  "gettingStarted": {
+    "title": "Getting Started with Big-O Analyzer",
+    "subtitle": "Learn how to use the Big-O Analyzer to understand the time complexity of your algorithms. Get started in minutes with our step-by-step guide.",
+    "quickStart": {
+      "title": "Quick Start",
+      "description1": "The Big-O Analyzer is a powerful tool that automatically analyzes your source code and determines its time complexity. Whether you're learning algorithms, preparing for technical interviews, or optimizing your code, this tool provides instant feedback.",
+      "tryAnalyzer": "Try the Analyzer",
+      "learnHow": "Learn How It Works"
+    },
+    "stepByStep": {
+      "title": "Step-by-Step Guide",
+      "step1": {
+        "title": "Select Your Language",
+        "description": "Choose from one of the supported programming languages: JavaScript, Python, or Java. The analyzer will adapt its parsing and analysis based on your selection."
+      },
+      "step2": {
+        "title": "Write or Paste Your Code",
+        "description": "Use the Monaco editor (the same editor used in VS Code) to write or paste your algorithm. The editor provides syntax highlighting, IntelliSense, and real-time syntax validation."
+      },
+      "step3": {
+        "title": "Fix Any Syntax Errors",
+        "description": "The analyzer validates your code syntax in real-time. If there are any errors, they'll be highlighted in the editor. Fix all syntax errors before proceeding to analysis.",
+        "validation": "Syntax validation ensures accurate analysis"
+      },
+      "step4": {
+        "title": "Click Analyze",
+        "description": "Once your code is error-free, click the \"Analyze\" button. The analyzer will process your code through multiple stages: parsing, normalization, control flow analysis, and complexity evaluation.",
+        "note": "Analysis typically completes in milliseconds"
+      },
+      "step5": {
+        "title": "Review Your Results",
+        "description": "The analyzer displays three key pieces of information:",
+        "worstCase": "Worst-Case Complexity: The Big-O notation (e.g., O(n log n))",
+        "explanation": "Explanation: A human-readable description of why your code has that complexity",
+        "suggestions": "Optimization Suggestions: Actionable recommendations to improve performance"
+      }
+    },
+    "supportedLanguages": {
+      "title": "Supported Languages",
+      "javascript": {
+        "title": "JavaScript",
+        "description": "Supports ES6+ features including arrow functions, async/await, and modern syntax. Works with Node.js-style code."
+      },
+      "python": {
+        "title": "Python",
+        "description": "Supports Python 3.x syntax including list comprehensions, generators, and standard library functions."
+      },
+      "java": {
+        "title": "Java",
+        "description": "Supports Java 8+ features including lambda expressions, streams, and standard Collections API."
+      }
+    },
+    "tips": {
+      "title": "Tips and Best Practices",
+      "completeFunctions": {
+        "title": "Write Complete Functions",
+        "description": "For best results, provide complete, runnable functions rather than code snippets. The analyzer works best with well-structured code that includes function definitions, loops, and control structures."
+      },
+      "meaningfulNames": {
+        "title": "Use Meaningful Variable Names",
+        "description": "While not required, using descriptive variable names (like left, right, mid for binary search) helps the analyzer recognize common algorithm patterns."
+      },
+      "coreLogic": {
+        "title": "Focus on Core Logic",
+        "description": "The analyzer focuses on algorithmic complexity. Include the main logic of your algorithm, but you don't need to include helper functions, imports, or class definitions unless they're essential to the complexity analysis."
+      },
+      "limitations": {
+        "title": "Understand the Limitations",
+        "description": "The analyzer uses heuristic-based analysis, not formal verification. Results are best-effort worst-case estimates. Complex metaprogramming, dynamic code generation, or highly abstracted code may not be fully understood."
+      }
+    },
+    "useCases": {
+      "title": "Example Use Cases",
+      "learning": {
+        "title": "Learning Algorithms",
+        "description": "Use the analyzer to verify your understanding of algorithm complexity. Write implementations and check if your complexity analysis matches the tool's results."
+      },
+      "interviews": {
+        "title": "Interview Preparation",
+        "description": "Practice analyzing code complexity before technical interviews. Get instant feedback on your solutions and learn optimization techniques."
+      },
+      "optimization": {
+        "title": "Code Optimization",
+        "description": "Identify performance bottlenecks in your code. The analyzer provides optimization suggestions to help you improve algorithm efficiency."
+      },
+      "educational": {
+        "title": "Educational Tool",
+        "description": "Teachers and students can use this tool to explore different algorithms and understand how code structure affects performance."
+      }
+    },
+    "nextSteps": {
+      "title": "Ready to Get Started?",
+      "description": "Now that you understand how to use the Big-O Analyzer, head over to the analyzer page and start analyzing your code. You can also explore the complexity types reference or learn more about how the analysis works under the hood.",
+      "openAnalyzer": "Open Analyzer",
+      "viewComplexity": "View Complexity Types",
+      "continue": "Continue to How It Works"
+    },
+    "footerText": "Need help? Check out the {faq} or {userGuide} for more information.",
+    "faqLink": "FAQ",
+    "userGuideLink": "User Guide"
   }
 }
-
