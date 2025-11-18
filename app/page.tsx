@@ -106,11 +106,11 @@ export default function Home() {
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 w-full sm:w-auto px-6 sm:px-0">
             <Button
               asChild
               size="lg"
-              className="relative rounded-lg px-8 py-6 overflow-hidden group bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/50 transition-all ease-out duration-300"
+              className="w-full sm:w-auto relative rounded-lg px-8 py-6 overflow-hidden group bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/50 transition-all ease-out duration-300"
             >
               <Link
                 href="/big-o-analyzer"
@@ -131,7 +131,7 @@ export default function Home() {
               asChild
               variant="outline"
               size="lg"
-              className="rounded-lg px-8 py-6 border border-border/50 dark:hover:bg-white/5 transition-all ease-out duration-300 group"
+              className="w-full sm:w-auto rounded-lg px-8 py-6 border border-border/50 dark:hover:bg-white/5 transition-all ease-out duration-300 group"
             >
               <Link
                 href="/getting-started"
