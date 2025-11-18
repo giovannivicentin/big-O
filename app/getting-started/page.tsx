@@ -25,7 +25,7 @@ export default function GettingStarted() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-card">
+      <header className="border-b border-border bg-zinc-50 dark:bg-card">
         <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
           <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             {t("gettingStarted.title")}

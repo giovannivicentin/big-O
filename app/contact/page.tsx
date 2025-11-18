@@ -1,7 +1,13 @@
 "use client";
 
 import { useTranslation } from "@/hooks/use-translation";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import {
@@ -35,7 +41,7 @@ export default function Contact() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-card">
+      <header className="border-b border-border bg-zinc-50 dark:bg-card">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-12">
           <div className="text-center max-w-3xl mx-auto">
             <h1 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -164,7 +170,9 @@ export default function Contact() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                     <MessageSquare className="h-5 w-5 text-primary" />
                   </div>
-                  <CardTitle className="text-lg">{t("contact.faq.title")}</CardTitle>
+                  <CardTitle className="text-lg">
+                    {t("contact.faq.title")}
+                  </CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
@@ -172,10 +180,7 @@ export default function Contact() {
                   {t("contact.faq.description")}
                 </CardDescription>
                 <Button asChild variant="outline" className="w-full group">
-                  <Link
-                    href="/faq"
-                    className="inline-flex items-center gap-2"
-                  >
+                  <Link href="/faq" className="inline-flex items-center gap-2">
                     {t("contact.faq.link")}
                     <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </Link>
