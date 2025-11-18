@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
 import { useTranslation } from "@/hooks/use-translation";
 import { Button } from "@/components/ui/button";
 import Threads from "../components/Threads";
 import BlurText from "../components/BlurText";
+import { useSidebar } from "@/components/ui/sidebar";
 
 import Link from "next/link";
 import {
@@ -18,6 +20,15 @@ import {
 
 export default function Home() {
   const { t } = useTranslation();
+  const { open, openMobile } = useSidebar();
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      window.dispatchEvent(new Event("resize"));
+    }, 250);
+
+    return () => clearTimeout(timeoutId);
+  }, [open, openMobile]);
 
   const features = [
     {
@@ -58,9 +69,9 @@ export default function Home() {
   ];
 
   return (
-    <div className="bg-background">
+    <div className="bg-background w-full max-w-none">
       {/* Hero Section */}
-      <section className="relative w-full overflow-hidden">
+      <section className="relative w-full max-w-none overflow-hidden">
         <div
           style={{
             width: "100%",
