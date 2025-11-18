@@ -528,7 +528,7 @@ export default function BigOAnalyzer() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <div className="border-b bg-card p-3 sm:p-4">
+      <div className="border-b p-3 sm:p-4 bg-card">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold">
@@ -542,7 +542,7 @@ export default function BigOAnalyzer() {
             <div className="flex items-center gap-2">
               <Settings className="h-4 w-4 hidden sm:block" />
               <Select value={language} onValueChange={handleLanguageChange}>
-                <SelectTrigger className="w-full sm:w-32">
+                <SelectTrigger className="w-full sm:w-32 bg-white">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -555,7 +555,7 @@ export default function BigOAnalyzer() {
               </Select>
             </div>
             <Select value={theme} onValueChange={setTheme}>
-              <SelectTrigger className="w-full sm:w-40">
+              <SelectTrigger className="w-full sm:w-40 bg-white">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
