@@ -907,7 +907,7 @@
       "title": "Quick Start",
       "description1": "The Big O Analyzer is a powerful tool that automatically analyzes your source code and determines its time complexity. Whether you're learning algorithms, preparing for technical interviews, or optimizing your code, this tool provides instant feedback.",
       "tryAnalyzer": "Try the Analyzer",
-      "learnHow": "Learn How It Works"
+      "learnHow": "How It Works"
     },
     "stepByStep": {
       "title": "Step-by-Step Guide",
