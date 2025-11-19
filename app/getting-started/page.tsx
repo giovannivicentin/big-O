@@ -25,19 +25,19 @@ export default function GettingStarted() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-zinc-50 dark:bg-card">
-        <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
-          <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+      <header className="border-b border-border bg-zinc-100 dark:bg-card">
+        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-8 lg:px-12">
+          <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
             {t("gettingStarted.title")}
           </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-lg text-foreground leading-relaxed dark:text-muted-foreground">
             {t("gettingStarted.subtitle")}
           </p>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
+      <main className="mx-auto sm:max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
         {/* Quick Start */}
         <section className="mb-12">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
@@ -45,17 +45,17 @@ export default function GettingStarted() {
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
             <p>{t("gettingStarted.quickStart.description1")}</p>
-            <div className="flex gap-4 mt-6">
-              <Button asChild size="lg">
+            <div className="flex sm:gap-4 justify-between sm:justify-start mt-6 gap-1">
+              <Button asChild size="lg" className="dark:text-zinc-900">
                 <Link href="/big-o-analyzer">
-                  <Sparkles className="mr-2 h-4 w-4" />
+                  <Sparkles className="h-4 w-4" />
                   {t("gettingStarted.quickStart.tryAnalyzer")}
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
                 <Link href="/how-it-works">
                   {t("gettingStarted.quickStart.learnHow")}
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
             </div>
@@ -71,7 +71,7 @@ export default function GettingStarted() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900 font-bold">
                     1
                   </div>
                   <CardTitle>
@@ -94,7 +94,7 @@ export default function GettingStarted() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900  font-bold">
                     2
                   </div>
                   <CardTitle>
@@ -137,7 +137,7 @@ export default function GettingStarted() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900  font-bold">
                     3
                   </div>
                   <CardTitle>
@@ -159,7 +159,7 @@ export default function GettingStarted() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900  font-bold">
                     4
                   </div>
                   <CardTitle>
@@ -185,7 +185,7 @@ export default function GettingStarted() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900  font-bold">
                     5
                   </div>
                   <CardTitle>
