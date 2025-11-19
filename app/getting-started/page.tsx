@@ -13,6 +13,27 @@ import {
 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 
+const step2ExampleCode = `function binarySearch(sortedArr, target) {
+  let left = 0;
+  let right = sortedArr.length - 1;
+
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2);
+
+    if (sortedArr[mid] === target) return mid;
+
+    if (sortedArr[mid] < target) {
+      left = mid + 1;
+    } else {
+      right = mid - 1;
+    }
+  }
+
+  return -1;
+}
+
+console.log(binarySearch([1, 3, 5, 7, 9], 7));`;
+
 export default function GettingStarted() {
   const { t } = useTranslation();
 
@@ -94,7 +115,7 @@ export default function GettingStarted() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900  font-bold">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900 font-bold">
                     2
                   </div>
                   <CardTitle>
@@ -107,29 +128,9 @@ export default function GettingStarted() {
                   {t("gettingStarted.stepByStep.step2.description")}
                 </p>
                 <div className="bg-muted p-4 rounded-lg font-mono text-sm">
-                  <code className="text-foreground">
-                    {`function binarySearch(sortedArr, target) {
-              let left = 0;
-              let right = sortedArr.length - 1;
-
-              while (left <= right) {
-                const mid = Math.floor((left + right) / 2);
-
-                if (sortedArr[mid] === target) return mid;
-
-                if (sortedArr[mid] < target) {
-                  left = mid + 1;
-                } else {
-                  right = mid - 1;
-                }
-              }
-
-              return -1;
-            }
-
-            console.log(binarySearch([1, 3, 5, 7, 9], 7));
-            `}
-                  </code>
+                  <pre className="overflow-x-auto">
+                    <code className="text-foreground">{step2ExampleCode}</code>
+                  </pre>
                 </div>
               </CardContent>
             </Card>
@@ -137,7 +138,7 @@ export default function GettingStarted() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900  font-bold">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900 font-bold">
                     3
                   </div>
                   <CardTitle>
@@ -159,7 +160,7 @@ export default function GettingStarted() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900  font-bold">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900 font-bold">
                     4
                   </div>
                   <CardTitle>
@@ -185,7 +186,7 @@ export default function GettingStarted() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900  font-bold">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground dark:text-zinc-900 font-bold">
                     5
                   </div>
                   <CardTitle>
