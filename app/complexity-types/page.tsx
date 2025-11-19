@@ -1,8 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import image1 from "@/public/Big-O-Chart.png";
 import { useTranslation } from "@/hooks/use-translation";
+import { motion, easeOut } from "motion/react";
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, ease: easeOut },
+};
+
+const staggerContainer = {
+  animate: {
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const cardVariant = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.5, ease: easeOut },
+  whileHover: {
+    y: -8,
+    boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
+    transition: { duration: 0.3 },
+  },
+};
 
 export default function ComplexityPage() {
   const { t, tArray } = useTranslation();
@@ -83,71 +109,184 @@ export default function ComplexityPage() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-zinc-50 dark:bg-card">
+      <motion.header
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: easeOut }}
+        className="border-b border-border bg-zinc-50 dark:bg-card"
+      >
         <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
-          <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <motion.h1
+            {...fadeInUp}
+            className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl"
+          >
             {t("complexityTypes.title")}
-          </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: easeOut }}
+            className="text-lg text-muted-foreground leading-relaxed"
+          >
             {t("complexityTypes.subtitle")}
-          </p>
+          </motion.p>
         </div>
-      </header>
+      </motion.header>
 
       {/* Main Content */}
       <main className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
         {/* Introduction */}
-        <section className="mb-12">
-          <h2 className="mb-4 text-2xl font-semibold text-foreground">
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="mb-12"
+        >
+          <motion.h2
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-4 text-2xl font-semibold text-foreground"
+          >
             {t("complexityTypes.whatYouNeedToKnow")}
-          </h2>
+          </motion.h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>{t("complexityTypes.intro1")}</p>
-            <p>{t("complexityTypes.intro2")}</p>
-            <p>{t("complexityTypes.intro3")}</p>
+            {[0, 1, 2].map((idx) => (
+              <motion.p
+                key={idx}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                viewport={{ once: true }}
+              >
+                {t(`complexityTypes.intro${idx + 1}`)}
+              </motion.p>
+            ))}
           </div>
-        </section>
+        </motion.section>
 
         {/* Big O Explanation */}
-        <section className="mb-12">
-          <h2 className="mb-4 text-2xl font-semibold text-foreground">
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="mb-12"
+        >
+          <motion.h2
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-4 text-2xl font-semibold text-foreground"
+          >
             {t("complexityTypes.bestTitle")}
-          </h2>
+          </motion.h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>{t("complexityTypes.best1")}</p>
-            <p>{t("complexityTypes.best2")}</p>
+            {[1, 2].map((idx) => (
+              <motion.p
+                key={idx}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: (idx - 1) * 0.1 }}
+                viewport={{ once: true }}
+              >
+                {t(`complexityTypes.best${idx}`)}
+              </motion.p>
+            ))}
           </div>
-        </section>
+        </motion.section>
 
         {/* How it works */}
-        <section className="mb-12">
-          <h2 className="mb-4 text-2xl font-semibold text-foreground">
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="mb-12"
+        >
+          <motion.h2
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-4 text-2xl font-semibold text-foreground"
+          >
             {t("complexityTypes.howItWorksTitle")}
-          </h2>
+          </motion.h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>{t("complexityTypes.howItWorks1")}</p>
-            <ul className="ml-6 list-disc space-y-2">
-              <li>
+            <motion.p
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              {t("complexityTypes.howItWorks1")}
+            </motion.p>
+            <motion.ul
+              className="ml-6 list-disc space-y-2"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              viewport={{ once: true }}
+            >
+              <motion.li
+                initial={{ opacity: 0, x: -5 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.15 }}
+                viewport={{ once: true }}
+              >
                 <strong>O</strong> {t("complexityTypes.howItWorksO")}
-              </li>
-              <li>
+              </motion.li>
+              <motion.li
+                initial={{ opacity: 0, x: -5 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.2 }}
+                viewport={{ once: true }}
+              >
                 <strong>n</strong> {t("complexityTypes.howItWorksN")}
-              </li>
-            </ul>
-            <p>{t("complexityTypes.howItWorks2")}</p>
-            <p>{t("complexityTypes.howItWorks3")}</p>
+              </motion.li>
+            </motion.ul>
+            <motion.p
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
+              viewport={{ once: true }}
+            >
+              {t("complexityTypes.howItWorks2")}
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              viewport={{ once: true }}
+            >
+              {t("complexityTypes.howItWorks3")}
+            </motion.p>
           </div>
-        </section>
+        </motion.section>
 
         {/* Complexity Types */}
-        <section className="mb-12">
-          <h2 className="mb-6 text-2xl font-semibold text-foreground">
+        <motion.section
+          className="mb-12"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerContainer}
+        >
+          <motion.h2
+            {...fadeInUp}
+            className="mb-6 text-2xl font-semibold text-foreground"
+          >
             {t("complexityTypes.typesTitle")}
-          </h2>
+          </motion.h2>
           <div className="space-y-6">
             {complexities.map((complexity) => (
-              <div
+              <motion.div
                 key={complexity.name}
+                variants={cardVariant}
                 className={`rounded-lg border p-6 ${complexity.bgColor}`}
               >
                 <div className="mb-3 flex items-center gap-3">
@@ -172,77 +311,188 @@ export default function ComplexityPage() {
                   </h4>
                   <ul className="ml-4 list-disc space-y-1">
                     {complexity.examples.map((example, idx) => (
-                      <li key={idx} className="text-sm text-muted-foreground">
+                      <motion.li
+                        key={idx}
+                        className="text-sm text-muted-foreground"
+                        initial={{ opacity: 0, x: -5 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.05 }}
+                        viewport={{ once: true }}
+                      >
                         {example}
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
                 </div>
-              </div>
+              </motion.div>
             ))}
-            <div className="flex justify-center">
-              <Image src={image1} alt="Big O Chart" quality={100} priority />
-            </div>
+            <motion.div
+              className="flex justify-center"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <Image
+                src={"/Big-O-Chart.png"}
+                width={650}
+                height={400}
+                alt="Big O Chart"
+                quality={100}
+                priority
+              />
+            </motion.div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Best Practices */}
-        <section className="mb-12">
-          <h2 className="mb-4 text-2xl font-semibold text-foreground">
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="mb-12"
+        >
+          <motion.h2
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-4 text-2xl font-semibold text-foreground"
+          >
             {t("complexityTypes.commonAlgorithmsTitle")}
-          </h2>
+          </motion.h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>{t("complexityTypes.commonAlgorithms1")}</p>
-            <p>{t("complexityTypes.commonAlgorithms2")}</p>
-            <ul className="ml-6 list-disc space-y-2">
-              <li>
+            {[1, 2].map((idx) => (
+              <motion.p
+                key={idx}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: (idx - 1) * 0.1 }}
+                viewport={{ once: true }}
+              >
+                {t(`complexityTypes.commonAlgorithms${idx}`)}
+              </motion.p>
+            ))}
+            <motion.ul
+              className="ml-6 list-disc space-y-2"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              <motion.li
+                initial={{ opacity: 0, x: -5 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.25 }}
+                viewport={{ once: true }}
+              >
                 <strong>Quick Sort</strong>: {t("complexityTypes.quickSort")}
-              </li>
-              <li>
+              </motion.li>
+              <motion.li
+                initial={{ opacity: 0, x: -5 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 }}
+                viewport={{ once: true }}
+              >
                 <strong>Heap Sort</strong>: {t("complexityTypes.heapSort")}
-              </li>
-              <li>
+              </motion.li>
+              <motion.li
+                initial={{ opacity: 0, x: -5 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.35 }}
+                viewport={{ once: true }}
+              >
                 <strong>Merge Sort</strong>: {t("complexityTypes.mergeSort")}
-              </li>
-              <li>
+              </motion.li>
+              <motion.li
+                initial={{ opacity: 0, x: -5 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.4 }}
+                viewport={{ once: true }}
+              >
                 <strong>Bubble / Insertion / Selection Sort</strong>:{" "}
                 {t("complexityTypes.bubbleSort")}
-              </li>
-            </ul>
+              </motion.li>
+            </motion.ul>
           </div>
-        </section>
+        </motion.section>
 
         {/* Why it matters */}
-        <section className="mb-12">
-          <h2 className="mb-4 text-2xl font-semibold text-foreground">
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="mb-12"
+        >
+          <motion.h2
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-4 text-2xl font-semibold text-foreground"
+          >
             {t("complexityTypes.whyItMattersTitle")}
-          </h2>
+          </motion.h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>{t("complexityTypes.whyItMatters1")}</p>
-            <p>{t("complexityTypes.whyItMatters2")}</p>
-            <p>{t("complexityTypes.whyItMatters3")}</p>
+            {[1, 2, 3].map((idx) => (
+              <motion.p
+                key={idx}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: (idx - 1) * 0.1 }}
+                viewport={{ once: true }}
+              >
+                {t(`complexityTypes.whyItMatters${idx}`)}
+              </motion.p>
+            ))}
           </div>
-        </section>
+        </motion.section>
 
         {/* Conclusion */}
-        <section className="rounded-lg border border-border bg-muted/30 p-6">
-          <h2 className="mb-3 text-xl font-semibold text-foreground">
+        <motion.section
+          initial={{ opacity: 0, scale: 0.98 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="rounded-lg border border-border bg-muted/30 p-6"
+        >
+          <motion.h2
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-3 text-xl font-semibold text-foreground"
+          >
             {t("complexityTypes.conclusionTitle")}
-          </h2>
-          <p className="text-base leading-relaxed text-muted-foreground">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: true }}
+            className="text-base leading-relaxed text-muted-foreground"
+          >
             {t("complexityTypes.conclusion")}
-          </p>
-        </section>
+          </motion.p>
+        </motion.section>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-muted/20">
+      <motion.footer
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+        className="border-t border-border bg-muted/20"
+      >
         <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12">
           <p className="text-center text-sm text-muted-foreground">
             {t("complexityTypes.footerText")}
           </p>
         </div>
-      </footer>
+      </motion.footer>
     </article>
   );
 }
