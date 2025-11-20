@@ -91,14 +91,16 @@ export default function UserGuide() {
       <header className="relative border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out overflow-hidden">
         <div className="absolute inset-0">
           <FloatingLines
-            linesGradient={["#3b82f6", "#8b5cf6", "#06b6d4"]}
-            enabledWaves={["middle", "bottom"]}
+            linesGradient={["#00AC8C", "#005845", "#009776"]}
+            enabledWaves={["middle"]}
             lineCount={[4, 3]}
             lineDistance={[8, 6]}
             animationSpeed={0.5}
             interactive={false}
             parallax={false}
             mixBlendMode="screen"
+            topWavePosition={undefined}
+            middleWavePosition={undefined}
           />
         </div>
         <div className="relative z-10 mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
