@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, easeOut } from "motion/react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,33 +15,8 @@ import {
 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease: easeOut },
-};
-
-const staggerContainer = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.15,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: easeOut },
-  },
-};
-
 export default function HowItWorks() {
-  const { t, tArray } = useTranslation();
+  const { t } = useTranslation();
 
   const footerText = t("howItWorks.footerText", {
     faq: t("howItWorks.faqLink"),
@@ -52,92 +26,43 @@ export default function HowItWorks() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <motion.header
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: easeOut }}
-        className="border-b border-border bg-zinc-50 dark:bg-card"
-      >
+      <header className="border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out">
         <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
-          <motion.h1
-            {...fadeInUp}
-            className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl"
-          >
+          <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl animate-fade-up animate-once animate-duration-500 animate-delay-100">
             {t("howItWorks.title")}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: easeOut }}
-            className="text-lg text-muted-foreground leading-relaxed"
-          >
+          </h1>
+          <p className="text-lg text-muted-foreground leading-relaxed animate-fade-up animate-once animate-duration-500 animate-delay-200">
             {t("howItWorks.subtitle")}
-          </motion.p>
+          </p>
         </div>
-      </motion.header>
+      </header>
 
       {/* Main Content */}
       <main className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12 space-y-12">
         {/* Overview */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, margin: "-100px" }}
-          className="mb-12"
-        >
-          <motion.h2
-            {...fadeInUp}
-            className="mb-4 text-2xl font-semibold text-foreground"
-          >
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-300">
+          <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("howItWorks.overview.title")}
-          </motion.h2>
+          </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <motion.p
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true, margin: "-80px" }}
-            >
+            <p className="animate-fade-right animate-once animate-duration-500 animate-delay-[400ms]">
               {t("howItWorks.overview.description1")}
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              viewport={{ once: true, margin: "-80px" }}
-            >
+            </p>
+            <p className="animate-fade-right animate-once animate-duration-500 animate-delay-500">
               {t("howItWorks.overview.description2")}
-            </motion.p>
+            </p>
           </div>
-        </motion.section>
+        </section>
 
         {/* Analysis Pipeline */}
-        <motion.section
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="mb-12"
-        >
-          <motion.h2
-            {...fadeInUp}
-            className="mb-6 text-2xl font-semibold text-foreground"
-          >
+        <section className="mb-12">
+          <h2 className="mb-6 text-2xl font-semibold text-foreground animate-fade-up animate-once animate-duration-500">
             {t("howItWorks.pipeline.title")}
-          </motion.h2>
-          <motion.div className="space-y-6">
+          </h2>
+          <div className="space-y-6">
             {/* Stage 1: Parsing */}
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                y: -8,
-                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                transition: { duration: 0.25 },
-              }}
-              className="rounded-xl"
-            >
-              <Card>
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-100">
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500 text-white">
@@ -187,19 +112,11 @@ export default function HowItWorks() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Stage 2: Normalization */}
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                y: -8,
-                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                transition: { duration: 0.25 },
-              }}
-              className="rounded-xl"
-            >
-              <Card>
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-200">
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-500 text-white">
@@ -251,19 +168,11 @@ export default function HowItWorks() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Stage 3: IR Building */}
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                y: -8,
-                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                transition: { duration: 0.25 },
-              }}
-              className="rounded-xl"
-            >
-              <Card>
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-300">
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-500 text-white">
@@ -308,19 +217,11 @@ export default function HowItWorks() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Stage 4: CFG Construction */}
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                y: -8,
-                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                transition: { duration: 0.25 },
-              }}
-              className="rounded-xl"
-            >
-              <Card>
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-[400ms]">
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500 text-white">
@@ -367,19 +268,11 @@ export default function HowItWorks() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Stage 5: Bounds Analysis */}
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                y: -8,
-                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                transition: { duration: 0.25 },
-              }}
-              className="rounded-xl"
-            >
-              <Card>
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-500">
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-500 text-white">
@@ -430,19 +323,11 @@ export default function HowItWorks() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Stage 6: Complexity Evaluation */}
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                y: -8,
-                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                transition: { duration: 0.25 },
-              }}
-              className="rounded-xl"
-            >
-              <Card>
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-[600ms]">
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500 text-white">
@@ -508,45 +393,23 @@ export default function HowItWorks() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
-          </motion.div>
-        </motion.section>
+            </div>
+          </div>
+        </section>
 
         {/* Pattern Recognition */}
-        <motion.section
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="mb-12"
-        >
-          <motion.h2
-            {...fadeInUp}
-            className="mb-4 text-2xl font-semibold text-foreground"
-          >
+        <section className="mb-12">
+          <h2 className="mb-4 text-2xl font-semibold text-foreground animate-fade-up animate-once animate-duration-500">
             Pattern Recognition
-          </motion.h2>
+          </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true, margin: "-80px" }}
-            >
+            <p className="animate-fade-right animate-once animate-duration-500 animate-delay-100">
               The analyzer recognizes common algorithmic patterns through a
               combination of structural analysis and heuristic matching:
-            </motion.p>
-            <motion.div className="grid gap-4 md:grid-cols-2">
-              <motion.div
-                variants={cardVariants}
-                whileHover={{
-                  y: -8,
-                  boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                  transition: { duration: 0.25 },
-                }}
-                className="rounded-xl"
-              >
-                <Card>
+            </p>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-200">
+                <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                   <CardHeader>
                     <CardTitle className="text-lg">Native Methods</CardTitle>
                   </CardHeader>
@@ -580,18 +443,10 @@ export default function HowItWorks() {
                     </ul>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
 
-              <motion.div
-                variants={cardVariants}
-                whileHover={{
-                  y: -8,
-                  boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                  transition: { duration: 0.25 },
-                }}
-                className="rounded-xl"
-              >
-                <Card>
+              <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-300">
+                <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                   <CardHeader>
                     <CardTitle className="text-lg">
                       Algorithm Patterns
@@ -610,45 +465,23 @@ export default function HowItWorks() {
                     </ul>
                   </CardContent>
                 </Card>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
-        </motion.section>
+        </section>
 
         {/* Example Walkthrough */}
-        <motion.section
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="mb-12"
-        >
-          <motion.h2
-            {...fadeInUp}
-            className="mb-4 text-2xl font-semibold text-foreground"
-          >
+        <section className="mb-12">
+          <h2 className="mb-4 text-2xl font-semibold text-foreground animate-fade-up animate-once animate-duration-500">
             Example Walkthrough: Binary Search
-          </motion.h2>
-          <motion.div className="space-y-4 text-base leading-relaxed text-foreground">
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true, margin: "-80px" }}
-            >
+          </h2>
+          <div className="space-y-4 text-base leading-relaxed text-foreground">
+            <p className="animate-fade-right animate-once animate-duration-500 animate-delay-100">
               Let&apos;s trace how the analyzer processes a binary search
               implementation:
-            </motion.p>
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                y: -8,
-                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                transition: { duration: 0.25 },
-              }}
-              className="rounded-xl"
-            >
-              <Card>
+            </p>
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-200">
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <CardTitle className="text-lg">Input Code</CardTitle>
                 </CardHeader>
@@ -667,7 +500,7 @@ export default function HowItWorks() {
                   </pre>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             <div className="space-y-3">
               {[1, 2, 3, 4, 5].map((step) => {
@@ -686,10 +519,10 @@ export default function HowItWorks() {
                   "Maps to O(log n) based on binary division pattern",
                 ];
                 return (
-                  <motion.div
+                  <div
                     key={step}
-                    variants={cardVariants}
-                    className="flex gap-3 items-start"
+                    className="flex gap-3 items-start animate-fade-left animate-once animate-duration-500"
+                    style={{ animationDelay: `${300 + step * 100}ms` }}
                   >
                     <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-sm flex-shrink-0">
                       {step}
@@ -700,38 +533,21 @@ export default function HowItWorks() {
                         {descriptions[step - 1]}
                       </p>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
-          </motion.div>
-        </motion.section>
+          </div>
+        </section>
 
         {/* Limitations and Design Decisions */}
-        <motion.section
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="mb-12"
-        >
-          <motion.h2
-            {...fadeInUp}
-            className="mb-4 text-2xl font-semibold text-foreground"
-          >
+        <section className="mb-12">
+          <h2 className="mb-4 text-2xl font-semibold text-foreground animate-fade-up animate-once animate-duration-500">
             Limitations and Design Decisions
-          </motion.h2>
-          <motion.div className="space-y-4 text-base leading-relaxed text-foreground">
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                y: -8,
-                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                transition: { duration: 0.25 },
-              }}
-              className="rounded-xl"
-            >
-              <Card>
+          </h2>
+          <div className="space-y-4 text-base leading-relaxed text-foreground">
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-100">
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <CardTitle className="text-lg">
                     Heuristic-Based Analysis
@@ -746,218 +562,72 @@ export default function HowItWorks() {
                   </p>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                y: -8,
-                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                transition: { duration: 0.25 },
-              }}
-              className="rounded-xl"
-            >
-              <Card>
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-200">
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <CardTitle className="text-lg">
-                    What It Doesn&apos;t Analyze
+                    Pattern-Based Recognition
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2 ml-6 list-disc text-sm text-muted-foreground">
-                    <li>
-                      <strong>Space Complexity:</strong> Only time complexity is
-                      analyzed, not memory usage
-                    </li>
-                    <li>
-                      <strong>Metaprogramming:</strong> Dynamic code generation,
-                      eval(), or reflection may not be fully understood
-                    </li>
-                    <li>
-                      <strong>External Dependencies:</strong> Code that heavily
-                      relies on external libraries may have incomplete analysis
-                    </li>
-                    <li>
-                      <strong>Edge Cases:</strong> Highly optimized or unusual
-                      implementations may not match expected patterns
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                y: -8,
-                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                transition: { duration: 0.25 },
-              }}
-              className="rounded-xl"
-            >
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Design Philosophy</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    The analyzer is designed for:
-                  </p>
-                  <ul className="space-y-1 ml-6 list-disc text-sm text-muted-foreground">
-                    <li>Fast, instant feedback</li>
-                    <li>Educational purposes and learning</li>
-                    <li>Common algorithm patterns</li>
-                    <li>Interview preparation</li>
-                  </ul>
-                  <p className="text-sm text-muted-foreground mt-3">
-                    It&apos;s not designed for production code verification or
-                    formal program analysis.
+                  <p className="text-sm text-muted-foreground">
+                    Common algorithms are detected through naming conventions
+                    and structural patterns. Non-standard implementations may
+                    not be recognized correctly.
                   </p>
                 </CardContent>
               </Card>
-            </motion.div>
-          </motion.div>
-        </motion.section>
+            </div>
 
-        {/* Architecture Overview */}
-        <motion.section
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="mb-12"
-        >
-          <motion.h2
-            {...fadeInUp}
-            className="mb-4 text-2xl font-semibold text-foreground"
-          >
-            Architecture Overview
-          </motion.h2>
-          <motion.div className="space-y-4 text-base leading-relaxed text-foreground">
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true, margin: "-80px" }}
-            >
-              The Big-O Analyzer follows a modular architecture where each stage
-              is independent and can be extended or improved without affecting
-              others:
-            </motion.p>
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                y: -8,
-                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)",
-                transition: { duration: 0.25 },
-              }}
-              className="rounded-xl"
-            >
-              <Card>
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-300">
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
-                  <CardTitle className="text-lg">Modular Design</CardTitle>
+                  <CardTitle className="text-lg">
+                    Simple Parsing Strategy
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-3 text-sm text-muted-foreground">
-                    <div>
-                      <strong className="text-foreground">Parsers:</strong>{" "}
-                      Language-specific, easily extensible
-                    </div>
-                    <div>
-                      <strong className="text-foreground">Normalizer:</strong>{" "}
-                      Language-agnostic IR conversion
-                    </div>
-                    <div>
-                      <strong className="text-foreground">CFG Builder:</strong>{" "}
-                      Graph construction and analysis
-                    </div>
-                    <div>
-                      <strong className="text-foreground">
-                        Bounds Analyzer:
-                      </strong>{" "}
-                      Pattern detection and heuristics
-                    </div>
-                    <div>
-                      <strong className="text-foreground">Evaluator:</strong>{" "}
-                      Complexity classification logic
-                    </div>
-                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    The parsers use regex and keyword matching rather than full
+                    language parsers. This makes the system portable and fast,
+                    but may miss edge cases in complex code.
+                  </p>
                 </CardContent>
               </Card>
-            </motion.div>
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              viewport={{ once: true, margin: "-80px" }}
-            >
-              This architecture makes it straightforward to add support for new
-              languages or improve analysis accuracy in specific areas.
-            </motion.p>
-          </motion.div>
-        </motion.section>
+            </div>
+          </div>
+        </section>
 
         {/* Next Steps */}
-        <motion.section
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, margin: "-100px" }}
-          className="mb-12 rounded-lg border border-border bg-muted/30 p-6"
-        >
-          <motion.h2
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="mb-3 text-xl font-semibold text-foreground"
-          >
-            {t("howItWorks.nextSteps.title")}
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            viewport={{ once: true }}
-            className="mb-4 text-base leading-relaxed text-muted-foreground"
-          >
-            {t("howItWorks.nextSteps.description")}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            viewport={{ once: true }}
-            className="flex flex-wrap gap-4"
-          >
+        <section className="mb-12 rounded-lg border border-border bg-muted/40 p-6 animate-fade-up animate-once animate-duration-700 animate-delay-500">
+          <h2 className="mb-3 text-xl font-semibold text-foreground">
+            Ready to Try It?
+          </h2>
+          <p className="mb-4 text-base leading-relaxed text-muted-foreground">
+            Now that you understand how the analyzer works, try it out with your
+            own code and see the complexity analysis in action.
+          </p>
+          <div className="flex flex-wrap gap-4">
             <Button asChild variant="outline">
-              <Link href="/big-o-analyzer">
-                {t("howItWorks.nextSteps.tryAnalyzer")}
-              </Link>
+              <Link href="/big-o-analyzer">Open Analyzer</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/complexity-types">
-                {t("howItWorks.nextSteps.viewComplexity")}
-              </Link>
+              <Link href="/complexity-types">View Complexity Types</Link>
             </Button>
             <Button asChild className="text-white">
-              <Link href="/user-guide">
-                {t("howItWorks.nextSteps.continue")}
+              <Link href="/getting-started">
+                Getting Started
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
-          </motion.div>
-        </motion.section>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
-      <motion.footer
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-        className="border-t border-border bg-muted/20"
-      >
+      <footer className="border-t border-border bg-muted/20 animate-fade-up animate-once animate-duration-500 animate-delay-700">
         <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12 space-y-2">
           <p className="text-center text-sm text-muted-foreground">
             {footerText}
@@ -972,7 +642,7 @@ export default function HowItWorks() {
             </Link>
           </p>
         </div>
-      </motion.footer>
+      </footer>
     </article>
   );
 }
