@@ -12,6 +12,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
+import FloatingLines from "@/components/FloatingLines"; // ⬅️ novo import
 
 const step2ExampleCode = `function binarySearch(sortedArr, target) {
   let left = 0;
@@ -45,8 +46,23 @@ export default function GettingStarted() {
   return (
     <article className="min-h-screen bg-gradient-to-b from-background via-background to-muted/40">
       {/* Header */}
-      <header className="border-b border-border bg-zinc-100/90 dark:bg-card/95 backdrop-blur-sm animate-fade-down animate-once animate-duration-700 animate-ease-out">
-        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-8 lg:px-12">
+      <div className="relative border-b border-border bg-zinc-100/90 dark:bg-card/95 backdrop-blur-sm animate-fade-down animate-once animate-duration-700 animate-ease-out overflow-hidden">
+        {/* Floating lines background */}
+        <div className="absolute inset-0">
+          <FloatingLines
+            linesGradient={["#00AC8C", "#005845", "#009776"]}
+            enabledWaves={["bottom", "top"]}
+            lineCount={[8, 5]}
+            lineDistance={[8, 6]}
+            animationSpeed={0.8}
+            interactive={false}
+            parallax={false}
+            mixBlendMode="screen"
+          />
+        </div>
+
+        {/* Header content */}
+        <div className="relative z-10 mx-auto max-w-4xl px-4 py-12 sm:px-8 lg:px-12">
           <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight sm:text-5xl animate-fade-up animate-once animate-duration-500 animate-delay-100">
             {t("gettingStarted.title")}
           </h1>
@@ -54,7 +70,7 @@ export default function GettingStarted() {
             {t("gettingStarted.subtitle")}
           </p>
         </div>
-      </header>
+      </div>
 
       {/* Main Content */}
       <main className="mx-auto sm:max-w-4xl px-6 py-12 sm:px-8 lg:px-12 space-y-12">
