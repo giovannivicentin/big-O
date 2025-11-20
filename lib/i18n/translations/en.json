@@ -856,6 +856,14 @@
         "title": "Heuristic-Based Analysis",
         "description": "The analyzer uses heuristic patterns rather than formal verification. This means it prioritizes speed and pedagogical clarity over exhaustive correctness. Results are best-effort worst-case estimates."
       },
+      "patternBasedRecognition": {
+        "title": "Pattern-Based Recognition",
+        "description": "Common algorithms are detected through naming conventions and structural patterns. Non-standard implementations may not be recognized correctly."
+      },
+      "simpleParsingStrategy": {
+        "title": "Simple Parsing Strategy",
+        "description": "The parsers use regex and keyword matching rather than full language parsers. This makes the system portable and fast, but may miss edge cases in complex code."
+      },
       "doesNotAnalyze": {
         "title": "What It Doesn't Analyze",
         "items": [
@@ -891,11 +899,13 @@
       "conclusion": "This architecture makes it straightforward to add support for new languages or improve analysis accuracy in specific areas."
     },
     "nextSteps": {
-      "title": "Want to Learn More?",
-      "description": "Now that you understand how the analyzer works, try it out with your own code or explore the complexity types reference to deepen your understanding of Big O notation.",
+      "title": "Ready to Try It?",
+      "description": "Now that you understand how the analyzer works, try it out with your own code and see the complexity analysis in action.",
       "tryAnalyzer": "Try the Analyzer",
       "viewComplexity": "View Complexity Types",
-      "continue": "Continue to User Guide"
+      "continue": "Continue to User Guide",
+      "openAnalyzer": "Open Analyzer",
+      "gettingStarted": "Getting Started"
     },
     "footerText": "For more information, check out the {faq} or {userGuide}.",
     "faqLink": "FAQ",

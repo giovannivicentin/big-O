@@ -110,20 +110,198 @@
       }
     },
     "howItWorks": {
-      "title": "Como funciona",
-      "description": "O analisador usa análise estática para determinar a complexidade de tempo do seu código sem executá-lo.",
-      "step1": {
-        "title": "Escreva seu código",
-        "description": "Use o editor integrado para escrever ou colar seu algoritmo."
+      "title": "Como o Big O Analyzer funciona",
+      "subtitle": "Descubra o pipeline de análise em múltiplos estágios que alimenta o Big O Analyzer. Veja como transformamos seu código-fonte em uma análise de complexidade.",
+      "overview": {
+        "title": "Visão geral",
+        "description1": "O Big O Analyzer usa um pipeline de análise estática para determinar a complexidade de tempo dos seus algoritmos. Diferente de ferramentas de profiling em tempo de execução, ele analisa o código sem executá-lo, fornecendo feedback instantâneo sobre a complexidade.",
+        "description2": "O processo de análise é dividido em seis estágios principais, cada um construindo sobre o anterior até chegar a uma classificação final de complexidade. Esse design permite análise rápida, extensível e com suporte a múltiplas linguagens."
       },
-      "step2": {
-        "title": "Selecione a linguagem",
-        "description": "Escolha entre JavaScript, Python ou Java."
+      "pipeline": {
+        "title": "O pipeline de análise",
+        "stage1": {
+          "title": "Estágio 1: Parsing",
+          "subtitle": "Código-fonte → Árvore de Sintaxe Abstrata (AST)",
+          "description": "O primeiro estágio converte seu código em uma Árvore de Sintaxe Abstrata (AST). Cada linguagem possui seu próprio parser (JavaScript, Python ou Java) que:",
+          "points": [
+            "Remove comentários e strings para reduzir falsos positivos",
+            "Tokeniza o código usando regex e reconhecimento de palavras-chave",
+            "Identifica estruturas-chave: funções, loops, condicionais e statements",
+            "Gera uma AST específica da linguagem com tipos de nós e metadados"
+          ],
+          "note": "Por que um parsing simples? Abrimos mão de parte da completude para ganhar portabilidade e velocidade, focando apenas no que impacta a complexidade."
+        },
+        "stage2": {
+          "title": "Estágio 2: Normalização",
+          "subtitle": "AST → Representação intermediária (IR)",
+          "description": "A AST específica de cada linguagem é convertida em uma Representação Intermediária (IR) comum, independente de linguagem.",
+          "points": [
+            "Mapeia construções específicas em tipos genéricos de nós",
+            "Tipos de nós IR incluem: FUNCTION_DEF, LOOP, CONDITIONAL, CALL, STATEMENT",
+            "Preserva metadados importantes como nomes de funções e tipo de loop",
+            "Gera uma lista plana de nós IR com IDs estáveis"
+          ]
+        },
+        "stage3": {
+          "title": "Estágio 3: Construção do IR",
+          "subtitle": "Nós IR → Grafo de fluxo básico",
+          "description": "O construtor de IR monta um grafo básico de fluxo de controle a partir dos nós IR, representando a estrutura do programa com:",
+          "points": [
+            "Nós sintéticos de entrada (ENTRY) e saída (EXIT)",
+            "Arestas sequenciais conectando nós na ordem de execução",
+            "Uma base de grafo que será enriquecida com estruturas de controle no próximo estágio"
+          ],
+          "note": "Esse estágio estabelece a base para a análise de fluxo de controle, indicando como o código pode ser executado."
+        },
+        "stage4": {
+          "title": "Estágio 4: Construção do CFG",
+          "subtitle": "Grafo de fluxo de controle completo",
+          "description": "O builder de CFG enriquece o grafo com padrões completos de fluxo de controle:",
+          "points": [
+            "Condicionais: ramificações para caminhos de verdadeiro/falso",
+            "Loops: arestas de ida (entrada) e volta (iterações)",
+            "Recursão: detecção via pares de declaração/chamada de função"
+          ],
+          "utilities": {
+            "title": "Ferramentas de análise de CFG:",
+            "items": [
+              "Contar loops e ramificações",
+              "Detectar padrões de recursão",
+              "Identificar estruturas aninhadas"
+            ]
+          }
+        },
+        "stage5": {
+          "title": "Estágio 5: Análise de limites",
+          "subtitle": "Heurísticas de loops e recursão",
+          "description": "O analisador de limites percorre o código-fonte (não apenas a AST) para detectar padrões que afetam a complexidade:",
+          "points": [
+            "Detecção de loops e cálculo de profundidade de aninhamento",
+            "Detecção de recursão por nome de função",
+            "Hints de dividir e conquistar (divisão por 2, particionamento, etc.)",
+            "Reconhecimento de marcadores de busca binária (variáveis left/right/mid)"
+          ],
+          "note": "O resultado é um objeto de análise de limites com informações sobre loops, recursão e profundidade máxima."
+        },
+        "stage6": {
+          "title": "Estágio 6: Avaliação de complexidade",
+          "subtitle": "Classificação final da complexidade",
+          "description": "O avaliador combina todas as análises anteriores para determinar a classe final de complexidade Big O:",
+          "points": [
+            "Reconhecimento de métodos nativos com complexidade conhecida (por exemplo, .sort(), sorted(), Collections.sort())",
+            "Matching de padrões para algoritmos comuns (busca binária, merge sort, etc.)",
+            "Análise de recursão para detectar padrões fatoriais (O(n!)) e exponenciais (O(2ⁿ))",
+            "Uso da profundidade de loops para diferenciar O(n), O(n²), O(n log n)",
+            "Detecção de divide and conquer em algoritmos que dividem o problema ao meio"
+          ],
+          "output": "Saída: uma única classe de complexidade de pior caso."
+        }
       },
-      "step3": {
-        "title": "Clique em Analisar",
-        "description": "Receba o resultado da complexidade e sugestões em poucos instantes."
-      }
+      "patternRecognition": {
+        "title": "Reconhecimento de padrões",
+        "description": "O analisador combina estrutura de código com heurísticas para reconhecer padrões de algoritmos:",
+        "nativeMethods": {
+          "title": "Métodos nativos",
+          "description": "Reconhece métodos de biblioteca padrão com complexidade conhecida:",
+          "javascript": "JavaScript: .sort(), .map(), .filter()",
+          "python": "Python: sorted(), heapq, bisect",
+          "java": "Java: Collections.sort(), Arrays.sort()"
+        },
+        "algorithmPatterns": {
+          "title": "Padrões de algoritmo",
+          "description": "Entre os padrões reconhecidos, estão:",
+          "items": [
+            "Busca binária (uso de left/right/mid)",
+            "Merge sort (dividir e mesclar)",
+            "Quick sort (particionamento)",
+            "Loops aninhados (complexidade quadrática)",
+            "Backtracking recursivo"
+          ]
+        }
+      },
+      "exampleWalkthrough": {
+        "title": "Exemplo passo a passo: busca binária",
+        "description": "Veja como o analisador processa uma implementação de busca binária:",
+        "inputCode": "Código de entrada",
+        "step1": {
+          "title": "Parsing",
+          "description": "Identifica: declaração de função, loop while e condicionais."
+        },
+        "step2": {
+          "title": "Normalização",
+          "description": "Converte em IR com nós FUNCTION_DEF, LOOP e CONDITIONAL."
+        },
+        "step3": {
+          "title": "Construção do CFG",
+          "description": "Cria um grafo com aresta de volta para o loop."
+        },
+        "step4": {
+          "title": "Análise de limites",
+          "description": "Detecta um único loop e reconhece os marcadores de busca binária (left/right/mid)."
+        },
+        "step5": {
+          "title": "Avaliação",
+          "description": "Classifica como O(log n) com base no padrão de divisão pela metade."
+        }
+      },
+      "limitations": {
+        "title": "Limitações e decisões de design",
+        "heuristicBased": {
+          "title": "Análise baseada em heurísticas",
+          "description": "O analisador usa padrões heurísticos em vez de verificação formal. Isso significa priorizar velocidade e clareza pedagógica, aceitando que o resultado é uma melhor estimativa do pior caso, não uma prova matemática."
+        },
+        "patternBasedRecognition": {
+          "title": "Reconhecimento baseado em padrões",
+          "description": "Algoritmos comuns são reconhecidos por nomes e estruturas típicas. Implementações muito diferentes dos padrões esperados podem não ser classificadas da forma ideal."
+        },
+        "simpleParsingStrategy": {
+          "title": "Parsing simplificado",
+          "description": "Os parsers usam regex e reconhecimento de palavras-chave em vez de implementações completas de compiladores. Isso torna o sistema mais leve e portável, mas pode perder casos de sintaxe muito complexa."
+        },
+        "doesNotAnalyze": {
+          "title": "O que não é analisado",
+          "items": [
+            "Complexidade de espaço (uso de memória)",
+            "Metaprogramação pesada (eval, codegen, reflection avançada)",
+            "Dependências externas com lógica interna desconhecida",
+            "Casos extremos muito otimizados ou não convencionais"
+          ]
+        },
+        "designPhilosophy": {
+          "title": "Filosofia de design",
+          "description": "O Big O Analyzer foi pensado para:",
+          "items": [
+            "Feedback rápido e interativo",
+            "Uso educacional e de aprendizado",
+            "Reconhecimento de algoritmos e padrões mais comuns",
+            "Preparação para entrevistas técnicas"
+          ],
+          "note": "Não é um verificador formal de código de produção nem uma ferramenta de prova matemática de complexidade."
+        }
+      },
+      "architecture": {
+        "title": "Visão geral da arquitetura",
+        "description": "O Big O Analyzer segue uma arquitetura modular em que cada estágio é independente e extensível:",
+        "modularDesign": {
+          "title": "Design modular",
+          "parsers": "Parsers: específicos por linguagem, fáceis de estender",
+          "normalizer": "Normalizador: converte AST em IR agnóstico de linguagem",
+          "cfgBuilder": "CFG Builder: constrói o grafo de fluxo de controle",
+          "boundsAnalyzer": "Bounds Analyzer: detecta padrões de loops e recursão",
+          "evaluator": "Evaluator: decide a classe final de complexidade"
+        },
+        "conclusion": "Essa modularização simplifica a adição de novas linguagens e o aprimoramento da precisão em partes específicas do pipeline."
+      },
+      "nextSteps": {
+        "title": "Pronto para testar?",
+        "description": "Agora que você entende como o analisador funciona, experimente com seu próprio código e veja a análise de complexidade em ação.",
+        "openAnalyzer": "Abrir analisador",
+        "viewComplexity": "Ver tipos de complexidade",
+        "gettingStarted": "Primeiros passos"
+      },
+      "footerText": "Para mais informações, veja o {faq} ou o {userGuide}.",
+      "faqLink": "FAQ",
+      "userGuideLink": "Guia do usuário"
     },
     "cta": {
       "title": "Pronto para começar?",
@@ -455,7 +633,13 @@
     "gettingStarted": "Primeiros passos",
     "howItWorks": "Como funciona",
     "contactUs": "Fale conosco",
-    "footerText": "Não encontrou o que procurava? Veja o {userGuide} ou {contact}.",
+    "footerText": {
+      "beforeUserGuide": "Não encontrou o que procurava? Veja o ",
+      "betweenLinks": " ou ",
+      "afterContact": ".",
+      "userGuideLink": "Guia do usuário",
+      "contactLink": "fale conosco"
+    },
     "userGuideLink": "Guia do usuário",
     "contactLink": "contato"
   },
@@ -883,8 +1067,8 @@
       "conclusion": "Essa separação torna mais simples adicionar melhorias pontuais sem quebrar o restante do sistema."
     },
     "nextSteps": {
-      "title": "Próximos passos",
-      "description": "Agora que você viu os bastidores da análise, experimente com seus próprios algoritmos.",
+      "title": "Quer aprender mais?",
+      "description": "Agora que você entende como o analisador funciona, experimente com seus próprios códigos ou aprofunde-se nas referências de tipos de complexidade.",
       "tryAnalyzer": "Abrir analisador",
       "viewComplexity": "Ver tipos de complexidade",
       "continue": "Ir para o Guia do usuário"
