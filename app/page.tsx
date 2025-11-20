@@ -81,8 +81,8 @@ export default function Home() {
           }}
         >
           <Threads
-            color={[0.3, 0.8, 1]}
-            amplitude={1.4}
+            color={[0.3, 0.8, 0.85]}
+            amplitude={1.6}
             distance={0.3}
             enableMouseInteraction={false}
           />
