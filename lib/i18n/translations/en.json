@@ -25,6 +25,7 @@
     "howItWorks": "How It Works",
     "userGuide": "User Guide",
     "complexityTypes": "Complexity Types",
+    "examples": "Examples",
     "faq": "FAQ",
     "bigOAnalyzer": "Big O Analyzer",
     "analyzerDescription": "Evaluation with tabs by language",
@@ -1000,5 +1001,80 @@
     "footerText": "Need help? Check out the {faq} or {userGuide} for more information.",
     "faqLink": "FAQ",
     "userGuideLink": "User Guide"
+  },
+  "examplesPage": {
+    "title": "Big O Time Complexity Examples",
+    "subtitle": "Simple, self-contained examples of common time complexities",
+    "description": "Simple, self-contained examples of common time complexities in Python, JavaScript, and Java. All examples are described in terms of worst-case behavior.",
+    "overview": "Overview",
+    "overviewDescription": "Intuition and typical use cases for each asymptotic time complexity (worst case).",
+    "complexity": "Complexity",
+    "name": "Name",
+    "intuition": "Intuition",
+    "typicalUseCase": "Typical use case",
+    "o1": {
+      "name": "Constant",
+      "intuition": "Runtime does not grow with input size",
+      "useCase": "Direct index access, hash lookup"
+    },
+    "ologn": {
+      "name": "Logarithmic",
+      "intuition": "Double the input size, add only one more step",
+      "useCase": "Binary search"
+    },
+    "on": {
+      "name": "Linear",
+      "intuition": "Runtime grows proportionally to input size",
+      "useCase": "Simple scan over the data (loops)"
+    },
+    "onlogn": {
+      "name": "Linearithmic",
+      "intuition": "Almost linear, but with divide/combine overhead",
+      "useCase": "Efficient sorts (Merge, Quick)"
+    },
+    "on2": {
+      "name": "Quadratic",
+      "intuition": "Nested loops over the same collection",
+      "useCase": "Pairwise comparisons"
+    },
+    "o2n": {
+      "name": "Exponential",
+      "intuition": "Explores all possible combinations of n elements",
+      "useCase": "Decision problems with backtracking"
+    },
+    "onf": {
+      "name": "Factorial",
+      "intuition": "Generates all permutations of n elements",
+      "useCase": "Generating all possible orderings"
+    },
+    "constantTime": {
+      "title": "O(1) – Constant time",
+      "description": "Idea: the runtime does not depend on the input size. Classic example: accessing the first element of an array."
+    },
+    "logarithmicTime": {
+      "title": "O(log n) – Binary search",
+      "description": "Idea: at each step, the search space is cut in half. Worst case: the element is not present — we take about log₂(n) steps."
+    },
+    "linearTime": {
+      "title": "O(n) – Linear search",
+      "description": "Idea: the runtime grows proportionally to the input size. Worst case: the element is not present (or is in the last position)."
+    },
+    "linearithmicTime": {
+      "title": "O(n log n) – Merge Sort",
+      "description": "Idea: the array is recursively split in half (log n part) and then merged (n part). Worst case: Merge Sort always runs in O(n log n)."
+    },
+    "quadraticTime": {
+      "title": "O(n²) – Duplicate detection",
+      "description": "Idea: two nested loops over the same set. Worst case: no elements are equal and we compare almost everything with everything."
+    },
+    "exponentialTime": {
+      "title": "O(2ⁿ) – Subset Sum (naive backtracking)",
+      "description": "Idea: for each element, we decide to 'use' or 'not use' it — this yields 2ⁿ combinations. Worst case: we need to explore all combinations."
+    },
+    "factorialTime": {
+      "title": "O(n!) – Permutations",
+      "description": "Idea: generating all permutations of n elements. The number of permutations is n!, so the runtime also grows as O(n!)."
+    },
+    "tip": "Tip: use this page as a quick reference or as material to copy and paste into the Big O Analyzer."
   }
 }

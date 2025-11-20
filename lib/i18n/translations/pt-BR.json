@@ -25,6 +25,7 @@
     "howItWorks": "Como funciona",
     "userGuide": "Guia do usuário",
     "complexityTypes": "Tipos de complexidade",
+    "examples": "Exemplos",
     "faq": "FAQ",
     "bigOAnalyzer": "Big O Analyzer",
     "analyzerDescription": "Avaliação com abas por linguagem",
@@ -992,5 +993,80 @@
     "footerText": "Precisa de ajuda? Veja o {faq} ou o {userGuide}.",
     "faqLink": "FAQ",
     "userGuideLink": "Guia do usuário"
+  },
+  "examplesPage": {
+    "title": "Exemplos de Complexidade de Tempo Big O",
+    "subtitle": "Exemplos simples e autocontidos de complexidades de tempo comuns",
+    "description": "Exemplos simples e autocontidos de complexidades de tempo comuns, em Python, JavaScript e Java. Todos os exemplos consideram o pior cenário.",
+    "overview": "Visão geral",
+    "overviewDescription": "Intuição e casos de uso típicos para cada complexidade de tempo assintótica (pior caso).",
+    "complexity": "Complexidade",
+    "name": "Nome",
+    "intuition": "Intuição",
+    "typicalUseCase": "Caso de uso típico",
+    "o1": {
+      "name": "Constante",
+      "intuition": "Tempo não cresce com o tamanho da entrada",
+      "useCase": "Acesso direto a índice, hash lookup"
+    },
+    "ologn": {
+      "name": "Logarítmica",
+      "intuition": "Dobra o tamanho, adiciona apenas um passo",
+      "useCase": "Busca binária"
+    },
+    "on": {
+      "name": "Linear",
+      "intuition": "Tempo cresce proporcionalmente ao tamanho da entrada",
+      "useCase": "Varredura simples (loops)"
+    },
+    "onlogn": {
+      "name": "Linearítmica",
+      "intuition": "Quase linear, mas com custo de divisão/combinação",
+      "useCase": "Sorts eficientes (Merge, Quick)"
+    },
+    "on2": {
+      "name": "Quadrática",
+      "intuition": "Loops aninhados sobre a mesma coleção",
+      "useCase": "Comparações par-a-par"
+    },
+    "o2n": {
+      "name": "Exponencial",
+      "intuition": "Explora todas as combinações possíveis de n elementos",
+      "useCase": "Problemas de decisão com backtracking"
+    },
+    "onf": {
+      "name": "Fatorial",
+      "intuition": "Gera todas as permutações de n elementos",
+      "useCase": "Geração de todas as ordens possíveis"
+    },
+    "constantTime": {
+      "title": "O(1) – Tempo constante",
+      "description": "Ideia: o tempo de execução não depende do tamanho da entrada. Exemplo clássico: acessar o primeiro elemento de um array."
+    },
+    "logarithmicTime": {
+      "title": "O(log n) – Busca binária",
+      "description": "Ideia: a cada passo, o espaço de busca é reduzido pela metade. Pior caso: o elemento não está presente — percorremos aproximadamente log₂(n) passos."
+    },
+    "linearTime": {
+      "title": "O(n) – Busca linear",
+      "description": "Ideia: o tempo de execução cresce proporcionalmente ao tamanho da entrada. Pior caso: o elemento não está presente (ou está na última posição)."
+    },
+    "linearithmicTime": {
+      "title": "O(n log n) – Merge Sort",
+      "description": "Ideia: o array é dividido recursivamente ao meio (parte log n) e depois mesclado (parte n). Pior caso: Merge Sort sempre executa em O(n log n)."
+    },
+    "quadraticTime": {
+      "title": "O(n²) – Detecção de duplicados",
+      "description": "Ideia: dois loops aninhados sobre o mesmo conjunto. Pior caso: nenhum elemento é igual e comparamos praticamente todos com todos."
+    },
+    "exponentialTime": {
+      "title": "O(2ⁿ) – Subset Sum (Backtracking ingênuo)",
+      "description": "Ideia: para cada elemento, decidimos 'usar' ou 'não usar' — isso gera 2ⁿ combinações. Pior caso: precisamos explorar todas as combinações."
+    },
+    "factorialTime": {
+      "title": "O(n!) – Permutações",
+      "description": "Ideia: geração de todas as permutações de n elementos. O número de permutações é n!, logo o tempo de execução também cresce como O(n!)."
+    },
+    "tip": "Dica: use esta página como uma referência rápida ou como material para copiar e colar no Big O Analyzer."
   }
 }
