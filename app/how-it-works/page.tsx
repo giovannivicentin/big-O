@@ -14,6 +14,7 @@ import {
   Layers,
 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
+import FloatingLines from "@/components/FloatingLines";
 
 export default function HowItWorks() {
   const { t } = useTranslation();
@@ -42,8 +43,20 @@ export default function HowItWorks() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out">
-        <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
+      <header className="relative border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out overflow-hidden">
+        <div className="absolute inset-0">
+          <FloatingLines
+            linesGradient={["#00AC8C", "#005845", "#009776"]}
+            enabledWaves={["top", "bottom"]}
+            lineCount={[4, 3]}
+            lineDistance={[8, 6]}
+            animationSpeed={0.5}
+            interactive={false}
+            parallax={false}
+            mixBlendMode="screen"
+          />
+        </div>
+        <div className="relative z-10 mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
           <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl animate-fade-up animate-once animate-duration-500 animate-delay-100">
             {t("howItWorks.title")}
           </h1>

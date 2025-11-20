@@ -16,6 +16,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { useTranslation } from "@/hooks/use-translation";
+import FloatingLines from "@/components/FloatingLines";
 
 export default function Faq() {
   const { t } = useTranslation();
@@ -168,8 +169,20 @@ export default function Faq() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out">
-        <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
+      <header className="relative border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out overflow-hidden">
+        <div className="absolute inset-0">
+          <FloatingLines
+            linesGradient={["#00AC8C", "#005845", "#009776"]}
+            enabledWaves={["middle", "bottom"]}
+            lineCount={[4, 3]}
+            lineDistance={[8, 6]}
+            animationSpeed={0.5}
+            interactive={false}
+            parallax={false}
+            mixBlendMode="screen"
+          />
+        </div>
+        <div className="relative z-10 mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
           <div className="flex items-center gap-3 mb-6 animate-fade-up animate-once animate-duration-500 animate-delay-100">
             <HelpCircle className="h-8 w-8 text-primary" />
             <h1 className="text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
