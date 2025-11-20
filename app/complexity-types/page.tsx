@@ -83,7 +83,7 @@ export default function ComplexityPage() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="relative border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out overflow-hidden">
+      <div className="relative border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out overflow-hidden">
         <div className="absolute inset-0">
           <FloatingLines
             linesGradient={["#00AC8C", "#005845", "#009776"]}
@@ -104,7 +104,7 @@ export default function ComplexityPage() {
             {t("complexityTypes.subtitle")}
           </p>
         </div>
-      </header>
+      </div>
 
       {/* Main Content */}
       <main className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
