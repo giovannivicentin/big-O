@@ -80,10 +80,36 @@ export class ComplexityEvaluator {
       codeLower.includes("search") ||
       codeLower.includes("find");
 
-    if (codeLower.includes("merge") || codeLower.includes("sort")) {
+    // check if this is actually a sorting algorithm (not just containing "sort" in variable names)
+    if (this.isSortingAlgorithm(codeLower)) {
       return false;
     }
 
     return hasLeftRight && hasMid && hasLoop && hasTarget;
+  }
+
+  private isSortingAlgorithm(codeLower: string): boolean {
+    const sortFunctionPatterns = [
+      /def\s+\w*sort\w*\s*\(/,
+      /def\s+\w*merge\w*\s*\(/,
+      /function\s+\w*sort\w*\s*\(/,
+      /function\s+\w*merge\w*\s*\(/,
+      /const\s+\w*sort\w*\s*=/,
+      /const\s+\w*merge\w*\s*=/,
+      /\w+\s+\w*sort\w*\s*\([^)]\)\s\{/,
+      /\w+\s+\w*merge\w*\s*\([^)]\)\s\{/,
+    ];
+
+    for (const pattern of sortFunctionPatterns) {
+      if (pattern.test(codeLower)) {
+        return true;
+      }
+    }
+
+    const hasSortingOperations =
+      (codeLower.includes("swap") || codeLower.includes("partition")) &&
+      (codeLower.includes("pivot") || /\[\w+\]\s*=\s*\[\w+\]/.test(codeLower));
+
+    return hasSortingOperations;
   }
 }
