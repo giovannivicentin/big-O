@@ -382,13 +382,13 @@ export default function HowItWorks() {
                       class from:
                     </p>
                     <div className="flex flex-wrap gap-2 mt-2">
-                      <Badge>O(1)</Badge>
-                      <Badge>O(log n)</Badge>
-                      <Badge>O(n)</Badge>
-                      <Badge>O(n log n)</Badge>
-                      <Badge>O(n²)</Badge>
-                      <Badge>O(2ⁿ)</Badge>
-                      <Badge>O(n!)</Badge>
+                      <Badge className="dark:text-zinc-900">O(1)</Badge>
+                      <Badge className="dark:text-zinc-900">O(log n)</Badge>
+                      <Badge className="dark:text-zinc-900">O(n)</Badge>
+                      <Badge className="dark:text-zinc-900">O(n log n)</Badge>
+                      <Badge className="dark:text-zinc-900">O(n²)</Badge>
+                      <Badge className="dark:text-zinc-900">O(2ⁿ)</Badge>
+                      <Badge className="dark:text-zinc-900">O(n!)</Badge>
                     </div>
                   </div>
                 </CardContent>
@@ -524,7 +524,7 @@ export default function HowItWorks() {
                     className="flex gap-3 items-start animate-fade-left animate-once animate-duration-500"
                     style={{ animationDelay: `${300 + step * 100}ms` }}
                   >
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-sm flex-shrink-0">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary dark:text-zinc-900 font-bold text-sm flex-shrink-0">
                       {step}
                     </div>
                     <div>
