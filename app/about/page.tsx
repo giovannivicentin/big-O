@@ -57,12 +57,12 @@ export default function About() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-zinc-50 dark:bg-card">
+      <header className="border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out">
         <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
-          <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl animate-fade-up animate-once animate-duration-500 animate-delay-100">
             {t("about.title")}
           </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed animate-fade-up animate-once animate-duration-500 animate-delay-200">
             {t("about.subtitle")}
           </p>
         </div>
@@ -71,8 +71,8 @@ export default function About() {
       {/* Main Content */}
       <main className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
         {/* Mission Section */}
-        <section className="mb-12">
-          <Card>
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-300">
+          <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <Target className="h-6 w-6 text-primary" />
@@ -90,7 +90,7 @@ export default function About() {
         </section>
 
         {/* Features Section */}
-        <section className="mb-12">
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-[400ms]">
           <h2 className="mb-6 text-2xl font-semibold text-foreground">
             {t("about.features.title")}
           </h2>
@@ -98,7 +98,11 @@ export default function About() {
             {features.map((feature, index) => {
               const Icon = feature.icon;
               return (
-                <Card key={index} className="transition-all hover:shadow-lg">
+                <Card
+                  key={index}
+                  className="transition-all hover:shadow-lg hover:-translate-y-2 duration-300 ease-out animate-fade-up animate-once animate-duration-500"
+                  style={{ animationDelay: `${500 + index * 100}ms` }}
+                >
                   <CardHeader>
                     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
                       <Icon className="h-6 w-6 text-primary" />
@@ -117,8 +121,8 @@ export default function About() {
         </section>
 
         {/* Technology Section */}
-        <section className="mb-12">
-          <Card>
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500">
+          <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <Code2 className="h-6 w-6 text-primary" />
@@ -157,15 +161,19 @@ export default function About() {
         </section>
 
         {/* Goals Section */}
-        <section className="mb-12">
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500">
           <h2 className="mb-6 text-2xl font-semibold text-foreground">
             {t("about.goals.title")}
           </h2>
-          <Card>
+          <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
             <CardContent className="pt-6">
               <ul className="space-y-3">
                 {goals.map((goal, index) => (
-                  <li key={index} className="flex items-start gap-3">
+                  <li
+                    key={index}
+                    className="flex items-start gap-3 animate-fade-right animate-once animate-duration-500"
+                    style={{ animationDelay: `${100 + index * 100}ms` }}
+                  >
                     <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                     <span className="text-base text-foreground">{goal}</span>
                   </li>
