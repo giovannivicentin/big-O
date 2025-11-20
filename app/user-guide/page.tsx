@@ -40,12 +40,12 @@ export default function UserGuide() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-zinc-50 dark:bg-card">
+      <header className="border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out">
         <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
-          <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl animate-fade-up animate-once animate-duration-500 animate-delay-100">
             {t("userGuide.title")}
           </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed animate-fade-up animate-once animate-duration-500 animate-delay-200">
             {t("userGuide.subtitle")}
           </p>
         </div>
@@ -54,11 +54,11 @@ export default function UserGuide() {
       {/* Main Content */}
       <main className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
         {/* Table of Contents */}
-        <section className="mb-12">
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-300">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("userGuide.tableOfContents")}
           </h2>
-          <Card>
+          <Card className="hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
             <CardContent className="pt-6">
               <nav className="space-y-2">
                 <Link
@@ -121,14 +121,17 @@ export default function UserGuide() {
         </section>
 
         {/* Interface Overview */}
-        <section id="interface-overview" className="mb-12 scroll-mt-8">
+        <section
+          id="interface-overview"
+          className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500 animate-delay-[400ms]"
+        >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("userGuide.interfaceOverview.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
             <p>{t("userGuide.interfaceOverview.description")}</p>
             <div className="grid gap-4 md:grid-cols-3">
-              <Card>
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out animate-fade-up animate-once animate-duration-500 animate-delay-100">
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <Code className="h-5 w-5 text-primary" />
@@ -144,7 +147,7 @@ export default function UserGuide() {
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out animate-fade-up animate-once animate-duration-500 animate-delay-200">
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <Settings className="h-5 w-5 text-primary" />
@@ -160,7 +163,7 @@ export default function UserGuide() {
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out animate-fade-up animate-once animate-duration-500 animate-delay-300">
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <FileText className="h-5 w-5 text-primary" />
@@ -185,7 +188,10 @@ export default function UserGuide() {
         </section>
 
         {/* Editor Features */}
-        <section id="editor-features" className="mb-12 scroll-mt-8">
+        <section
+          id="editor-features"
+          className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
+        >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("userGuide.editorFeatures.title")}
           </h2>
@@ -303,7 +309,10 @@ export default function UserGuide() {
         </section>
 
         {/* Language Selection */}
-        <section id="language-selection" className="mb-12 scroll-mt-8">
+        <section
+          id="language-selection"
+          className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
+        >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("userGuide.languageSelection.title")}
           </h2>
@@ -385,7 +394,10 @@ export default function UserGuide() {
         </section>
 
         {/* Theme Customization */}
-        <section id="theme-customization" className="mb-12 scroll-mt-8">
+        <section
+          id="theme-customization"
+          className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
+        >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("userGuide.themeCustomization.title")}
           </h2>
@@ -447,7 +459,10 @@ export default function UserGuide() {
         </section>
 
         {/* Running Analysis */}
-        <section id="running-analysis" className="mb-12 scroll-mt-8">
+        <section
+          id="running-analysis"
+          className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
+        >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("userGuide.runningAnalysis.title")}
           </h2>
@@ -504,7 +519,10 @@ export default function UserGuide() {
         </section>
 
         {/* Understanding Results */}
-        <section id="understanding-results" className="mb-12 scroll-mt-8">
+        <section
+          id="understanding-results"
+          className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
+        >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             6. Understanding Results
           </h2>
@@ -594,7 +612,10 @@ export default function UserGuide() {
         </section>
 
         {/* Common Scenarios */}
-        <section id="common-scenarios" className="mb-12 scroll-mt-8">
+        <section
+          id="common-scenarios"
+          className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
+        >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             7. Common Scenarios
           </h2>
@@ -667,7 +688,10 @@ export default function UserGuide() {
         </section>
 
         {/* Troubleshooting */}
-        <section id="troubleshooting" className="mb-12 scroll-mt-8">
+        <section
+          id="troubleshooting"
+          className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
+        >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             8. Troubleshooting
           </h2>
@@ -773,7 +797,10 @@ export default function UserGuide() {
         </section>
 
         {/* Best Practices */}
-        <section id="best-practices" className="mb-12 scroll-mt-8">
+        <section
+          id="best-practices"
+          className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
+        >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             9. Best Practices
           </h2>
@@ -868,7 +895,7 @@ export default function UserGuide() {
         </section>
 
         {/* Additional Resources */}
-        <section className="mb-12 rounded-lg border border-border bg-muted/30 p-6">
+        <section className="mb-12 rounded-lg border border-border bg-muted/30 p-6 animate-fade-up animate-once animate-duration-700">
           <h2 className="mb-3 text-xl font-semibold text-foreground">
             {t("userGuide.additionalResources.title")}
           </h2>
@@ -905,7 +932,7 @@ export default function UserGuide() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-muted/20">
+      <footer className="border-t border-border bg-muted/20 animate-fade-up animate-once animate-duration-500">
         <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12 space-y-2">
           {/* Interpolated text (strings only) */}
           <p className="text-center text-sm text-muted-foreground">
