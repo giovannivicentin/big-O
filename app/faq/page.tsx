@@ -168,15 +168,15 @@ export default function Faq() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-zinc-50 dark:bg-card">
+      <header className="border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out">
         <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center gap-3 mb-6 animate-fade-up animate-once animate-duration-500 animate-delay-100">
             <HelpCircle className="h-8 w-8 text-primary" />
             <h1 className="text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
               {t("faq.title")}
             </h1>
           </div>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed animate-fade-up animate-once animate-duration-500 animate-delay-200">
             {t("faq.subtitle")}
           </p>
         </div>
@@ -185,8 +185,8 @@ export default function Faq() {
       {/* Main Content */}
       <main className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
         {/* Quick Links */}
-        <section className="mb-12">
-          <Card>
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-300">
+          <Card className="hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
             <CardHeader>
               <CardTitle>{t("faq.quickNavigation")}</CardTitle>
             </CardHeader>
@@ -223,7 +223,7 @@ export default function Faq() {
             <section
               key={category.title}
               id={categoryId}
-              className="mb-12 scroll-mt-8"
+              className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
             >
               <div className="flex items-center gap-3 mb-6">
                 <Icon className="h-6 w-6 text-primary" />
@@ -279,7 +279,7 @@ export default function Faq() {
         })}
 
         {/* Still Have Questions */}
-        <section className="mb-12 rounded-lg">
+        <section className="mb-12 rounded-lg animate-fade-up animate-once animate-duration-700">
           <h2 className="mb-3 text-xl font-semibold text-foreground">
             {t("faq.stillHaveQuestions")}
           </h2>
@@ -307,7 +307,7 @@ export default function Faq() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-muted/20">
+      <footer className="border-t border-border bg-muted/20 animate-fade-up animate-once animate-duration-500">
         <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12">
           <p className="text-center text-sm text-muted-foreground">
             {t("faq.footerText.beforeUserGuide")}{" "}
