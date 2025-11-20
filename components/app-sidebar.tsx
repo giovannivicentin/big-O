@@ -9,6 +9,7 @@ import {
   MessageCircle,
   Play,
   ChartSpline,
+  BookText,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -58,6 +59,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       title: t("sidebar.complexityTypes"),
       url: "/complexity-types",
       icon: ChartSpline,
+    },
+    {
+      title: t("sidebar.examples"),
+      url: "/examples",
+      icon: BookText,
     },
     {
       title: t("sidebar.faq"),
