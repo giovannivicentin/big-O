@@ -575,26 +575,30 @@ console.log(permutations([1, 2, 3]));
 
 ```java
 // O(n!) - Gera todas as permutações de um array
+
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class BigONFactorial {
+
     public static List<List<Integer>> permutations(int[] arr) {
-        List<List<Integer>> result = new ArrayList<>();
+        List<List<Integer>> result = new ArrayList<List<Integer>>();
         boolean[] used = new boolean[arr.length];
-        backtrack(arr, new ArrayList<>(), used, result);
+        backtrack(arr, new ArrayList<Integer>(), used, result);
         return result;
     }
 
+    // <- everything in one line here
     private static void backtrack(int[] arr, List<Integer> path, boolean[] used, List<List<Integer>> result) {
         if (path.size() == arr.length) {
-            result.add(new ArrayList<>(path));
+            result.add(new ArrayList<Integer>(path));
             return;
         }
 
         for (int i = 0; i < arr.length; i++) {
-            if (used[i]) continue;
+            if (used[i]) {
+                continue;
+            }
 
             used[i] = true;
             path.add(arr[i]);
@@ -608,7 +612,7 @@ public class BigONFactorial {
         int[] arr = {1, 2, 3};
         List<List<Integer>> perms = permutations(arr);
         System.out.println(perms);
-        System.out.println("Total: " + perms.size()); // 3! = 6
+        System.out.println("Total: " + perms.size());
     }
 }
 ```
