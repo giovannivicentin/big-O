@@ -1003,7 +1003,7 @@
     "userGuideLink": "User Guide"
   },
   "examplesPage": {
-    "title": "Big O Time Complexity Examples",
+    "title": "Big O Complexity Examples",
     "subtitle": "Simple, self-contained examples of common time complexities",
     "description": "Simple, self-contained examples of common time complexities in Python, JavaScript, and Java. All examples are described in terms of worst-case behavior.",
     "overview": "Overview",

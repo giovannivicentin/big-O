@@ -995,7 +995,7 @@
     "userGuideLink": "Guia do usuário"
   },
   "examplesPage": {
-    "title": "Exemplos de Complexidade de Tempo Big O",
+    "title": "Exemplos de Complexidade Big O",
     "subtitle": "Exemplos simples e autocontidos de complexidades de tempo comuns",
     "description": "Exemplos simples e autocontidos de complexidades de tempo comuns, em Python, JavaScript e Java. Todos os exemplos consideram o pior cenário.",
     "overview": "Visão geral",
