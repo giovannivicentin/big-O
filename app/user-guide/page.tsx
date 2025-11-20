@@ -22,6 +22,24 @@ import { useTranslation } from "@/hooks/use-translation";
 export default function UserGuide() {
   const { t, tArray } = useTranslation();
 
+  const sections = [
+    { id: "interface-overview", titleKey: "userGuide.interfaceOverview.title" },
+    { id: "editor-features", titleKey: "userGuide.editorFeatures.title" },
+    { id: "language-selection", titleKey: "userGuide.languageSelection.title" },
+    {
+      id: "theme-customization",
+      titleKey: "userGuide.themeCustomization.title",
+    },
+    { id: "running-analysis", titleKey: "userGuide.runningAnalysis.title" },
+    {
+      id: "understanding-results",
+      titleKey: "userGuide.understandingResults.title",
+    },
+    { id: "common-scenarios", titleKey: "userGuide.commonScenarios.title" },
+    { id: "troubleshooting", titleKey: "userGuide.troubleshooting.title" },
+    { id: "best-practices", titleKey: "userGuide.bestPractices.title" },
+  ];
+
   // Arrays from i18n (with safe fallbacks)
   const jsFeatures =
     (tArray("userGuide.languageSelection.javascript.features") as string[]) ??
@@ -84,71 +102,36 @@ export default function UserGuide() {
       <main className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
         {/* Table of Contents */}
         <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-300">
-          <h2 className="mb-4 text-2xl font-semibold text-foreground">
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             {t("userGuide.tableOfContents")}
           </h2>
-          <Card className="hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
-            <CardContent className="pt-6">
-              <nav className="space-y-2">
-                <Link
-                  href="#interface-overview"
-                  className="block text-primary hover:underline"
-                >
-                  {`1. ${t("userGuide.interfaceOverview.title")}`}
-                </Link>
-                <Link
-                  href="#editor-features"
-                  className="block text-primary hover:underline"
-                >
-                  {`2. ${t("userGuide.editorFeatures.title")}`}
-                </Link>
-                <Link
-                  href="#language-selection"
-                  className="block text-primary hover:underline"
-                >
-                  {`3. ${t("userGuide.languageSelection.title")}`}
-                </Link>
-                <Link
-                  href="#theme-customization"
-                  className="block text-primary hover:underline"
-                >
-                  {`4. ${t("userGuide.themeCustomization.title")}`}
-                </Link>
-                <Link
-                  href="#running-analysis"
-                  className="block text-primary hover:underline"
-                >
-                  {`5. ${t("userGuide.runningAnalysis.title")}`}
-                </Link>
-                <Link
-                  href="#understanding-results"
-                  className="block text-primary hover:underline"
-                >
-                  {`6. ${t("userGuide.understandingResults.title")}`}
-                </Link>
-                <Link
-                  href="#common-scenarios"
-                  className="block text-primary hover:underline"
-                >
-                  {`7. ${t("userGuide.commonScenarios.title")}`}
-                </Link>
-                <Link
-                  href="#troubleshooting"
-                  className="block text-primary hover:underline"
-                >
-                  {`8. ${t("userGuide.troubleshooting.title")}`}
-                </Link>
-                <Link
-                  href="#best-practices"
-                  className="block text-primary hover:underline"
-                >
-                  {`9. ${t("userGuide.bestPractices.title")}`}
-                </Link>
+          <Card className="border-dashed bg-card/60 shadow-sm">
+            <CardContent className="pt-5 pb-4">
+              <nav className="grid gap-1 sm:gap-1.5">
+                {sections.map((section, index) => (
+                  <Link
+                    key={section.id}
+                    href={`#${section.id}`}
+                    className="group flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-muted/80"
+                  >
+                    {/* Número */}
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full text-base bg-primary/10 font-semibold text-primary">
+                      {String(index + 1).padStart(2)}
+                    </span>
+
+                    {/* Título */}
+                    <span className="flex-1 truncate text-base font-medium text-foreground">
+                      {t(section.titleKey)}
+                    </span>
+
+                    {/* Seta discreta */}
+                    <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+                  </Link>
+                ))}
               </nav>
             </CardContent>
           </Card>
         </section>
-
         {/* Interface Overview */}
         <section
           id="interface-overview"
@@ -215,7 +198,6 @@ export default function UserGuide() {
             </div>
           </div>
         </section>
-
         {/* Editor Features */}
         <section
           id="editor-features"
@@ -336,7 +318,6 @@ export default function UserGuide() {
             </div>
           </div>
         </section>
-
         {/* Language Selection */}
         <section
           id="language-selection"
@@ -421,7 +402,6 @@ export default function UserGuide() {
             </div>
           </div>
         </section>
-
         {/* Theme Customization */}
         <section
           id="theme-customization"
@@ -486,7 +466,6 @@ export default function UserGuide() {
             </p>
           </div>
         </section>
-
         {/* Running Analysis */}
         <section
           id="running-analysis"
@@ -544,7 +523,6 @@ export default function UserGuide() {
             </div>
           </div>
         </section>
-
         {/* Understanding Results */}
         <section
           id="understanding-results"
@@ -644,7 +622,6 @@ export default function UserGuide() {
             </Card>
           </div>
         </section>
-
         {/* Common Scenarios */}
         <section
           id="common-scenarios"
@@ -709,7 +686,6 @@ export default function UserGuide() {
             </Card>
           </div>
         </section>
-
         {/* Troubleshooting */}
         <section
           id="troubleshooting"
@@ -830,7 +806,6 @@ export default function UserGuide() {
             </Card>
           </div>
         </section>
-
         {/* Best Practices */}
         <section
           id="best-practices"
@@ -911,7 +886,6 @@ export default function UserGuide() {
             </Card>
           </div>
         </section>
-
         {/* Additional Resources */}
         <section className="mb-12 rounded-lg border border-border bg-muted/30 p-6 animate-fade-up animate-once animate-duration-700">
           <h2 className="mb-3 text-xl font-semibold text-foreground">
