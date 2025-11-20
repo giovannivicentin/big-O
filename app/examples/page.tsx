@@ -518,22 +518,22 @@ public class BigONFactorial {
     <div className="min-h-screen">
       <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:gap-8 sm:py-10 lg:px-8 lg:py-14">
         {/* Hero */}
-        <section>
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-100">
+        <section className="animate-fade-down animate-once animate-duration-700 animate-ease-out">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-100 animate-fade-up animate-once animate-duration-500 animate-delay-100">
             <span className="inline-block h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
             Big O Reference • Python • JavaScript • Java
           </div>
-          <h1 className="text-balance text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl dark:text-zinc-50">
+          <h1 className="text-balance text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl dark:text-zinc-50 animate-fade-up animate-once animate-duration-500 animate-delay-200">
             {t("examplesPage.title")}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-zinc-600 sm:text-base dark:text-zinc-300">
+          <p className="mt-3 max-w-2xl text-sm text-zinc-600 sm:text-base dark:text-zinc-300 animate-fade-up animate-once animate-duration-500 animate-delay-300">
             {t("examplesPage.description")}
           </p>
         </section>
 
         {/* Overview */}
-        <section>
-          <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800/70 dark:bg-zinc-900/60 sm:p-6 lg:shadow-lg">
+        <section className="animate-fade-up animate-once animate-duration-500 animate-delay-[400ms]">
+          <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800/70 dark:bg-zinc-900/60 sm:p-6 lg:shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300 ease-out">
             <h2 className="text-lg font-semibold text-zinc-900 sm:text-xl dark:text-zinc-50">
               {t("examplesPage.overview")}
             </h2>
@@ -665,7 +665,7 @@ public class BigONFactorial {
 
         <section className="space-y-10 sm:space-y-12">
           {/* O(1) */}
-          <article className="space-y-4">
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-500">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 1. {t("examplesPage.o1.name")}
@@ -685,7 +685,7 @@ public class BigONFactorial {
           </article>
 
           {/* O(log n) */}
-          <article className="space-y-4">
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-[600ms]">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 2. {t("examplesPage.ologn.name")}
@@ -705,7 +705,7 @@ public class BigONFactorial {
           </article>
 
           {/* O(n) */}
-          <article className="space-y-4">
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-700">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 3. {t("examplesPage.on.name")}
@@ -725,7 +725,7 @@ public class BigONFactorial {
           </article>
 
           {/* O(n log n) */}
-          <article className="space-y-4">
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-[800ms]">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 4. {t("examplesPage.onlogn.name")}
@@ -745,7 +745,7 @@ public class BigONFactorial {
           </article>
 
           {/* O(n²) */}
-          <article className="space-y-4">
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-[900ms]">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 5. {t("examplesPage.on2.name")}
@@ -765,7 +765,7 @@ public class BigONFactorial {
           </article>
 
           {/* O(2^n) */}
-          <article className="space-y-4">
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-[1000ms]">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 6. {t("examplesPage.o2n.name")}
@@ -785,7 +785,7 @@ public class BigONFactorial {
           </article>
 
           {/* O(n!) */}
-          <article className="space-y-4">
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-[1100ms]">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 7. {t("examplesPage.onf.name")}
@@ -805,7 +805,7 @@ public class BigONFactorial {
           </article>
         </section>
 
-        <footer className="mt-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+        <footer className="mt-4 border-t border-zinc-200 pt-6 dark:border-zinc-800 animate-fade-up animate-once animate-duration-500 animate-delay-[1200ms]">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             {t("examplesPage.tip")}
           </p>
