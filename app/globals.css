@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tailwindcss-animated";
+@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
