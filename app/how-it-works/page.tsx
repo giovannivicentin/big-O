@@ -23,6 +23,22 @@ export default function HowItWorks() {
     userGuide: t("howItWorks.userGuideLink"),
   });
 
+  const stepTitles = [
+    t("howItWorks.exampleWalkthrough.step1.title"),
+    t("howItWorks.exampleWalkthrough.step2.title"),
+    t("howItWorks.exampleWalkthrough.step3.title"),
+    t("howItWorks.exampleWalkthrough.step4.title"),
+    t("howItWorks.exampleWalkthrough.step5.title"),
+  ];
+
+  const stepDescriptions = [
+    t("howItWorks.exampleWalkthrough.step1.description"),
+    t("howItWorks.exampleWalkthrough.step2.description"),
+    t("howItWorks.exampleWalkthrough.step3.description"),
+    t("howItWorks.exampleWalkthrough.step4.description"),
+    t("howItWorks.exampleWalkthrough.step5.description"),
+  ];
+
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
@@ -70,44 +86,27 @@ export default function HowItWorks() {
                     </div>
                     <div>
                       <CardTitle className="text-xl">
-                        Stage 1: Parsing
+                        {t("howItWorks.pipeline.stage1.title")}
                       </CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Source Code → Abstract Syntax Tree
+                        {t("howItWorks.pipeline.stage1.subtitle")}
                       </p>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-base leading-relaxed text-foreground mb-4">
-                    The first stage converts your source code into an Abstract
-                    Syntax Tree (AST). Each language has its own parser
-                    (JavaScript, Python, or Java) that:
+                    {t("howItWorks.pipeline.stage1.description")}
                   </p>
                   <ul className="space-y-2 ml-6 list-disc text-base text-foreground">
-                    <li>
-                      Strips comments and string literals to avoid false
-                      positives
-                    </li>
-                    <li>
-                      Tokenizes the code using regex patterns and keyword
-                      recognition
-                    </li>
-                    <li>
-                      Identifies key structures: functions, loops, conditionals,
-                      and statements
-                    </li>
-                    <li>
-                      Produces a language-specific AST with node types and
-                      metadata
-                    </li>
+                    <li>{t("howItWorks.pipeline.stage1.points.0")}</li>
+                    <li>{t("howItWorks.pipeline.stage1.points.1")}</li>
+                    <li>{t("howItWorks.pipeline.stage1.points.2")}</li>
+                    <li>{t("howItWorks.pipeline.stage1.points.3")}</li>
                   </ul>
                   <div className="mt-4 p-4 bg-muted rounded-lg">
                     <p className="text-sm text-muted-foreground">
-                      <strong>Why simple parsing?</strong> We trade completeness
-                      for portability and speed. The parser focuses on
-                      structural elements that affect complexity, not full
-                      language semantics.
+                      {t("howItWorks.pipeline.stage1.note")}
                     </p>
                   </div>
                 </CardContent>
@@ -124,40 +123,23 @@ export default function HowItWorks() {
                     </div>
                     <div>
                       <CardTitle className="text-xl">
-                        Stage 2: Normalization
+                        {t("howItWorks.pipeline.stage2.title")}
                       </CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
-                        AST → Intermediate Representation
+                        {t("howItWorks.pipeline.stage2.subtitle")}
                       </p>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-base leading-relaxed text-foreground mb-4">
-                    The normalization stage transforms language-specific AST
-                    nodes into a language-agnostic Intermediate Representation
-                    (IR). This allows the rest of the pipeline to work uniformly
-                    across all supported languages.
+                    {t("howItWorks.pipeline.stage2.description")}
                   </p>
                   <ul className="space-y-2 ml-6 list-disc text-base text-foreground">
-                    <li>
-                      Maps language-specific constructs to generic IR node types
-                    </li>
-                    <li>
-                      IR node types include:{" "}
-                      <code className="bg-muted px-1 rounded">
-                        FUNCTION_DEF
-                      </code>
-                      , <code className="bg-muted px-1 rounded">LOOP</code>,{" "}
-                      <code className="bg-muted px-1 rounded">CONDITIONAL</code>
-                      , <code className="bg-muted px-1 rounded">CALL</code>,{" "}
-                      <code className="bg-muted px-1 rounded">STATEMENT</code>
-                    </li>
-                    <li>
-                      Preserves essential metadata like function names and loop
-                      types
-                    </li>
-                    <li>Produces a flat list of IR nodes with stable IDs</li>
+                    <li>{t("howItWorks.pipeline.stage2.points.0")}</li>
+                    <li>{t("howItWorks.pipeline.stage2.points.1")}</li>
+                    <li>{t("howItWorks.pipeline.stage2.points.2")}</li>
+                    <li>{t("howItWorks.pipeline.stage2.points.3")}</li>
                   </ul>
                   <div className="mt-4 flex gap-2 flex-wrap">
                     <Badge variant="outline">FUNCTION_DEF</Badge>
@@ -180,39 +162,26 @@ export default function HowItWorks() {
                     </div>
                     <div>
                       <CardTitle className="text-xl">
-                        Stage 3: IR Building
+                        {t("howItWorks.pipeline.stage3.title")}
                       </CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
-                        IR Nodes → Control Flow Graph
+                        {t("howItWorks.pipeline.stage3.subtitle")}
                       </p>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-base leading-relaxed text-foreground mb-4">
-                    The IR builder constructs a minimal Control Flow Graph (CFG)
-                    from the IR nodes. This graph represents the program&apos;s
-                    structure with:
+                    {t("howItWorks.pipeline.stage3.description")}
                   </p>
                   <ul className="space-y-2 ml-6 list-disc text-base text-foreground">
-                    <li>
-                      Synthetic{" "}
-                      <code className="bg-muted px-1 rounded">ENTRY</code> and{" "}
-                      <code className="bg-muted px-1 rounded">EXIT</code> nodes
-                    </li>
-                    <li>
-                      Sequential edges connecting nodes in execution order
-                    </li>
-                    <li>
-                      A baseline graph structure that will be enhanced in the
-                      next stage
-                    </li>
+                    <li>{t("howItWorks.pipeline.stage3.points.0")}</li>
+                    <li>{t("howItWorks.pipeline.stage3.points.1")}</li>
+                    <li>{t("howItWorks.pipeline.stage3.points.2")}</li>
                   </ul>
                   <div className="mt-4 p-4 bg-muted rounded-lg">
                     <p className="text-sm text-muted-foreground">
-                      This stage creates the foundation for control flow
-                      analysis, establishing the basic structure of how code
-                      executes.
+                      {t("howItWorks.pipeline.stage3.note")}
                     </p>
                   </div>
                 </CardContent>
@@ -229,41 +198,37 @@ export default function HowItWorks() {
                     </div>
                     <div>
                       <CardTitle className="text-xl">
-                        Stage 4: CFG Construction
+                        {t("howItWorks.pipeline.stage4.title")}
                       </CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Enhanced Control Flow Graph
+                        {t("howItWorks.pipeline.stage4.subtitle")}
                       </p>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-base leading-relaxed text-foreground mb-4">
-                    The CFG builder enhances the graph with proper control flow
-                    patterns:
+                    {t("howItWorks.pipeline.stage4.description")}
                   </p>
                   <ul className="space-y-2 ml-6 list-disc text-base text-foreground">
-                    <li>
-                      <strong>Conditionals:</strong> Branch edges for true/false
-                      paths
-                    </li>
-                    <li>
-                      <strong>Loops:</strong> Forward edges (entry) and back
-                      edges (iteration)
-                    </li>
-                    <li>
-                      <strong>Recursion:</strong> Detected from function
-                      call/define pairs
-                    </li>
+                    <li>{t("howItWorks.pipeline.stage4.points.0")}</li>
+                    <li>{t("howItWorks.pipeline.stage4.points.1")}</li>
+                    <li>{t("howItWorks.pipeline.stage4.points.2")}</li>
                   </ul>
                   <div className="mt-4 p-4 bg-muted rounded-lg">
                     <p className="text-sm text-muted-foreground mb-2">
-                      <strong>CFG Analysis Utilities:</strong>
+                      {t("howItWorks.pipeline.stage4.utilities.title")}
                     </p>
                     <ul className="space-y-1 ml-4 list-disc text-sm text-muted-foreground">
-                      <li>Count loops and branches</li>
-                      <li>Detect recursion patterns</li>
-                      <li>Identify nested structures</li>
+                      <li>
+                        {t("howItWorks.pipeline.stage4.utilities.items.0")}
+                      </li>
+                      <li>
+                        {t("howItWorks.pipeline.stage4.utilities.items.1")}
+                      </li>
+                      <li>
+                        {t("howItWorks.pipeline.stage4.utilities.items.2")}
+                      </li>
                     </ul>
                   </div>
                 </CardContent>
@@ -280,45 +245,27 @@ export default function HowItWorks() {
                     </div>
                     <div>
                       <CardTitle className="text-xl">
-                        Stage 5: Bounds Analysis
+                        {t("howItWorks.pipeline.stage5.title")}
                       </CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Heuristic Loop and Recursion Detection
+                        {t("howItWorks.pipeline.stage5.subtitle")}
                       </p>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-base leading-relaxed text-foreground mb-4">
-                    The bounds analyzer scans the raw source code (not just the
-                    AST) to detect patterns that affect complexity:
+                    {t("howItWorks.pipeline.stage5.description")}
                   </p>
                   <ul className="space-y-2 ml-6 list-disc text-base text-foreground">
-                    <li>
-                      <strong>Loop Detection:</strong> Identifies loops and
-                      measures nesting depth
-                    </li>
-                    <li>
-                      <strong>Recursion Detection:</strong> Finds recursive
-                      function calls by matching function names
-                    </li>
-                    <li>
-                      <strong>Divide-and-Conquer Hints:</strong> Recognizes
-                      patterns like binary division, partitioning
-                    </li>
-                    <li>
-                      <strong>Pattern Recognition:</strong> Detects binary
-                      search markers (left/right/mid variables)
-                    </li>
+                    <li>{t("howItWorks.pipeline.stage5.points.0")}</li>
+                    <li>{t("howItWorks.pipeline.stage5.points.1")}</li>
+                    <li>{t("howItWorks.pipeline.stage5.points.2")}</li>
+                    <li>{t("howItWorks.pipeline.stage5.points.3")}</li>
                   </ul>
                   <div className="mt-4 p-4 bg-muted rounded-lg">
                     <p className="text-sm text-muted-foreground">
-                      Returns a{" "}
-                      <code className="bg-background px-1 rounded">
-                        BoundsAnalysis
-                      </code>{" "}
-                      object containing loop information, recursion patterns,
-                      and maximum loop depth.
+                      {t("howItWorks.pipeline.stage5.note")}
                     </p>
                   </div>
                 </CardContent>
@@ -335,60 +282,37 @@ export default function HowItWorks() {
                     </div>
                     <div>
                       <CardTitle className="text-xl">
-                        Stage 6: Complexity Evaluation
+                        {t("howItWorks.pipeline.stage6.title")}
                       </CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Final Complexity Classification
+                        {t("howItWorks.pipeline.stage6.subtitle")}
                       </p>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-base leading-relaxed text-foreground mb-4">
-                    The evaluator combines all previous analysis to determine
-                    the final Big-O complexity class:
+                    {t("howItWorks.pipeline.stage6.description")}
                   </p>
                   <ul className="space-y-2 ml-6 list-disc text-base text-foreground">
-                    <li>
-                      <strong>Native Method Recognition:</strong> Identifies
-                      library calls with known complexity (e.g.,{" "}
-                      <code className="bg-muted px-1 rounded">.sort()</code>,{" "}
-                      <code className="bg-muted px-1 rounded">sorted()</code>,{" "}
-                      <code className="bg-muted px-1 rounded">
-                        Collections.sort()
-                      </code>
-                      )
-                    </li>
-                    <li>
-                      <strong>Pattern Matching:</strong> Recognizes common
-                      algorithms (binary search, merge sort, etc.)
-                    </li>
-                    <li>
-                      <strong>Recursion Analysis:</strong> Detects factorial
-                      (O(n!)) and exponential (O(2ⁿ)) patterns
-                    </li>
-                    <li>
-                      <strong>Loop Nesting:</strong> Uses depth to distinguish
-                      O(n), O(n²), O(n log n)
-                    </li>
-                    <li>
-                      <strong>Divide-and-Conquer:</strong> Identifies algorithms
-                      that split problems in half
-                    </li>
+                    <li>{t("howItWorks.pipeline.stage6.points.0")}</li>
+                    <li>{t("howItWorks.pipeline.stage6.points.1")}</li>
+                    <li>{t("howItWorks.pipeline.stage6.points.2")}</li>
+                    <li>{t("howItWorks.pipeline.stage6.points.3")}</li>
+                    <li>{t("howItWorks.pipeline.stage6.points.4")}</li>
                   </ul>
                   <div className="mt-4 p-4 bg-muted rounded-lg">
                     <p className="text-sm text-muted-foreground mb-2">
-                      <strong>Output:</strong> A single worst-case complexity
-                      class from:
+                      {t("howItWorks.pipeline.stage6.output")}
                     </p>
                     <div className="flex flex-wrap gap-2 mt-2">
-                      <Badge>O(1)</Badge>
-                      <Badge>O(log n)</Badge>
-                      <Badge>O(n)</Badge>
-                      <Badge>O(n log n)</Badge>
-                      <Badge>O(n²)</Badge>
-                      <Badge>O(2ⁿ)</Badge>
-                      <Badge>O(n!)</Badge>
+                      <Badge className="dark:text-zinc-900">O(1)</Badge>
+                      <Badge className="dark:text-zinc-900">O(log n)</Badge>
+                      <Badge className="dark:text-zinc-900">O(n)</Badge>
+                      <Badge className="dark:text-zinc-900">O(n log n)</Badge>
+                      <Badge className="dark:text-zinc-900">O(n²)</Badge>
+                      <Badge className="dark:text-zinc-900">O(2ⁿ)</Badge>
+                      <Badge className="dark:text-zinc-900">O(n!)</Badge>
                     </div>
                   </div>
                 </CardContent>
@@ -400,45 +324,39 @@ export default function HowItWorks() {
         {/* Pattern Recognition */}
         <section className="mb-12">
           <h2 className="mb-4 text-2xl font-semibold text-foreground animate-fade-up animate-once animate-duration-500">
-            Pattern Recognition
+            {t("howItWorks.patternRecognition.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
             <p className="animate-fade-right animate-once animate-duration-500 animate-delay-100">
-              The analyzer recognizes common algorithmic patterns through a
-              combination of structural analysis and heuristic matching:
+              {t("howItWorks.patternRecognition.description")}
             </p>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-200">
                 <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                   <CardHeader>
-                    <CardTitle className="text-lg">Native Methods</CardTitle>
+                    <CardTitle className="text-lg">
+                      {t("howItWorks.patternRecognition.nativeMethods.title")}
+                    </CardTitle>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground mb-2">
-                      Recognizes standard library methods with known complexity:
+                      {t(
+                        "howItWorks.patternRecognition.nativeMethods.description"
+                      )}
                     </p>
                     <ul className="space-y-1 text-sm text-muted-foreground ml-4 list-disc">
                       <li>
-                        JavaScript:{" "}
-                        <code className="bg-muted px-1 rounded">.sort()</code>,{" "}
-                        <code className="bg-muted px-1 rounded">.map()</code>,{" "}
-                        <code className="bg-muted px-1 rounded">.filter()</code>
+                        {t(
+                          "howItWorks.patternRecognition.nativeMethods.javascript"
+                        )}
                       </li>
                       <li>
-                        Python:{" "}
-                        <code className="bg-muted px-1 rounded">sorted()</code>,{" "}
-                        <code className="bg-muted px-1 rounded">heapq</code>,{" "}
-                        <code className="bg-muted px-1 rounded">bisect</code>
+                        {t(
+                          "howItWorks.patternRecognition.nativeMethods.python"
+                        )}
                       </li>
                       <li>
-                        Java:{" "}
-                        <code className="bg-muted px-1 rounded">
-                          Collections.sort()
-                        </code>
-                        ,{" "}
-                        <code className="bg-muted px-1 rounded">
-                          Arrays.sort()
-                        </code>
+                        {t("howItWorks.patternRecognition.nativeMethods.java")}
                       </li>
                     </ul>
                   </CardContent>
@@ -449,19 +367,43 @@ export default function HowItWorks() {
                 <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                   <CardHeader>
                     <CardTitle className="text-lg">
-                      Algorithm Patterns
+                      {t(
+                        "howItWorks.patternRecognition.algorithmPatterns.title"
+                      )}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground mb-2">
-                      Detects common algorithm implementations:
+                      {t(
+                        "howItWorks.patternRecognition.algorithmPatterns.description"
+                      )}
                     </p>
                     <ul className="space-y-1 text-sm text-muted-foreground ml-4 list-disc">
-                      <li>Binary search (left/right/mid variables)</li>
-                      <li>Merge sort (divide and conquer)</li>
-                      <li>Quick sort (partitioning patterns)</li>
-                      <li>Nested loops (quadratic complexity)</li>
-                      <li>Recursive backtracking</li>
+                      <li>
+                        {t(
+                          "howItWorks.patternRecognition.algorithmPatterns.items.0"
+                        )}
+                      </li>
+                      <li>
+                        {t(
+                          "howItWorks.patternRecognition.algorithmPatterns.items.1"
+                        )}
+                      </li>
+                      <li>
+                        {t(
+                          "howItWorks.patternRecognition.algorithmPatterns.items.2"
+                        )}
+                      </li>
+                      <li>
+                        {t(
+                          "howItWorks.patternRecognition.algorithmPatterns.items.3"
+                        )}
+                      </li>
+                      <li>
+                        {t(
+                          "howItWorks.patternRecognition.algorithmPatterns.items.4"
+                        )}
+                      </li>
                     </ul>
                   </CardContent>
                 </Card>
@@ -473,17 +415,18 @@ export default function HowItWorks() {
         {/* Example Walkthrough */}
         <section className="mb-12">
           <h2 className="mb-4 text-2xl font-semibold text-foreground animate-fade-up animate-once animate-duration-500">
-            Example Walkthrough: Binary Search
+            {t("howItWorks.exampleWalkthrough.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
             <p className="animate-fade-right animate-once animate-duration-500 animate-delay-100">
-              Let&apos;s trace how the analyzer processes a binary search
-              implementation:
+              {t("howItWorks.exampleWalkthrough.description")}
             </p>
             <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-200">
               <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
-                  <CardTitle className="text-lg">Input Code</CardTitle>
+                  <CardTitle className="text-lg">
+                    {t("howItWorks.exampleWalkthrough.inputCode")}
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <pre className="bg-muted p-4 rounded-lg overflow-x-auto text-sm font-mono">
@@ -503,39 +446,23 @@ export default function HowItWorks() {
             </div>
 
             <div className="space-y-3">
-              {[1, 2, 3, 4, 5].map((step) => {
-                const titles = [
-                  "Parsing",
-                  "Normalization",
-                  "CFG Building",
-                  "Bounds Analysis",
-                  "Evaluation",
-                ];
-                const descriptions = [
-                  "Identifies: function declaration, while loop, conditionals",
-                  "Converts to IR: FUNCTION_DEF, LOOP, CONDITIONAL nodes",
-                  "Creates graph with loop back edge",
-                  "Detects single loop, recognizes binary search markers (left/right/mid)",
-                  "Maps to O(log n) based on binary division pattern",
-                ];
-                return (
-                  <div
-                    key={step}
-                    className="flex gap-3 items-start animate-fade-left animate-once animate-duration-500"
-                    style={{ animationDelay: `${300 + step * 100}ms` }}
-                  >
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-sm flex-shrink-0">
-                      {step}
-                    </div>
-                    <div>
-                      <p className="font-semibold">{titles[step - 1]}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {descriptions[step - 1]}
-                      </p>
-                    </div>
+              {[1, 2, 3, 4, 5].map((step) => (
+                <div
+                  key={step}
+                  className="flex gap-3 items-start animate-fade-left animate-once animate-duration-500"
+                  style={{ animationDelay: `${300 + step * 100}ms` }}
+                >
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary dark:text-zinc-900 font-bold text-sm flex-shrink-0">
+                    {step}
                   </div>
-                );
-              })}
+                  <div>
+                    <p className="font-semibold">{stepTitles[step - 1]}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {stepDescriptions[step - 1]}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -543,22 +470,19 @@ export default function HowItWorks() {
         {/* Limitations and Design Decisions */}
         <section className="mb-12">
           <h2 className="mb-4 text-2xl font-semibold text-foreground animate-fade-up animate-once animate-duration-500">
-            Limitations and Design Decisions
+            {t("howItWorks.limitations.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
             <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-100">
               <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <CardTitle className="text-lg">
-                    Heuristic-Based Analysis
+                    {t("howItWorks.limitations.heuristicBased.title")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    The analyzer uses heuristic patterns rather than formal
-                    verification. This means it prioritizes speed and
-                    pedagogical clarity over exhaustive correctness. Results are
-                    best-effort worst-case estimates.
+                    {t("howItWorks.limitations.heuristicBased.description")}
                   </p>
                 </CardContent>
               </Card>
@@ -568,14 +492,14 @@ export default function HowItWorks() {
               <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <CardTitle className="text-lg">
-                    Pattern-Based Recognition
+                    {t("howItWorks.limitations.patternBasedRecognition.title")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Common algorithms are detected through naming conventions
-                    and structural patterns. Non-standard implementations may
-                    not be recognized correctly.
+                    {t(
+                      "howItWorks.limitations.patternBasedRecognition.description"
+                    )}
                   </p>
                 </CardContent>
               </Card>
@@ -585,14 +509,14 @@ export default function HowItWorks() {
               <Card className="hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <CardTitle className="text-lg">
-                    Simple Parsing Strategy
+                    {t("howItWorks.limitations.simpleParsingStrategy.title")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    The parsers use regex and keyword matching rather than full
-                    language parsers. This makes the system portable and fast,
-                    but may miss edge cases in complex code.
+                    {t(
+                      "howItWorks.limitations.simpleParsingStrategy.description"
+                    )}
                   </p>
                 </CardContent>
               </Card>
@@ -603,22 +527,25 @@ export default function HowItWorks() {
         {/* Next Steps */}
         <section className="mb-12 rounded-lg border border-border bg-muted/40 p-6 animate-fade-up animate-once animate-duration-700 animate-delay-500">
           <h2 className="mb-3 text-xl font-semibold text-foreground">
-            Ready to Try It?
+            {t("howItWorks.nextSteps.title")}
           </h2>
           <p className="mb-4 text-base leading-relaxed text-muted-foreground">
-            Now that you understand how the analyzer works, try it out with your
-            own code and see the complexity analysis in action.
+            {t("howItWorks.nextSteps.description")}
           </p>
           <div className="flex flex-wrap gap-4">
             <Button asChild variant="outline">
-              <Link href="/big-o-analyzer">Open Analyzer</Link>
+              <Link href="/big-o-analyzer">
+                {t("howItWorks.nextSteps.openAnalyzer")}
+              </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/complexity-types">View Complexity Types</Link>
+              <Link href="/complexity-types">
+                {t("howItWorks.nextSteps.viewComplexity")}
+              </Link>
             </Button>
             <Button asChild className="text-white">
               <Link href="/getting-started">
-                Getting Started
+                {t("howItWorks.nextSteps.gettingStarted")}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
