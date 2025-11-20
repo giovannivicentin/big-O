@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import image1 from "@/public/Big-O-Chart.png";
 import { useTranslation } from "@/hooks/use-translation";
 
 export default function ComplexityPage() {
@@ -83,12 +82,12 @@ export default function ComplexityPage() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-zinc-50 dark:bg-card">
+      <header className="border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out">
         <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
-          <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl animate-fade-up animate-once animate-duration-500 animate-delay-100">
             {t("complexityTypes.title")}
           </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed animate-fade-up animate-once animate-duration-500 animate-delay-200">
             {t("complexityTypes.subtitle")}
           </p>
         </div>
@@ -97,36 +96,51 @@ export default function ComplexityPage() {
       {/* Main Content */}
       <main className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
         {/* Introduction */}
-        <section className="mb-12">
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-300">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("complexityTypes.whatYouNeedToKnow")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>{t("complexityTypes.intro1")}</p>
-            <p>{t("complexityTypes.intro2")}</p>
-            <p>{t("complexityTypes.intro3")}</p>
+            {[0, 1, 2].map((idx) => (
+              <p
+                key={idx}
+                className="animate-fade-right animate-once animate-duration-500"
+                style={{ animationDelay: `${400 + idx * 100}ms` }}
+              >
+                {t(`complexityTypes.intro${idx + 1}`)}
+              </p>
+            ))}
           </div>
         </section>
 
         {/* Big O Explanation */}
-        <section className="mb-12">
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-500">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("complexityTypes.bestTitle")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>{t("complexityTypes.best1")}</p>
-            <p>{t("complexityTypes.best2")}</p>
+            {[1, 2].map((idx) => (
+              <p
+                key={idx}
+                className="animate-fade-right animate-once animate-duration-500"
+                style={{ animationDelay: `${600 + (idx - 1) * 100}ms` }}
+              >
+                {t(`complexityTypes.best${idx}`)}
+              </p>
+            ))}
           </div>
         </section>
 
         {/* How it works */}
-        <section className="mb-12">
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-700">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("complexityTypes.howItWorksTitle")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>{t("complexityTypes.howItWorks1")}</p>
-            <ul className="ml-6 list-disc space-y-2">
+            <p className="animate-fade-right animate-once animate-duration-500 animate-delay-[800ms]">
+              {t("complexityTypes.howItWorks1")}
+            </p>
+            <ul className="ml-6 list-disc space-y-2 animate-fade-right animate-once animate-duration-500 animate-delay-[900ms]">
               <li>
                 <strong>O</strong> {t("complexityTypes.howItWorksO")}
               </li>
@@ -134,21 +148,28 @@ export default function ComplexityPage() {
                 <strong>n</strong> {t("complexityTypes.howItWorksN")}
               </li>
             </ul>
-            <p>{t("complexityTypes.howItWorks2")}</p>
-            <p>{t("complexityTypes.howItWorks3")}</p>
+            <p className="animate-fade-right animate-once animate-duration-500 animate-delay-[1000ms]">
+              {t("complexityTypes.howItWorks2")}
+            </p>
+            <p className="animate-fade-right animate-once animate-duration-500 animate-delay-[1100ms]">
+              {t("complexityTypes.howItWorks3")}
+            </p>
           </div>
         </section>
 
         {/* Complexity Types */}
         <section className="mb-12">
-          <h2 className="mb-6 text-2xl font-semibold text-foreground">
+          <h2 className="mb-6 text-2xl font-semibold text-foreground animate-fade-up animate-once animate-duration-500">
             {t("complexityTypes.typesTitle")}
           </h2>
           <div className="space-y-6">
-            {complexities.map((complexity) => (
+            {complexities.map((complexity, index) => (
               <div
                 key={complexity.name}
-                className={`rounded-lg border p-6 ${complexity.bgColor}`}
+                className={`rounded-lg border p-6 ${complexity.bgColor}
+                  animate-fade-up animate-once animate-duration-500
+                  hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out`}
+                style={{ animationDelay: `${200 + index * 100}ms` }}
               >
                 <div className="mb-3 flex items-center gap-3">
                   <h3 className={`text-xl font-bold ${complexity.color}`}>
@@ -180,20 +201,29 @@ export default function ComplexityPage() {
                 </div>
               </div>
             ))}
-            <div className="flex justify-center">
-              <Image src={image1} alt="Big O Chart" quality={100} priority />
+            <div className="flex justify-center animate-zoom-in animate-once animate-duration-700 animate-delay-[1000ms]">
+              <Image
+                src={"/Big-O-Chart.png"}
+                width={650}
+                height={400}
+                alt="Big O Chart"
+                quality={100}
+                priority
+                className="rounded-lg shadow-md"
+              />
             </div>
           </div>
         </section>
 
         {/* Best Practices */}
-        <section className="mb-12">
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-[1200ms]">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("complexityTypes.commonAlgorithmsTitle")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>{t("complexityTypes.commonAlgorithms1")}</p>
-            <p>{t("complexityTypes.commonAlgorithms2")}</p>
+            {[1, 2].map((idx) => (
+              <p key={idx}>{t(`complexityTypes.commonAlgorithms${idx}`)}</p>
+            ))}
             <ul className="ml-6 list-disc space-y-2">
               <li>
                 <strong>Quick Sort</strong>: {t("complexityTypes.quickSort")}
@@ -213,19 +243,19 @@ export default function ComplexityPage() {
         </section>
 
         {/* Why it matters */}
-        <section className="mb-12">
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-[1400ms]">
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
             {t("complexityTypes.whyItMattersTitle")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>{t("complexityTypes.whyItMatters1")}</p>
-            <p>{t("complexityTypes.whyItMatters2")}</p>
-            <p>{t("complexityTypes.whyItMatters3")}</p>
+            {[1, 2, 3].map((idx) => (
+              <p key={idx}>{t(`complexityTypes.whyItMatters${idx}`)}</p>
+            ))}
           </div>
         </section>
 
         {/* Conclusion */}
-        <section className="rounded-lg border border-border bg-muted/30 p-6">
+        <section className="rounded-lg border border-border bg-muted/30 p-6 animate-fade-up animate-once animate-duration-700 animate-delay-[1600ms]">
           <h2 className="mb-3 text-xl font-semibold text-foreground">
             {t("complexityTypes.conclusionTitle")}
           </h2>
@@ -236,7 +266,7 @@ export default function ComplexityPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-muted/20">
+      <footer className="border-t border-border bg-muted/20 animate-fade-up animate-once animate-duration-500 animate-delay-[1800ms]">
         <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12">
           <p className="text-center text-sm text-muted-foreground">
             {t("complexityTypes.footerText")}

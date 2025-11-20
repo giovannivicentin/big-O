@@ -11,14 +11,14 @@ import {
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
-import { 
-  HelpCircle, 
-  MessageSquare, 
-  Github, 
-  Linkedin, 
-  ArrowRight, 
-  User, 
-  Users, 
+import {
+  HelpCircle,
+  MessageSquare,
+  Github,
+  Linkedin,
+  ArrowRight,
+  User,
+  Users,
 } from "lucide-react";
 
 export default function Contact() {
@@ -44,16 +44,16 @@ export default function Contact() {
   return (
     <article className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-zinc-50 dark:bg-card">
+      <header className="border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-12">
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+            <h1 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl animate-fade-up animate-once animate-duration-500 animate-delay-100">
               {t("contact.title")}
             </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed">
+            <p className="text-xl text-muted-foreground leading-relaxed animate-fade-up animate-once animate-duration-500 animate-delay-200">
               {t("contact.subtitle")}
             </p>
-            <p className="mt-4 text-base text-muted-foreground">
+            <p className="mt-4 text-base text-muted-foreground animate-fade-up animate-once animate-duration-500 animate-delay-300">
               {t("contact.description")}
             </p>
           </div>
@@ -63,9 +63,9 @@ export default function Contact() {
       {/* Main Content */}
       <main className="mx-auto max-w-6xl px-6 py-12 sm:px-8 lg:px-12">
         {/* Creators Section */}
-        <section className="mb-12">
+        <section className="mb-12 animate-fade-up animate-once animate-duration-500 animate-delay-[400ms]">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4 animate-zoom-in animate-once animate-duration-500 animate-delay-500">
               <Users className="h-8 w-8 text-primary" />
             </div>
             <h2 className="text-3xl font-bold text-foreground mb-2">
@@ -80,7 +80,8 @@ export default function Contact() {
             {creators.map((creator, index) => (
               <Card
                 key={index}
-                className="transition-all hover:shadow-lg hover:border-primary/20"
+                className="transition-all hover:shadow-lg hover:border-primary/20 hover:-translate-y-2 duration-300 ease-out animate-fade-up animate-once animate-duration-500"
+                style={{ animationDelay: `${600 + index * 150}ms` }}
               >
                 <CardHeader className="text-center pb-4">
                   <div className="mx-auto mb-4 relative h-20 w-20 overflow-hidden rounded-full border-2 border-primary/20">
@@ -138,10 +139,10 @@ export default function Contact() {
         </section>
 
         {/* Support & Resources Section */}
-        <section>
+        <section className="animate-fade-up animate-once animate-duration-500">
           <div className="grid gap-6 md:grid-cols-3">
             {/* Support Card */}
-            <Card className="transition-all hover:shadow-lg hover:border-primary/20">
+            <Card className="transition-all hover:shadow-lg hover:border-primary/20 hover:-translate-y-2 duration-300 ease-out animate-fade-up animate-once animate-duration-500 animate-delay-100">
               <CardHeader>
                 <div className="flex items-center gap-3 mb-2">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
@@ -172,7 +173,7 @@ export default function Contact() {
             </Card>
 
             {/* FAQ Card */}
-            <Card className="transition-all hover:shadow-lg hover:border-primary/20">
+            <Card className="transition-all hover:shadow-lg hover:border-primary/20 hover:-translate-y-2 duration-300 ease-out animate-fade-up animate-once animate-duration-500 animate-delay-200">
               <CardHeader>
                 <div className="flex items-center gap-3 mb-2">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
@@ -197,7 +198,7 @@ export default function Contact() {
             </Card>
 
             {/* Community Card */}
-            <Card className="transition-all hover:shadow-lg hover:border-primary/20">
+            <Card className="transition-all hover:shadow-lg hover:border-primary/20 hover:-translate-y-2 duration-300 ease-out animate-fade-up animate-once animate-duration-500 animate-delay-300">
               <CardHeader>
                 <div className="flex items-center gap-3 mb-2">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">

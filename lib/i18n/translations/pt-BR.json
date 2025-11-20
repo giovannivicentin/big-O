@@ -898,31 +898,31 @@
     "quickStart": {
       "title": "Início rápido",
       "description1": "Cole ou escreva seu algoritmo, selecione a linguagem e clique em Analisar. Em poucos instantes você vê a complexidade, uma explicação e sugestões.",
-      "tryAnalyzer": "Experimentar o analisador",
-      "learnHow": "Ver como funciona"
+      "tryAnalyzer": "Ir para o analisador",
+      "learnHow": "Como funciona"
     },
     "stepByStep": {
       "title": "Guia passo a passo",
       "step1": {
-        "title": "1. Selecione a linguagem",
+        "title": "Selecione a linguagem",
         "description": "Escolha JavaScript, Python ou Java."
       },
       "step2": {
-        "title": "2. Escreva ou cole seu código",
+        "title": "Escreva ou cole seu código",
         "description": "Use o editor integrado, com destaque de sintaxe e IntelliSense, para escrever sua solução."
       },
       "step3": {
-        "title": "3. Corrija erros de sintaxe",
+        "title": "Corrija erros de sintaxe",
         "description": "Verifique o contador de erros e corrija todos antes de analisar.",
         "validation": "Sem sintaxe válida não há análise confiável."
       },
       "step4": {
-        "title": "4. Clique em Analisar",
+        "title": "Clique em Analisar",
         "description": "O pipeline de análise é executado e gera a classificação de complexidade.",
         "note": "Tudo acontece em milissegundos, direto no navegador."
       },
       "step5": {
-        "title": "5. Revise o resultado",
+        "title": "Revise o resultado",
         "description": "Veja a complexidade de pior caso, a explicação e as sugestões para possíveis melhorias.",
         "worstCase": "Complexidade do pior caso (Big O)",
         "explanation": "Texto explicando como a complexidade foi inferida",
