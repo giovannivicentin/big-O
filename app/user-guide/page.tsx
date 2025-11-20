@@ -22,7 +22,7 @@ import { useTranslation } from "@/hooks/use-translation";
 export default function UserGuide() {
   const { t, tArray } = useTranslation();
 
-  // Safely get feature arrays (avoid "Object is possibly undefined")
+  // Arrays from i18n (with safe fallbacks)
   const jsFeatures =
     (tArray("userGuide.languageSelection.javascript.features") as string[]) ??
     [];
@@ -31,7 +31,36 @@ export default function UserGuide() {
   const javaFeatures =
     (tArray("userGuide.languageSelection.java.features") as string[]) ?? [];
 
-  // Footer text: string interpolations only (avoid JSX in t())
+  const analyzeButtonReasons =
+    (tArray("userGuide.runningAnalysis.analyzeButton.reasons") as string[]) ??
+    [];
+
+  const analysisProcessSteps =
+    (tArray("userGuide.runningAnalysis.analysisProcess.steps") as string[]) ??
+    [];
+
+  const suggestionsItems =
+    (tArray("userGuide.understandingResults.suggestions.items") as string[]) ??
+    [];
+
+  const buttonDisabledReasons =
+    (tArray("userGuide.troubleshooting.buttonDisabled.reasons") as string[]) ??
+    [];
+
+  const unexpectedComplexityReasons =
+    (tArray(
+      "userGuide.troubleshooting.unexpectedComplexity.reasons"
+    ) as string[]) ?? [];
+
+  const syntaxErrorsReasons =
+    (tArray("userGuide.troubleshooting.syntaxErrors.reasons") as string[]) ??
+    [];
+
+  const takesTooLongSolutions =
+    (tArray("userGuide.troubleshooting.takesTooLong.solutions") as string[]) ??
+    [];
+
+  // Footer text: string interpolation only
   const footerText = t("userGuide.footerText", {
     faq: t("userGuide.faqLink"),
     contact: t("userGuide.contactLink"),
@@ -65,55 +94,55 @@ export default function UserGuide() {
                   href="#interface-overview"
                   className="block text-primary hover:underline"
                 >
-                  1. Interface Overview
+                  {`1. ${t("userGuide.interfaceOverview.title")}`}
                 </Link>
                 <Link
                   href="#editor-features"
                   className="block text-primary hover:underline"
                 >
-                  2. Editor Features
+                  {`2. ${t("userGuide.editorFeatures.title")}`}
                 </Link>
                 <Link
                   href="#language-selection"
                   className="block text-primary hover:underline"
                 >
-                  3. Language Selection
+                  {`3. ${t("userGuide.languageSelection.title")}`}
                 </Link>
                 <Link
                   href="#theme-customization"
                   className="block text-primary hover:underline"
                 >
-                  4. Theme Customization
+                  {`4. ${t("userGuide.themeCustomization.title")}`}
                 </Link>
                 <Link
                   href="#running-analysis"
                   className="block text-primary hover:underline"
                 >
-                  5. Running Analysis
+                  {`5. ${t("userGuide.runningAnalysis.title")}`}
                 </Link>
                 <Link
                   href="#understanding-results"
                   className="block text-primary hover:underline"
                 >
-                  6. Understanding Results
+                  {`6. ${t("userGuide.understandingResults.title")}`}
                 </Link>
                 <Link
                   href="#common-scenarios"
                   className="block text-primary hover:underline"
                 >
-                  7. Common Scenarios
+                  {`7. ${t("userGuide.commonScenarios.title")}`}
                 </Link>
                 <Link
                   href="#troubleshooting"
                   className="block text-primary hover:underline"
                 >
-                  8. Troubleshooting
+                  {`8. ${t("userGuide.troubleshooting.title")}`}
                 </Link>
                 <Link
                   href="#best-practices"
                   className="block text-primary hover:underline"
                 >
-                  9. Best Practices
+                  {`9. ${t("userGuide.bestPractices.title")}`}
                 </Link>
               </nav>
             </CardContent>
@@ -467,52 +496,50 @@ export default function UserGuide() {
             {t("userGuide.runningAnalysis.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
+            {/* Analyze Button */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Play className="h-5 w-5" />
-                  Analyze Button
+                  {t("userGuide.runningAnalysis.analyzeButton.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Click the "Analyze" button in the control panel to start the
-                  analysis. The button will be disabled if:
+                  {t("userGuide.runningAnalysis.analyzeButton.description")}
                 </p>
                 <ul className="space-y-2 ml-6 list-disc text-sm text-muted-foreground">
-                  <li>There are syntax errors in your code</li>
-                  <li>Analysis is already in progress</li>
+                  {analyzeButtonReasons.map((reason, idx) => (
+                    <li key={idx}>{reason}</li>
+                  ))}
                 </ul>
               </CardContent>
             </Card>
 
+            {/* Analysis Process */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Sparkles className="h-5 w-5" />
-                  Analysis Process
+                  {t("userGuide.runningAnalysis.analysisProcess.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  During analysis, you'll see a loading spinner. The process
-                  typically completes in milliseconds and involves:
+                  {t("userGuide.runningAnalysis.analysisProcess.description")}
                 </p>
                 <ol className="space-y-2 ml-6 list-decimal text-sm text-muted-foreground">
-                  <li>Parsing your code into an Abstract Syntax Tree</li>
-                  <li>Normalizing to an Intermediate Representation</li>
-                  <li>Building a Control Flow Graph</li>
-                  <li>Analyzing loops and recursion patterns</li>
-                  <li>Evaluating complexity and generating results</li>
+                  {analysisProcessSteps.map((step, idx) => (
+                    <li key={idx}>{step}</li>
+                  ))}
                 </ol>
               </CardContent>
             </Card>
 
+            {/* Note */}
             <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 p-4 rounded-lg">
               <p className="text-sm text-blue-800 dark:text-blue-200">
-                <strong>Note:</strong> Analysis is performed entirely in your
-                browser. No code is sent to any server, ensuring your code
-                remains private and secure.
+                {t("userGuide.runningAnalysis.note")}
               </p>
             </div>
           </div>
@@ -524,87 +551,94 @@ export default function UserGuide() {
           className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
         >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
-            6. Understanding Results
+            {`6. ${t("userGuide.understandingResults.title")}`}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p>
-              After analysis completes, the results panel displays three key
-              sections:
-            </p>
+            <p>{t("userGuide.understandingResults.description")}</p>
 
+            {/* Worst-Case Complexity */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Worst-Case Complexity</CardTitle>
+                <CardTitle className="text-lg">
+                  {t("userGuide.understandingResults.worstCase.title")}
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-3">
-                  This is the Big-O notation representing the worst-case time
-                  complexity of your algorithm. The badge is color-coded:
+                  {t("userGuide.understandingResults.worstCase.description")}
                 </p>
                 <div className="grid gap-2 grid-cols-2 md:grid-cols-4">
                   <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-green-500 rounded"></div>
-                    <span className="text-xs">O(1), O(log n)</span>
+                    <div className="w-4 h-4 bg-green-500 rounded" />
+                    <span className="text-xs">
+                      {t("userGuide.understandingResults.worstCase.green")}
+                    </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-yellow-500 rounded"></div>
-                    <span className="text-xs">O(n)</span>
+                    <div className="w-4 h-4 bg-yellow-500 rounded" />
+                    <span className="text-xs">
+                      {t("userGuide.understandingResults.worstCase.yellow")}
+                    </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-orange-500 rounded"></div>
-                    <span className="text-xs">O(n log n), O(n²)</span>
+                    <div className="w-4 h-4 bg-orange-500 rounded" />
+                    <span className="text-xs">
+                      {t("userGuide.understandingResults.worstCase.orange")}
+                    </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-red-500 rounded"></div>
-                    <span className="text-xs">O(2ⁿ), O(n!)</span>
+                    <div className="w-4 h-4 bg-red-500 rounded" />
+                    <span className="text-xs">
+                      {t("userGuide.understandingResults.worstCase.red")}
+                    </span>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
+            {/* Explanation */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Explanation</CardTitle>
+                <CardTitle className="text-lg">
+                  {t("userGuide.understandingResults.explanation.title")}
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  A human-readable description explaining why your code has that
-                  particular complexity. This helps you understand the factors
-                  contributing to the complexity classification.
+                  {t("userGuide.understandingResults.explanation.description")}
                 </p>
               </CardContent>
             </Card>
 
+            {/* Suggestions */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg">
-                  Optimization Suggestions
+                  {t("userGuide.understandingResults.suggestions.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-3">
-                  Actionable recommendations to improve your algorithm's
-                  performance. Suggestions may include:
+                  {t("userGuide.understandingResults.suggestions.description")}
                 </p>
                 <ul className="space-y-1 ml-4 list-disc text-sm text-muted-foreground">
-                  <li>Using more efficient data structures</li>
-                  <li>Reducing nested loops</li>
-                  <li>Applying divide-and-conquer techniques</li>
-                  <li>Leveraging built-in optimized methods</li>
-                  <li>Eliminating redundant operations</li>
+                  {suggestionsItems.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
                 </ul>
               </CardContent>
             </Card>
 
+            {/* Reference */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Complexity Reference</CardTitle>
+                <CardTitle className="text-lg">
+                  {t("userGuide.understandingResults.reference.title")}
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  A visual reference showing all complexity classes from best
-                  (O(1)) to worst (O(n!)). This helps you understand where your
-                  algorithm stands relative to other complexity classes.
+                  {t("userGuide.understandingResults.reference.description")}
                 </p>
               </CardContent>
             </Card>
@@ -617,39 +651,18 @@ export default function UserGuide() {
           className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
         >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
-            7. Common Scenarios
+            {`7. ${t("userGuide.commonScenarios.title")}`}
           </h2>
           <div className="space-y-4">
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg">
-                  Analyzing a Single Function
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
-                  For best results, provide a complete function definition.
-                  Include:
-                </p>
-                <ul className="space-y-1 ml-4 list-disc text-sm text-muted-foreground">
-                  <li>Function signature with parameters</li>
-                  <li>Complete function body</li>
-                  <li>Return statements</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">
-                  Analyzing Multiple Functions
+                  {t("userGuide.commonScenarios.singleFunction.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  You can analyze multiple functions in one go. The analyzer
-                  will evaluate the overall complexity, typically focusing on
-                  the most complex operation or the main function's complexity.
+                  {t("userGuide.commonScenarios.singleFunction.description")}
                 </p>
               </CardContent>
             </Card>
@@ -657,14 +670,12 @@ export default function UserGuide() {
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg">
-                  Analyzing Classes (Java)
+                  {t("userGuide.commonScenarios.multipleFunctions.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  When analyzing Java classes, include the class definition and
-                  the methods you want analyzed. The analyzer will focus on the
-                  method implementations rather than class structure.
+                  {t("userGuide.commonScenarios.multipleFunctions.description")}
                 </p>
               </CardContent>
             </Card>
@@ -672,15 +683,27 @@ export default function UserGuide() {
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg">
-                  Analyzing Recursive Functions
+                  {t("userGuide.commonScenarios.javaClasses.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Recursive functions are automatically detected. Make sure the
-                  function name matches in both the definition and recursive
-                  calls. The analyzer will identify patterns like factorial
-                  (O(n!)) or exponential (O(2ⁿ)) recursion.
+                  {t("userGuide.commonScenarios.javaClasses.description")}
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">
+                  {t("userGuide.commonScenarios.recursiveFunctions.title")}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  {t(
+                    "userGuide.commonScenarios.recursiveFunctions.description"
+                  )}
                 </p>
               </CardContent>
             </Card>
@@ -693,103 +716,115 @@ export default function UserGuide() {
           className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
         >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
-            8. Troubleshooting
+            {`8. ${t("userGuide.troubleshooting.title")}`}
           </h2>
           <div className="space-y-4">
+            {/* Button disabled */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <AlertCircle className="h-5 w-5 text-orange-500" />
-                  Analysis Button is Disabled
+                  {t("userGuide.troubleshooting.buttonDisabled.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-2">
-                  <strong>Possible causes:</strong>
+                  <strong>
+                    {t("userGuide.troubleshooting.buttonDisabled.causes")}
+                  </strong>
                 </p>
                 <ul className="space-y-1 ml-4 list-disc text-sm text-muted-foreground">
-                  <li>
-                    Syntax errors in your code - check the error count in the
-                    editor header
-                  </li>
-                  <li>Analysis is already running - wait for it to complete</li>
-                  <li>Empty code - write some code before analyzing</li>
+                  {buttonDisabledReasons.map((reason, idx) => (
+                    <li key={idx}>{reason}</li>
+                  ))}
                 </ul>
                 <p className="text-sm text-muted-foreground mt-3">
-                  <strong>Solution:</strong> Fix all syntax errors and ensure
-                  your code is valid for the selected language.
+                  <strong>
+                    {t(
+                      "userGuide.troubleshooting.buttonDisabled.solutionLabel"
+                    ) ?? ""}
+                  </strong>{" "}
+                  {t("userGuide.troubleshooting.buttonDisabled.solution")}
                 </p>
               </CardContent>
             </Card>
 
+            {/* Unexpected complexity */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <AlertCircle className="h-5 w-5 text-orange-500" />
-                  Unexpected Complexity Result
+                  {t("userGuide.troubleshooting.unexpectedComplexity.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-2">
-                  <strong>Possible causes:</strong>
+                  <strong>
+                    {t("userGuide.troubleshooting.unexpectedComplexity.causes")}
+                  </strong>
                 </p>
                 <ul className="space-y-1 ml-4 list-disc text-sm text-muted-foreground">
-                  <li>Complex metaprogramming or dynamic code</li>
-                  <li>Highly abstracted code patterns</li>
-                  <li>Edge cases not covered by heuristics</li>
-                  <li>Code structure that doesn't match common patterns</li>
+                  {unexpectedComplexityReasons.map((reason, idx) => (
+                    <li key={idx}>{reason}</li>
+                  ))}
                 </ul>
                 <p className="text-sm text-muted-foreground mt-3">
-                  <strong>Solution:</strong> Simplify your code structure, use
-                  more explicit patterns, or manually verify the complexity. The
-                  analyzer provides best-effort estimates.
+                  <strong>
+                    {t(
+                      "userGuide.troubleshooting.unexpectedComplexity.solutionLabel"
+                    ) ?? ""}
+                  </strong>{" "}
+                  {t("userGuide.troubleshooting.unexpectedComplexity.solution")}
                 </p>
               </CardContent>
             </Card>
 
+            {/* Syntax errors */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <AlertCircle className="h-5 w-5 text-orange-500" />
-                  Syntax Errors Not Showing
+                  {t("userGuide.troubleshooting.syntaxErrors.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-2">
-                  <strong>Possible causes:</strong>
+                  <strong>
+                    {t("userGuide.troubleshooting.syntaxErrors.causes")}
+                  </strong>
                 </p>
                 <ul className="space-y-1 ml-4 list-disc text-sm text-muted-foreground">
-                  <li>JavaScript errors are shown by Monaco editor</li>
-                  <li>
-                    Python/Java use custom validators - errors may appear after
-                    typing
-                  </li>
-                  <li>Some syntax issues may not be caught immediately</li>
+                  {syntaxErrorsReasons.map((reason, idx) => (
+                    <li key={idx}>{reason}</li>
+                  ))}
                 </ul>
                 <p className="text-sm text-muted-foreground mt-3">
-                  <strong>Solution:</strong> Wait a moment after typing, or try
-                  clicking the Analyze button - it will show if there are
-                  blocking errors.
+                  <strong>
+                    {t(
+                      "userGuide.troubleshooting.syntaxErrors.solutionLabel"
+                    ) ?? ""}
+                  </strong>{" "}
+                  {t("userGuide.troubleshooting.syntaxErrors.solution")}
                 </p>
               </CardContent>
             </Card>
 
+            {/* Takes too long */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <AlertCircle className="h-5 w-5 text-orange-500" />
-                  Analysis Takes Too Long
+                  {t("userGuide.troubleshooting.takesTooLong.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Analysis should complete in milliseconds. If it takes longer,
-                  try:
+                  {t("userGuide.troubleshooting.takesTooLong.description")}
                 </p>
                 <ul className="space-y-1 ml-4 list-disc text-sm text-muted-foreground mt-2">
-                  <li>Reducing the code size</li>
-                  <li>Simplifying complex nested structures</li>
-                  <li>Refreshing the page if it seems stuck</li>
+                  {takesTooLongSolutions.map((solution, idx) => (
+                    <li key={idx}>{solution}</li>
+                  ))}
                 </ul>
               </CardContent>
             </Card>
@@ -802,22 +837,19 @@ export default function UserGuide() {
           className="mb-12 scroll-mt-8 animate-fade-up animate-once animate-duration-500"
         >
           <h2 className="mb-4 text-2xl font-semibold text-foreground">
-            9. Best Practices
+            {`9. ${t("userGuide.bestPractices.title")}`}
           </h2>
           <div className="space-y-4">
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-green-500" />
-                  Write Complete, Runnable Code
+                  {t("userGuide.bestPractices.completeCode.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Provide complete function definitions rather than code
-                  snippets. Include all necessary parameters, return statements,
-                  and control structures. This helps the analyzer understand the
-                  full context.
+                  {t("userGuide.bestPractices.completeCode.description")}
                 </p>
               </CardContent>
             </Card>
@@ -826,17 +858,12 @@ export default function UserGuide() {
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-green-500" />
-                  Use Descriptive Variable Names
+                  {t("userGuide.bestPractices.descriptiveNames.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  While not required, using meaningful variable names helps the
-                  analyzer recognize common algorithm patterns. For example,
-                  using <code className="bg-muted px-1 rounded">left</code>,{" "}
-                  <code className="bg-muted px-1 rounded">right</code>, and{" "}
-                  <code className="bg-muted px-1 rounded">mid</code> helps
-                  identify binary search.
+                  {t("userGuide.bestPractices.descriptiveNames.description")}
                 </p>
               </CardContent>
             </Card>
@@ -845,15 +872,12 @@ export default function UserGuide() {
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-green-500" />
-                  Focus on Core Algorithm Logic
+                  {t("userGuide.bestPractices.coreLogic.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Include the main algorithmic logic but you don't need helper
-                  functions, imports, or class definitions unless they're
-                  essential to the complexity. The analyzer focuses on the
-                  operations that affect time complexity.
+                  {t("userGuide.bestPractices.coreLogic.description")}
                 </p>
               </CardContent>
             </Card>
@@ -862,15 +886,12 @@ export default function UserGuide() {
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-green-500" />
-                  Verify Results Manually
+                  {t("userGuide.bestPractices.verifyManually.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  While the analyzer is accurate for common patterns, always
-                  verify results manually for complex or unusual code. Use the
-                  explanation and suggestions as guidance, but apply your own
-                  judgment.
+                  {t("userGuide.bestPractices.verifyManually.description")}
                 </p>
               </CardContent>
             </Card>
@@ -879,15 +900,12 @@ export default function UserGuide() {
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-green-500" />
-                  Use for Learning and Practice
+                  {t("userGuide.bestPractices.learning.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  The analyzer is excellent for learning, interview preparation,
-                  and understanding algorithm complexity. For production code,
-                  consider using formal verification tools or runtime profiling
-                  for more precise analysis.
+                  {t("userGuide.bestPractices.learning.description")}
                 </p>
               </CardContent>
             </Card>
@@ -934,12 +952,9 @@ export default function UserGuide() {
       {/* Footer */}
       <footer className="border-t border-border bg-muted/20 animate-fade-up animate-once animate-duration-500">
         <div className="mx-auto max-w-4xl px-6 py-8 sm:px-8 lg:px-12 space-y-2">
-          {/* Interpolated text (strings only) */}
           <p className="text-center text-sm text-muted-foreground">
             {footerText}
           </p>
-
-          {/* Actual links rendered as JSX */}
           <p className="text-center text-xs text-muted-foreground space-x-3">
             <Link href="/faq" className="text-primary hover:underline">
               {t("userGuide.faqLink")}
