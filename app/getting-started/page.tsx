@@ -50,7 +50,6 @@ export default function GettingStarted() {
         {/* Floating lines background */}
         <div className="absolute inset-0">
           <FloatingLines
-            linesGradient={["#00AC8C", "#005845", "#009776"]}
             enabledWaves={["bottom", "top"]}
             lineCount={[8, 5]}
             lineDistance={[8, 6]}

@@ -282,8 +282,16 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
   const targetParallaxRef = useRef<Vector2>(new Vector2(0, 0));
   const currentParallaxRef = useRef<Vector2>(new Vector2(0, 0));
 
+  const isDark = resolvedTheme === "dark";
+
+  // Auto-detect gradient colors based on theme if not explicitly provided
+  const effectiveGradient = linesGradient ?? (isDark
+    ? ["#00AC8C", "#005845", "#009776"]  // dark mode - teal/green
+    : ["#FF5373", "#FFA7BA", "#FF6889"]  // light mode - pink/coral
+  );
+
   // Auto-detect blend mode based on theme if not explicitly provided
-  const effectiveBlendMode = mixBlendMode ?? (resolvedTheme === "dark" ? "screen" : "multiply");
+  const effectiveBlendMode = mixBlendMode ?? (isDark ? "normal" : "difference");
 
   const getLineCount = (waveType: WaveType): number => {
     if (typeof lineCount === "number") return lineCount;
@@ -389,8 +397,8 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
       lineGradientCount: { value: 0 },
     };
 
-    if (linesGradient && linesGradient.length > 0) {
-      const stops = linesGradient.slice(0, MAX_GRADIENT_STOPS);
+    if (effectiveGradient && effectiveGradient.length > 0) {
+      const stops = effectiveGradient.slice(0, MAX_GRADIENT_STOPS);
       uniforms.lineGradientCount.value = stops.length;
 
       stops.forEach((hex, i) => {
@@ -519,7 +527,8 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
       }
     };
   }, [
-    linesGradient,
+    effectiveGradient,
+    resolvedTheme,
     enabledWaves,
     lineCount,
     lineDistance,

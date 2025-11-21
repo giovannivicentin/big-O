@@ -46,7 +46,6 @@ export default function HowItWorks() {
       <header className="relative border-b border-border bg-zinc-50 dark:bg-card animate-fade-down animate-once animate-duration-700 animate-ease-out overflow-hidden">
         <div className="absolute inset-0">
           <FloatingLines
-            linesGradient={["#00AC8C", "#005845", "#009776"]}
             enabledWaves={["top", "bottom"]}
             lineCount={[4, 3]}
             lineDistance={[8, 6]}
