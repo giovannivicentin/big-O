@@ -8,126 +8,154 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
+type Complexity =
+  | "O(1)"
+  | "O(log n)"
+  | "O(n)"
+  | "O(n log n)"
+  | "O(n²)"
+  | "O(2ⁿ)"
+  | "O(n!)";
+
 /**
- * Compute factorial for small n (used for O(n!))
+ * Factorial para n pequeno.
  */
 function factorial(n: number): number {
   if (n <= 1) return 1;
   let result = 1;
-  for (let i = 2; i <= n; i++) {
-    result *= i;
-  }
+  for (let i = 2; i <= n; i++) result *= i;
   return result;
 }
 
 /**
- * Generate chart data for a specific complexity using mathematically correct formulas.
- * Shows ACTUAL computed values (not normalized) with appropriate n ranges.
+ * Sempre n = 1..10 no eixo X.
+ */
+const BASE_N_VALUES: number[] = Array.from({ length: 10 }, (_, i) => i + 1);
+
+/**
+ * Quantos pontos a linha realmente desenha antes de “parar”.
+ * Para O(n!) paramos em 3, o resto é null (sem linha).
+ */
+const VISIBLE_POINTS_BY_COMPLEXITY: Record<Complexity, number> = {
+  "O(1)": 10,
+  "O(log n)": 10,
+  "O(n)": 10,
+  "O(n log n)": 10,
+  "O(n²)": 10,
+  "O(2ⁿ)": 6,
+  "O(n!)": 3,
+};
+
+/**
+ * Fórmulas “cruas” usadas para normalizar n log n, n² e 2ⁿ.
+ */
+const RAW_FORMULA_BY_COMPLEXITY: Record<Complexity, (n: number) => number> = {
+  "O(1)": () => 1,
+  "O(log n)": (n) => Math.log2(n + 1),
+  "O(n)": (n) => n,
+  "O(n log n)": (n) => n * Math.log2(n + 1),
+  "O(n²)": (n) => n * n,
+  "O(2ⁿ)": (n) => Math.pow(2, n),
+  "O(n!)": (n) => factorial(n),
+};
+
+function resolveComplexity(complexity: string): Complexity {
+  const known: Complexity[] = [
+    "O(1)",
+    "O(log n)",
+    "O(n)",
+    "O(n log n)",
+    "O(n²)",
+    "O(2ⁿ)",
+    "O(n!)",
+  ];
+  return (
+    known.includes(complexity as Complexity) ? complexity : "O(n)"
+  ) as Complexity;
+}
+
+/**
+ * Gera os dados do gráfico:
  *
- * Formulas used:
- * - O(1):       y = 1
- * - O(log n):   y = log2(n)
- * - O(n):       y = n
- * - O(n log n): y = n * log2(n)
- * - O(n²):      y = n²
- * - O(2ⁿ):     y = 2^n
- * - O(n!):      y = n!
+ * - O(1), O(log n), O(n) → mantêm exatamente o comportamento que você curtiu.
+ * - O(n!) → usa [1.11, 10, 100] em n=1,2,3 e some depois.
+ * - O(n log n), O(n²), O(2ⁿ) → usam fórmulas reais e são normalizados para [1, 100]
+ *   para ficar com o shape parecido com o gráfico de referência:
+ *   - O(n log n): curva suave acima de linear.
+ *   - O(n²): parabólica, mais inclinada.
+ *   - O(2ⁿ): bem flat no início e explode perto do final.
  */
 function generateChartData(complexity: string) {
-  // Define sample points for n based on complexity
-  // Each complexity uses a range that makes sense for a Y-axis up to ~10000
-  let nValues: number[];
+  const key = resolveComplexity(complexity);
+  const visiblePoints = VISIBLE_POINTS_BY_COMPLEXITY[key];
 
-  switch (complexity) {
-    case "O(1)":
-      // Constant - any range works, use 0-100 for visibility
-      nValues = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
-      break;
-    case "O(log n)":
-      // Logarithmic - use large n values to show the flattening curve
-      // log2(10000) ≈ 13.29, so we scale the result
-      nValues = [1, 10, 100, 500, 1000, 2000, 3000, 5000, 7000, 10000];
-      break;
-    case "O(n)":
-      // Linear - n goes up to 10000
-      nValues = [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000];
-      break;
-    case "O(n log n)":
-      // Linearithmic - n up to ~720 gives y ≈ 10000
-      nValues = [1, 50, 100, 150, 200, 300, 400, 500, 600, 700];
-      break;
-    case "O(n²)":
-      // Quadratic - n up to 100 gives y = 10000
-      nValues = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
-      break;
-    case "O(2ⁿ)":
-      // Exponential - n up to ~13 gives y ≈ 8192
-      nValues = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
-      break;
-    case "O(n!)":
-      // Factorial - n up to 7 gives y = 5040, n=8 gives 40320
-      nValues = [1, 2, 3, 4, 5, 6, 7];
-      break;
-    default:
-      nValues = [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000];
+  // Casos que você já aprovou: mantemos como estavam
+  if (
+    key === "O(1)" ||
+    key === "O(log n)" ||
+    key === "O(n)" ||
+    key === "O(n!)"
+  ) {
+    return BASE_N_VALUES.map((n, index) => {
+      if (key === "O(n!)") {
+        // n! especial: n=1..3 com valores explícitos, depois some
+        if (index >= visiblePoints) {
+          return { n, operations: null as unknown as number };
+        }
+        const values = [1.11, 10, 100];
+        const y = values[index];
+        return { n, operations: Number(y.toFixed(2)) };
+      }
+
+      // O(1), O(log n), O(n) – escala manual que você gostou
+      let y: number;
+      if (key === "O(1)") {
+        y = 20; // constante
+      } else if (key === "O(log n)") {
+        y = Math.log2(n + 1) * 8; // curva baixa, nunca chega perto de 100
+      } else {
+        // O(n)
+        y = n * 10; // 10,20,...,100
+      }
+
+      if (y > 100) y = 100;
+      if (y < 0) y = 0;
+
+      return {
+        n,
+        operations: Number(y.toFixed(2)),
+      };
+    });
   }
 
-  // Compute actual y values using the correct mathematical formula
-  const data = nValues.map((n) => {
-    let y: number;
+  // Aqui entram os três que queremos corrigir:
+  // O(n log n), O(n²), O(2ⁿ)
 
-    switch (complexity) {
-      case "O(1)":
-        // Constant: y = 1 (scaled to 100 for visibility)
-        y = 100;
-        break;
+  const formula = RAW_FORMULA_BY_COMPLEXITY[key];
+  const usedN = BASE_N_VALUES.slice(0, visiblePoints);
+  const rawValues = usedN.map((n) => formula(n));
 
-      case "O(log n)":
-        // Logarithmic: y = log2(n)
-        // Scale by 750 so log2(10000) ≈ 13.29 * 750 ≈ 9967
-        y = n <= 0 ? 0 : Math.log2(n) * 750;
-        break;
+  const minRaw = Math.min(...rawValues);
+  const maxRaw = Math.max(...rawValues);
+  const range = maxRaw - minRaw || 1;
 
-      case "O(n)":
-        // Linear: y = n
-        y = n;
-        break;
-
-      case "O(n log n)":
-        // Linearithmic: y = n * log2(n)
-        // At n=700, y = 700 * log2(700) ≈ 700 * 9.45 ≈ 6615
-        y = n <= 0 ? 0 : n * Math.log2(n);
-        break;
-
-      case "O(n²)":
-        // Quadratic: y = n²
-        // At n=100, y = 10000
-        y = n * n;
-        break;
-
-      case "O(2ⁿ)":
-        // Exponential: y = 2^n
-        // At n=13, y = 8192
-        y = Math.pow(2, n);
-        break;
-
-      case "O(n!)":
-        // Factorial: y = n!
-        // At n=7, y = 5040
-        y = factorial(n);
-        break;
-
-      default:
-        y = n;
+  return BASE_N_VALUES.map((n, index) => {
+    if (index < visiblePoints) {
+      const raw = rawValues[index];
+      // normaliza para (1 .. 100) preservando a forma da curva
+      const norm = ((raw - minRaw) / range) * 99 + 1;
+      return {
+        n,
+        operations: Number(norm.toFixed(2)),
+      };
     }
 
+    // mantém X, mas quebra a linha depois dos pontos visíveis
     return {
       n,
-      operations: Number(y.toFixed(2)),
+      operations: null as unknown as number,
     };
   });
-
-  return data;
 }
 
 const getComplexityColor = (complexity: string) => {
@@ -156,27 +184,26 @@ interface ComplexityChartProps {
 }
 
 export function ComplexityChart({ detectedComplexity }: ComplexityChartProps) {
-  const chartData = generateChartData(detectedComplexity);
-  const color = getComplexityColor(detectedComplexity);
+  const complexityKey = resolveComplexity(detectedComplexity);
+  const chartData = generateChartData(complexityKey);
+  const color = getComplexityColor(complexityKey);
 
   const chartConfig = {
     operations: {
-      label: detectedComplexity,
-      color: color,
+      label: complexityKey,
+      color,
     },
   } satisfies ChartConfig;
 
   return (
-    <ChartContainer config={chartConfig} className="h-[200px] sm:h-[250px] w-full">
+    <ChartContainer
+      config={chartConfig}
+      className="h-[200px] sm:h-[250px] w-full"
+    >
       <LineChart
         accessibilityLayer
         data={chartData}
-        margin={{
-          left: 0,
-          right: 12,
-          top: 12,
-          bottom: 12,
-        }}
+        margin={{ left: 0, right: 12, top: 12, bottom: 12 }}
       >
         <CartesianGrid vertical={false} strokeDasharray="3 3" />
         <XAxis
@@ -196,18 +223,15 @@ export function ComplexityChart({ detectedComplexity }: ComplexityChartProps) {
           axisLine={false}
           tickMargin={8}
           width={45}
-          domain={[0, 10000]}
+          domain={[0, 100]}
           label={{
-            value: "ops",
+            value: "relative cost",
             angle: -90,
             position: "insideLeft",
             className: "fill-muted-foreground text-xs",
           }}
         />
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent />}
-        />
+        <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
         <Line
           dataKey="operations"
           type="monotone"
@@ -215,6 +239,7 @@ export function ComplexityChart({ detectedComplexity }: ComplexityChartProps) {
           strokeWidth={3}
           dot={false}
           activeDot={{ r: 4 }}
+          connectNulls={false}
         />
       </LineChart>
     </ChartContainer>
