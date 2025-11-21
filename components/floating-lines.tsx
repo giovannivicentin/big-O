@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Scene,
   OrthographicCamera,
@@ -274,6 +274,7 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
   mixBlendMode,
 }) => {
   const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const targetMouseRef = useRef<Vector2>(new Vector2(-1000, -1000));
   const currentMouseRef = useRef<Vector2>(new Vector2(-1000, -1000));
@@ -282,7 +283,13 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
   const targetParallaxRef = useRef<Vector2>(new Vector2(0, 0));
   const currentParallaxRef = useRef<Vector2>(new Vector2(0, 0));
 
-  const isDark = resolvedTheme === "dark";
+  // Track when component is mounted to avoid hydration mismatch
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Use dark theme as default during SSR to avoid hydration mismatch
+  const isDark = mounted ? resolvedTheme === "dark" : true;
 
   // Auto-detect gradient colors based on theme if not explicitly provided
   const effectiveGradient = linesGradient ?? (isDark
@@ -527,6 +534,7 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
       }
     };
   }, [
+    mounted,
     effectiveGradient,
     resolvedTheme,
     enabledWaves,
