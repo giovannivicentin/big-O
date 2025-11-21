@@ -9,6 +9,8 @@
     "explanation": "Explanation",
     "optimizationSuggestions": "Optimization Suggestions",
     "complexityReference": "Complexity Reference",
+    "complexityVisualization": "Growth Rate Visualization",
+    "chartDescription": "How operations scale with input size (n)",
     "errors": "Errors",
     "error": "Error",
     "fixErrorsBeforeAnalyzing": "Fix {count} syntax error{plural} before analyzing",
