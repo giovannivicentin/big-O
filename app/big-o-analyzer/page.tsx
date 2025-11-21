@@ -15,8 +15,10 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Settings, GripVertical, Sparkles } from "lucide-react";
+import { Settings, GripVertical, Sparkles, Search } from "lucide-react";
 import Loader from "@/components/ui/loader";
+import FloatingLines from "@/components/floating-lines";
+import { ComplexityChart } from "@/components/complexity-chart";
 import type { Language, Analysis } from "../../lib/types";
 import { COMPLEXITY_LEVELS } from "../../lib/constants";
 import { AnalysisPipeline } from "../../lib/analysis/pipeline";
@@ -237,9 +239,16 @@ function AnalysisPanel({
       className={`${isMobile ? "w-full" : ""} p-3 sm:p-6`}
     >
       {!analysis && !isAnalyzing && (
-        <div className="flex items-center justify-center h-full min-h-[200px] text-center">
+        <div className="flex items-center justify-center h-full min-h-[200px] text-center animate-fade-up animate-once animate-duration-500">
           <div>
-            <div className="text-4xl sm:text-6xl mb-4">🔍</div>
+            <div className="flex items-center justify-center mb-4">
+              <div className="p-4 sm:p-6 rounded-full bg-primary/10 dark:bg-primary/20">
+                <Search
+                  className="h-8 w-8 sm:h-12 sm:w-12 text-primary"
+                  strokeWidth={1.5}
+                />
+              </div>
+            </div>
             <h3 className="text-base sm:text-lg font-semibold mb-2">
               {t("common.readyToAnalyze")}
             </h3>
@@ -261,7 +270,7 @@ function AnalysisPanel({
 
       {analysis && !isAnalyzing && (
         <div className="space-y-4 sm:space-y-6">
-          <Card>
+          <Card className="animate-fade-up animate-once animate-duration-500 animate-delay-100">
             <CardHeader>
               <CardTitle className="text-base sm:text-lg">
                 {t("common.worstCaseComplexity")}
@@ -279,7 +288,21 @@ function AnalysisPanel({
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="animate-fade-up animate-once animate-duration-500 animate-delay-150">
+            <CardHeader>
+              <CardTitle className="text-base sm:text-lg">
+                {t("common.complexityVisualization") || "Complexity Visualization"}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ComplexityChart detectedComplexity={analysis.complexity} />
+              <p className="text-xs text-muted-foreground mt-2 text-center">
+                {t("common.chartDescription") || "Growth rate comparison • Detected complexity highlighted"}
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="animate-fade-up animate-once animate-duration-500 animate-delay-200">
             <CardHeader>
               <CardTitle className="text-base sm:text-lg">
                 {t("common.explanation")}
@@ -293,7 +316,7 @@ function AnalysisPanel({
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="animate-fade-up animate-once animate-duration-500 animate-delay-300">
             <CardHeader>
               <CardTitle className="text-base sm:text-lg">
                 {t("common.optimizationSuggestions")}
@@ -318,7 +341,7 @@ function AnalysisPanel({
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="animate-fade-up animate-once animate-duration-500 animate-delay-[400ms]">
             <CardHeader>
               <CardTitle className="text-base sm:text-lg">
                 {t("common.complexityReference")}
@@ -528,9 +551,9 @@ export default function BigOAnalyzer() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <div className="border-b p-3 sm:p-4 bg-card">
+      <div className="border-b p-3 sm:p-4 bg-card/80 backdrop-blur-sm relative z-10 animate-fade-down animate-once animate-duration-500 animate-ease-out">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
+          <div className="animate-fade-up animate-once animate-duration-500 animate-delay-100">
             <h1 className="text-xl sm:text-2xl font-bold">
               {t("analyzer.title")}
             </h1>
@@ -538,7 +561,7 @@ export default function BigOAnalyzer() {
               {t("analyzer.subtitle")}
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-4 animate-fade-up animate-once animate-duration-500 animate-delay-200">
             <div className="flex items-center gap-2">
               <Settings className="h-4 w-4 hidden sm:block" />
               <Select value={language} onValueChange={handleLanguageChange}>
@@ -590,7 +613,9 @@ export default function BigOAnalyzer() {
       </div>
 
       <div
-        className={`${isMobile ? "flex flex-col" : "flex"} relative w-full`}
+        className={`${
+          isMobile ? "flex flex-col" : "flex"
+        } relative w-full z-10 animate-fade-up animate-once animate-duration-700 animate-delay-300`}
         ref={containerRef}
       >
         <EditorPanel
