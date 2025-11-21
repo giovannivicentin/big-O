@@ -291,13 +291,13 @@ function AnalysisPanel({
           <Card className="animate-fade-up animate-once animate-duration-500 animate-delay-150">
             <CardHeader>
               <CardTitle className="text-base sm:text-lg">
-                {t("common.complexityVisualization") || "Complexity Visualization"}
+                {t("common.complexityVisualization")}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <ComplexityChart detectedComplexity={analysis.complexity} />
-              <p className="text-xs text-muted-foreground mt-2 text-center">
-                {t("common.chartDescription") || "Growth rate comparison • Detected complexity highlighted"}
+              <p className="text-xs text-muted-foreground mt-3 text-center">
+                {t("common.chartDescription")}
               </p>
             </CardContent>
           </Card>
