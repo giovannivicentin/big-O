@@ -34,15 +34,20 @@ const BASE_N_VALUES: number[] = Array.from({ length: 10 }, (_, i) => i + 1);
 
 /**
  * Quantos pontos a linha realmente desenha antes de “parar”.
- * Para O(n!) paramos em 3, o resto é null (sem linha).
+ *
+ * Ordem de explosão (mais cedo → mais tarde):
+ *   O(n!)  → para em n=3
+ *   O(2ⁿ)  → para em n=5
+ *   O(n²)  → para em n=9
+ *   O(n log n), O(n), O(log n), O(1) → usam os 10 pontos
  */
 const VISIBLE_POINTS_BY_COMPLEXITY: Record<Complexity, number> = {
   "O(1)": 10,
   "O(log n)": 10,
   "O(n)": 10,
   "O(n log n)": 10,
-  "O(n²)": 10,
-  "O(2ⁿ)": 6,
+  "O(n²)": 9,
+  "O(2ⁿ)": 5,
   "O(n!)": 3,
 };
 
@@ -81,15 +86,15 @@ function resolveComplexity(complexity: string): Complexity {
  * - O(n!) → usa [1.11, 10, 100] em n=1,2,3 e some depois.
  * - O(n log n), O(n²), O(2ⁿ) → usam fórmulas reais e são normalizados para [1, 100]
  *   para ficar com o shape parecido com o gráfico de referência:
- *   - O(n log n): curva suave acima de linear.
- *   - O(n²): parabólica, mais inclinada.
- *   - O(2ⁿ): bem flat no início e explode perto do final.
+ *   - O(n log n): curva suave acima de linear (explode mais tarde).
+ *   - O(n²): parabólica, explode antes de O(n log n), depois de O(2ⁿ).
+ *   - O(2ⁿ): bem flat no início e explode por volta do meio do gráfico.
  */
 function generateChartData(complexity: string) {
   const key = resolveComplexity(complexity);
   const visiblePoints = VISIBLE_POINTS_BY_COMPLEXITY[key];
 
-  // Casos que você já aprovou: mantemos como estavam
+  // Casos já aprovados: O(1), O(log n), O(n), O(n!)
   if (
     key === "O(1)" ||
     key === "O(log n)" ||
@@ -107,7 +112,7 @@ function generateChartData(complexity: string) {
         return { n, operations: Number(y.toFixed(2)) };
       }
 
-      // O(1), O(log n), O(n) – escala manual que você gostou
+      // O(1), O(log n), O(n) – escala manual que você curtiu
       let y: number;
       if (key === "O(1)") {
         y = 20; // constante
@@ -128,9 +133,7 @@ function generateChartData(complexity: string) {
     });
   }
 
-  // Aqui entram os três que queremos corrigir:
-  // O(n log n), O(n²), O(2ⁿ)
-
+  // Aqui entram: O(n log n), O(n²), O(2ⁿ)
   const formula = RAW_FORMULA_BY_COMPLEXITY[key];
   const usedN = BASE_N_VALUES.slice(0, visiblePoints);
   const rawValues = usedN.map((n) => formula(n));
