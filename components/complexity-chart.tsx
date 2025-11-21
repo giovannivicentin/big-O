@@ -8,91 +8,127 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
-// Generate chart data for different complexity curves
-function generateChartData() {
-  const points = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+// Generate chart data for a specific complexity with proper curve shapes
+function generateChartData(complexity: string) {
+  // Use different n ranges and scaling to make each curve visually distinct
+  let points: number[];
+  let maxY = 100;
 
-  return points.map((n) => {
-    // Scale down values to fit nicely in the chart
-    const constant = 1;
-    const logarithmic = Math.log2(n) * 2;
-    const linear = n;
-    const linearithmic = n * Math.log2(n);
-    const quadratic = n * n;
-    const cubic = Math.min(n * n * n, 100); // Cap for visibility
-    const exponential = Math.min(Math.pow(2, n), 100); // Cap for visibility
-    const factorial = Math.min(
-      n <= 5 ? [1, 1, 2, 6, 24, 120][n] : 120,
-      100
-    ); // Cap for visibility
+  switch (complexity) {
+    case "O(1)":
+      points = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      break;
+    case "O(log n)":
+      points = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512];
+      break;
+    case "O(n)":
+      points = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      break;
+    case "O(n log n)":
+      points = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      break;
+    case "O(n²)":
+      points = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      break;
+    case "O(2ⁿ)":
+      points = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      break;
+    case "O(n!)":
+      points = [1, 2, 3, 4, 5, 6, 7];
+      break;
+    default:
+      points = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  }
+
+  return points.map((n, index) => {
+    let value: number;
+
+    switch (complexity) {
+      case "O(1)":
+        // Flat horizontal line
+        value = 10;
+        break;
+      case "O(log n)":
+        // Rises quickly at first, then bends and flattens
+        value = Math.log2(n) * 10;
+        break;
+      case "O(n)":
+        // Straight diagonal line
+        value = n * 10;
+        break;
+      case "O(n log n)":
+        // Slightly curved, above linear
+        value = n * Math.log2(n + 1) * 3;
+        break;
+      case "O(n²)":
+        // Parabola-like curve
+        value = n * n;
+        break;
+      case "O(2ⁿ)":
+        // Starts low, shoots up steeply
+        value = Math.pow(2, n) / 10;
+        break;
+      case "O(n!)": {
+        // Explosive growth - stays near bottom then shoots up
+        const factorials = [1, 1, 2, 6, 24, 120, 720, 5040];
+        value = factorials[n] / 50;
+        break;
+      }
+      default:
+        value = n * 10;
+    }
+
+    // Format the x-axis label based on complexity type
+    let xLabel: string | number;
+    if (complexity === "O(log n)") {
+      xLabel = n;
+    } else {
+      xLabel = n;
+    }
 
     return {
-      n,
-      "O(1)": constant,
-      "O(log n)": Number(logarithmic.toFixed(2)),
-      "O(n)": linear,
-      "O(n log n)": Number(linearithmic.toFixed(2)),
-      "O(n²)": quadratic,
-      "O(n³)": cubic,
-      "O(2ⁿ)": exponential,
-      "O(n!)": factorial,
+      n: xLabel,
+      index: index + 1,
+      operations: Number(value.toFixed(2)),
     };
   });
 }
 
-const chartData = generateChartData();
-
-const chartConfig = {
-  "O(1)": {
-    label: "O(1) - Constant",
-    color: "hsl(142, 76%, 36%)", // green-600
-  },
-  "O(log n)": {
-    label: "O(log n) - Logarithmic",
-    color: "hsl(217, 91%, 60%)", // blue-500
-  },
-  "O(n)": {
-    label: "O(n) - Linear",
-    color: "hsl(48, 96%, 53%)", // yellow-500
-  },
-  "O(n log n)": {
-    label: "O(n log n) - Linearithmic",
-    color: "hsl(25, 95%, 53%)", // orange-500
-  },
-  "O(n²)": {
-    label: "O(n²) - Quadratic",
-    color: "hsl(20, 79%, 45%)", // orange-600
-  },
-  "O(n³)": {
-    label: "O(n³) - Cubic",
-    color: "hsl(350, 89%, 60%)", // rose-500
-  },
-  "O(2ⁿ)": {
-    label: "O(2ⁿ) - Exponential",
-    color: "hsl(0, 84%, 60%)", // red-500
-  },
-  "O(n!)": {
-    label: "O(n!) - Factorial",
-    color: "hsl(0, 72%, 51%)", // red-600
-  },
-} satisfies ChartConfig;
+const getComplexityColor = (complexity: string) => {
+  switch (complexity) {
+    case "O(1)":
+      return "hsl(142, 76%, 36%)"; // green-600
+    case "O(log n)":
+      return "hsl(217, 91%, 60%)"; // blue-500
+    case "O(n)":
+      return "hsl(48, 96%, 53%)"; // yellow-500
+    case "O(n log n)":
+      return "hsl(25, 95%, 53%)"; // orange-500
+    case "O(n²)":
+      return "hsl(20, 79%, 45%)"; // orange-600
+    case "O(2ⁿ)":
+      return "hsl(0, 84%, 60%)"; // red-500
+    case "O(n!)":
+      return "hsl(0, 72%, 51%)"; // red-600
+    default:
+      return "hsl(240, 5%, 64%)"; // gray-500
+  }
+};
 
 interface ComplexityChartProps {
   detectedComplexity: string;
 }
 
 export function ComplexityChart({ detectedComplexity }: ComplexityChartProps) {
-  // Define all complexity keys
-  const allComplexities = [
-    "O(1)",
-    "O(log n)",
-    "O(n)",
-    "O(n log n)",
-    "O(n²)",
-    "O(n³)",
-    "O(2ⁿ)",
-    "O(n!)",
-  ];
+  const chartData = generateChartData(detectedComplexity);
+  const color = getComplexityColor(detectedComplexity);
+
+  const chartConfig = {
+    operations: {
+      label: detectedComplexity,
+      color: color,
+    },
+  } satisfies ChartConfig;
 
   return (
     <ChartContainer config={chartConfig} className="h-[200px] sm:h-[250px] w-full">
@@ -135,23 +171,14 @@ export function ComplexityChart({ detectedComplexity }: ComplexityChartProps) {
           cursor={false}
           content={<ChartTooltipContent />}
         />
-        {allComplexities.map((complexity) => {
-          const isDetected = complexity === detectedComplexity;
-          const config = chartConfig[complexity as keyof typeof chartConfig];
-
-          return (
-            <Line
-              key={complexity}
-              dataKey={complexity}
-              type="monotone"
-              stroke={config.color}
-              strokeWidth={isDetected ? 3 : 1}
-              strokeOpacity={isDetected ? 1 : 0.3}
-              dot={false}
-              activeDot={isDetected ? { r: 4 } : false}
-            />
-          );
-        })}
+        <Line
+          dataKey="operations"
+          type="monotone"
+          stroke={color}
+          strokeWidth={3}
+          dot={false}
+          activeDot={{ r: 4 }}
+        />
       </LineChart>
     </ChartContainer>
   );
