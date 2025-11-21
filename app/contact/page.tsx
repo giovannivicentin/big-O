@@ -49,7 +49,7 @@ export default function Contact() {
         <div className="absolute inset-0">
           <FloatingLines
             enabledWaves={["bottom", "top"]}
-            lineCount={[4, 3]}
+            lineCount={[10, 10]}
             lineDistance={[8, 6]}
             animationSpeed={0.5}
             interactive={false}
