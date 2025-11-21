@@ -98,7 +98,6 @@ export default function UserGuide() {
             animationSpeed={0.5}
             interactive={false}
             parallax={false}
-            mixBlendMode="screen"
             topWavePosition={undefined}
             middleWavePosition={undefined}
           />

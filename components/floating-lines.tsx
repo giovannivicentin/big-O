@@ -12,8 +12,7 @@ import {
   Vector2,
   Clock,
 } from "three";
-
-import "./FloatingLines.css";
+import { useTheme } from "next-themes";
 
 const vertexShader = `
 precision highp float;
@@ -272,8 +271,9 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
   mouseDamping = 0.05,
   parallax = true,
   parallaxStrength = 0.2,
-  mixBlendMode = "screen",
+  mixBlendMode,
 }) => {
+  const { resolvedTheme } = useTheme();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const targetMouseRef = useRef<Vector2>(new Vector2(-1000, -1000));
   const currentMouseRef = useRef<Vector2>(new Vector2(-1000, -1000));
@@ -281,6 +281,9 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
   const currentInfluenceRef = useRef<number>(0);
   const targetParallaxRef = useRef<Vector2>(new Vector2(0, 0));
   const currentParallaxRef = useRef<Vector2>(new Vector2(0, 0));
+
+  // Auto-detect blend mode based on theme if not explicitly provided
+  const effectiveBlendMode = mixBlendMode ?? (resolvedTheme === "dark" ? "screen" : "multiply");
 
   const getLineCount = (waveType: WaveType): number => {
     if (typeof lineCount === "number") return lineCount;
@@ -535,9 +538,9 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
   return (
     <div
       ref={containerRef}
-      className="floating-lines-container"
+      className="w-full h-full relative overflow-hidden"
       style={{
-        mixBlendMode,
+        mixBlendMode: effectiveBlendMode,
       }}
     />
   );

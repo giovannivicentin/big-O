@@ -57,7 +57,6 @@ export default function GettingStarted() {
             animationSpeed={0.8}
             interactive={false}
             parallax={false}
-            mixBlendMode="screen"
           />
         </div>
 

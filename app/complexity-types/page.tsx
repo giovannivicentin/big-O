@@ -93,7 +93,6 @@ export default function ComplexityPage() {
             animationSpeed={0.5}
             interactive={false}
             parallax={false}
-            mixBlendMode="screen"
           />
         </div>
         <div className="relative z-10 mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
