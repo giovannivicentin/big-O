@@ -12,7 +12,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
-import FloatingLines from "@/components/FloatingLines"; // ⬅️ novo import
+import FloatingLines from "@/components/floating-lines";
 
 const step2ExampleCode = `function binarySearch(sortedArr, target) {
   let left = 0;
