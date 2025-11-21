@@ -46,13 +46,13 @@ export default function GettingStarted() {
   return (
     <article className="min-h-screen bg-gradient-to-b from-background via-background to-muted/40">
       {/* Header */}
-      <div className="relative border-b border-border bg-zinc-100/90 dark:bg-card/95 backdrop-blur-sm animate-fade-down animate-once animate-duration-700 animate-ease-out overflow-hidden">
+      <div className="relative border-b border-border bg-zinc-50 dark:bg-card backdrop-blur-sm animate-fade-down animate-once animate-duration-700 animate-ease-out overflow-hidden">
         {/* Floating lines background */}
         <div className="absolute inset-0">
           <FloatingLines
-            enabledWaves={["bottom", "top"]}
-            lineCount={[8, 5]}
-            lineDistance={[8, 6]}
+            enabledWaves={["top", "middle"]}
+            lineCount={[30, 1]}
+            lineDistance={[100]}
             animationSpeed={0.8}
             interactive={false}
             parallax={false}
