@@ -20,7 +20,7 @@ import {
   FileCode,
   Network,
 } from "lucide-react";
-import FloatingLines from "@/components/FloatingLines";
+import FloatingLines from "@/components/floating-lines";
 
 export default function About() {
   const { t } = useTranslation();
