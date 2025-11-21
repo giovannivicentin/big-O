@@ -22,6 +22,7 @@ function factorial(n: number): number {
 
 /**
  * Generate chart data for a specific complexity using mathematically correct formulas.
+ * Shows ACTUAL computed values (not normalized) with appropriate n ranges.
  *
  * Formulas used:
  * - O(1):       y = 1
@@ -31,39 +32,60 @@ function factorial(n: number): number {
  * - O(n²):      y = n²
  * - O(2ⁿ):     y = 2^n
  * - O(n!):      y = n!
- *
- * Values are normalized to [0, 100] to fit the chart while preserving curve shape.
  */
 function generateChartData(complexity: string) {
-  // Define sample points for n
-  // Use consistent range for most complexities, smaller for factorial
+  // Define sample points for n based on complexity
+  // Each complexity uses a range that makes sense for a Y-axis up to ~10000
   let nValues: number[];
 
-  if (complexity === "O(n!)") {
-    // Factorial grows extremely fast, limit to n=1..8
-    nValues = [1, 2, 3, 4, 5, 6, 7, 8];
-  } else if (complexity === "O(2ⁿ)") {
-    // Exponential also grows fast, use n=1..10
-    nValues = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  } else {
-    // Standard range for polynomial and logarithmic
-    nValues = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  switch (complexity) {
+    case "O(1)":
+      // Constant - any range works, use 0-100 for visibility
+      nValues = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+      break;
+    case "O(log n)":
+      // Logarithmic - use large n values to show the flattening curve
+      // log2(10000) ≈ 13.29, so we scale the result
+      nValues = [1, 10, 100, 500, 1000, 2000, 3000, 5000, 7000, 10000];
+      break;
+    case "O(n)":
+      // Linear - n goes up to 10000
+      nValues = [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000];
+      break;
+    case "O(n log n)":
+      // Linearithmic - n up to ~720 gives y ≈ 10000
+      nValues = [1, 50, 100, 150, 200, 300, 400, 500, 600, 700];
+      break;
+    case "O(n²)":
+      // Quadratic - n up to 100 gives y = 10000
+      nValues = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+      break;
+    case "O(2ⁿ)":
+      // Exponential - n up to ~13 gives y ≈ 8192
+      nValues = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+      break;
+    case "O(n!)":
+      // Factorial - n up to 7 gives y = 5040, n=8 gives 40320
+      nValues = [1, 2, 3, 4, 5, 6, 7];
+      break;
+    default:
+      nValues = [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000];
   }
 
-  // Compute raw y values using the correct mathematical formula
-  const rawData = nValues.map((n) => {
+  // Compute actual y values using the correct mathematical formula
+  const data = nValues.map((n) => {
     let y: number;
 
     switch (complexity) {
       case "O(1)":
-        // Constant: y = 1 for all n
-        y = 1;
+        // Constant: y = 1 (scaled to 100 for visibility)
+        y = 100;
         break;
 
       case "O(log n)":
         // Logarithmic: y = log2(n)
-        // Note: log2(1) = 0, so we get [0, 1, 1.58, 2, 2.32, 2.58, 2.81, 3, 3.17, 3.32]
-        y = Math.log2(n);
+        // Scale by 750 so log2(10000) ≈ 13.29 * 750 ≈ 9967
+        y = n <= 0 ? 0 : Math.log2(n) * 750;
         break;
 
       case "O(n)":
@@ -73,24 +95,25 @@ function generateChartData(complexity: string) {
 
       case "O(n log n)":
         // Linearithmic: y = n * log2(n)
-        // For n=1, log2(1)=0, so y=0. For n=10, y=10*3.32=33.2
-        y = n * Math.log2(n);
+        // At n=700, y = 700 * log2(700) ≈ 700 * 9.45 ≈ 6615
+        y = n <= 0 ? 0 : n * Math.log2(n);
         break;
 
       case "O(n²)":
         // Quadratic: y = n²
+        // At n=100, y = 10000
         y = n * n;
         break;
 
       case "O(2ⁿ)":
         // Exponential: y = 2^n
-        // Values: [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+        // At n=13, y = 8192
         y = Math.pow(2, n);
         break;
 
       case "O(n!)":
         // Factorial: y = n!
-        // Values: [1, 2, 6, 24, 120, 720, 5040, 40320]
+        // At n=7, y = 5040
         y = factorial(n);
         break;
 
@@ -98,48 +121,13 @@ function generateChartData(complexity: string) {
         y = n;
     }
 
-    return { n, rawY: y };
-  });
-
-  // Find max y for normalization
-  const maxY = Math.max(...rawData.map(d => d.rawY));
-
-  // Normalize to [0, 10000] range while preserving curve shape
-  // For O(1), keep it flat at a visible level
-  const normalizedData = rawData.map(({ n, rawY }) => {
-    let normalizedY: number;
-
-    if (complexity === "O(1)") {
-      // Keep constant at 5000 for visibility
-      normalizedY = 5000;
-    } else if (maxY === 0) {
-      normalizedY = 0;
-    } else {
-      // Normalize to 0-10000 range
-      normalizedY = (rawY / maxY) * 10000;
-    }
-
     return {
       n,
-      operations: Number(normalizedY.toFixed(2)),
+      operations: Number(y.toFixed(2)),
     };
   });
 
-  /*
-   * Verification (sanity checks):
-   * For n = [1, 2, 4, 8, 16] with standard range:
-   *
-   * O(log n): [0, 1, 2, 3, 4] - rises quickly then flattens ✓
-   * O(n):     [1, 2, 4, 8, 16] - straight line ✓
-   * O(n log n): [0, 2, 8, 24, 64] - above O(n) ✓
-   * O(n²):   [1, 4, 16, 64, 256] - above O(n log n) ✓
-   * O(2ⁿ):  [2, 4, 16, 256, 65536] - explodes much faster ✓
-   * O(n!):   [1, 2, 24, 40320, 2.09e13] - explodes even faster ✓
-   *
-   * Order for large n: O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!)
-   */
-
-  return normalizedData;
+  return data;
 }
 
 const getComplexityColor = (complexity: string) => {
