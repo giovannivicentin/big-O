@@ -104,19 +104,19 @@ function generateChartData(complexity: string) {
   // Find max y for normalization
   const maxY = Math.max(...rawData.map(d => d.rawY));
 
-  // Normalize to [0, 100] range while preserving curve shape
+  // Normalize to [0, 10000] range while preserving curve shape
   // For O(1), keep it flat at a visible level
   const normalizedData = rawData.map(({ n, rawY }) => {
     let normalizedY: number;
 
     if (complexity === "O(1)") {
-      // Keep constant at 50 for visibility
-      normalizedY = 50;
+      // Keep constant at 5000 for visibility
+      normalizedY = 5000;
     } else if (maxY === 0) {
       normalizedY = 0;
     } else {
-      // Normalize to 0-100 range
-      normalizedY = (rawY / maxY) * 100;
+      // Normalize to 0-10000 range
+      normalizedY = (rawY / maxY) * 10000;
     }
 
     return {
@@ -207,8 +207,8 @@ export function ComplexityChart({ detectedComplexity }: ComplexityChartProps) {
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          width={35}
-          domain={[0, 100]}
+          width={45}
+          domain={[0, 10000]}
           label={{
             value: "ops",
             angle: -90,
