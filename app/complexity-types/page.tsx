@@ -87,7 +87,7 @@ export default function ComplexityPage() {
         <div className="absolute inset-0">
           <FloatingLines
             enabledWaves={["middle", "bottom", "top"]}
-            lineCount={[4, 3]}
+            lineCount={[1, 20, 30]}
             lineDistance={[8, 6]}
             animationSpeed={0.5}
             interactive={false}
