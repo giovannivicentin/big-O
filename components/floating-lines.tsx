@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Scene,
   OrthographicCamera,
@@ -12,8 +12,7 @@ import {
   Vector2,
   Clock,
 } from "three";
-
-import "./FloatingLines.css";
+import { useTheme } from "next-themes";
 
 const vertexShader = `
 precision highp float;
@@ -272,8 +271,10 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
   mouseDamping = 0.05,
   parallax = true,
   parallaxStrength = 0.2,
-  mixBlendMode = "screen",
+  mixBlendMode,
 }) => {
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const targetMouseRef = useRef<Vector2>(new Vector2(-1000, -1000));
   const currentMouseRef = useRef<Vector2>(new Vector2(-1000, -1000));
@@ -281,6 +282,23 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
   const currentInfluenceRef = useRef<number>(0);
   const targetParallaxRef = useRef<Vector2>(new Vector2(0, 0));
   const currentParallaxRef = useRef<Vector2>(new Vector2(0, 0));
+
+  // Track when component is mounted to avoid hydration mismatch
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Use dark theme as default during SSR to avoid hydration mismatch
+  const isDark = mounted ? resolvedTheme === "dark" : true;
+
+  // Auto-detect gradient colors based on theme if not explicitly provided
+  const effectiveGradient = linesGradient ?? (isDark
+    ? ["#00AC8C", "#005845", "#009776"]  // dark mode - teal/green
+    : ["#FF5373", "#FFA7BA", "#FF6889"]  // light mode - pink/coral
+  );
+
+  // Auto-detect blend mode based on theme if not explicitly provided
+  const effectiveBlendMode = mixBlendMode ?? (isDark ? "normal" : "difference");
 
   const getLineCount = (waveType: WaveType): number => {
     if (typeof lineCount === "number") return lineCount;
@@ -386,8 +404,8 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
       lineGradientCount: { value: 0 },
     };
 
-    if (linesGradient && linesGradient.length > 0) {
-      const stops = linesGradient.slice(0, MAX_GRADIENT_STOPS);
+    if (effectiveGradient && effectiveGradient.length > 0) {
+      const stops = effectiveGradient.slice(0, MAX_GRADIENT_STOPS);
       uniforms.lineGradientCount.value = stops.length;
 
       stops.forEach((hex, i) => {
@@ -516,7 +534,9 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
       }
     };
   }, [
-    linesGradient,
+    mounted,
+    effectiveGradient,
+    resolvedTheme,
     enabledWaves,
     lineCount,
     lineDistance,
@@ -535,9 +555,9 @@ const FloatingLines: React.FC<FloatingLinesProps> = ({
   return (
     <div
       ref={containerRef}
-      className="floating-lines-container"
+      className="w-full h-full relative overflow-hidden"
       style={{
-        mixBlendMode,
+        mixBlendMode: effectiveBlendMode,
       }}
     />
   );
