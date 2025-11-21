@@ -18,7 +18,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
-import FloatingLines from "@/components/FloatingLines";
+import FloatingLines from "@/components/floating-lines";
 
 export default function UserGuide() {
   const { t, tArray } = useTranslation();

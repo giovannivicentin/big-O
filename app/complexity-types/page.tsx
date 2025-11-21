@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useTranslation } from "@/hooks/use-translation";
-import FloatingLines from "@/components/FloatingLines";
+import FloatingLines from "@/components/floating-lines";
 
 export default function ComplexityPage() {
   const { t, tArray } = useTranslation();

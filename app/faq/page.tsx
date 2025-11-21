@@ -16,7 +16,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { useTranslation } from "@/hooks/use-translation";
-import FloatingLines from "@/components/FloatingLines";
+import FloatingLines from "@/components/floating-lines";
 
 export default function Faq() {
   const { t } = useTranslation();
