@@ -113,11 +113,23 @@
     },
     "howItWorks": {
       "title": "Como o Big O Analyzer funciona",
-      "subtitle": "Descubra o pipeline de análise em múltiplos estágios que alimenta o Big O Analyzer. Veja como transformamos seu código-fonte em uma análise de complexidade.",
+      "description": "Descubra o pipeline de análise em múltiplos estágios que alimenta o Big O Analyzer. Veja como transformamos seu código-fonte em uma análise de complexidade.",
       "overview": {
         "title": "Visão geral",
         "description1": "O Big O Analyzer usa um pipeline de análise estática para determinar a complexidade de tempo dos seus algoritmos. Diferente de ferramentas de profiling em tempo de execução, ele analisa o código sem executá-lo, fornecendo feedback instantâneo sobre a complexidade.",
         "description2": "O processo de análise é dividido em seis estágios principais, cada um construindo sobre o anterior até chegar a uma classificação final de complexidade. Esse design permite análise rápida, extensível e com suporte a múltiplas linguagens."
+      },
+      "step1": {
+        "title": "Escreva seu código",
+        "description": "Use o editor integrado para escrever ou colar seu algoritmo."
+      },
+      "step2": {
+        "title": "Selecione a linguagem",
+        "description": "Escolha entre JavaScript, Python ou Java."
+      },
+      "step3": {
+        "title": "Analisar",
+        "description": "Clique em Analisar e receba resultados instantâneos sobre a complexidade."
       },
       "pipeline": {
         "title": "O pipeline de análise",
