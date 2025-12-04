@@ -145,10 +145,6 @@ export class BoundsAnalyzer {
       }
 
       maxCallCount = Math.max(maxCallCount, callCount);
-
-      console.log(
-        `[Bounds] Function ${funcBody.name}: definition=${funcBody.definitionLine}, start=${funcBody.startLine}, end=${funcBody.endLine}, calls=${callCount}`
-      );
     }
 
     const codeLower = codeWithoutComments.toLowerCase();
@@ -159,8 +155,6 @@ export class BoundsAnalyzer {
       codeLower.includes("partition") ||
       codeLower.includes("math.floor") ||
       codeLower.includes("math.ceil");
-
-    console.log(`[Bounds] Has division: ${hasDivision}`);
 
     let type: RecursionInfo["type"] = "none";
     if (maxCallCount > 0) {
@@ -175,8 +169,6 @@ export class BoundsAnalyzer {
       }
     }
 
-    console.log(`[Bounds] Recursion type: ${type}, callCount: ${maxCallCount}`);
-
     return {
       type,
       callCount: maxCallCount,
@@ -184,6 +176,7 @@ export class BoundsAnalyzer {
     };
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   private extractFunctionNames(code: string, language: Language): string[] {
     const names: string[] = [];
 
