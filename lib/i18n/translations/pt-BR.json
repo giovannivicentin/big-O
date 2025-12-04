@@ -1046,6 +1046,14 @@
         "title": "Heurístico, não formal",
         "description": "O objetivo é ser rápido e útil para estudo, não provar matematicamente a complexidade."
       },
+      "patternBasedRecognition": {
+        "title": "Reconhecimento baseado em padrões",
+        "description": "Algoritmos comuns são detectados por convenções de nomenclatura e padrões estruturais. Implementações não padronizadas podem não ser reconhecidas corretamente."
+      },
+      "simpleParsingStrategy": {
+        "title": "Estratégia de parsing simplificada",
+        "description": "Os parsers usam regex e correspondência de palavras-chave em vez de parsers completos de linguagem. Isso torna o sistema portável e rápido, mas pode perder casos extremos em código complexo."
+      },
       "doesNotAnalyze": {
         "title": "O que não entra na análise",
         "items": [
