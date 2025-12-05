@@ -44,7 +44,7 @@ export default function GettingStarted() {
   });
 
   return (
-    <article className="min-h-screen bg-gradient-to-b from-background via-background to-muted/40">
+    <article className="min-h-screen bg-linear-to-b from-background via-background to-muted/40">
       {/* Header */}
       <div className="relative border-b border-border bg-zinc-50 dark:bg-card backdrop-blur-sm animate-fade-down animate-once animate-duration-700 animate-ease-out overflow-hidden">
         {/* Floating lines background */}
@@ -78,7 +78,7 @@ export default function GettingStarted() {
             {t("gettingStarted.quickStart.title")}
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-foreground">
-            <p className="animate-fade-right animate-once animate-duration-500 animate-delay-[400ms]">
+            <p className="animate-fade-right animate-once animate-duration-500 animate-delay-400">
               {t("gettingStarted.quickStart.description1")}
             </p>
             <div className="flex sm:gap-4 justify-between sm:justify-start mt-6 gap-1 animate-fade-up animate-once animate-duration-500 animate-delay-500">
@@ -186,7 +186,7 @@ export default function GettingStarted() {
             </div>
 
             {/* Step 4 */}
-            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-[400ms]">
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-400">
               <Card className="shadow-sm hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <div className="flex items-center gap-3">
@@ -366,7 +366,7 @@ export default function GettingStarted() {
               </Card>
             </div>
 
-            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-[400ms]">
+            <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-400">
               <Card className="shadow-sm hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
@@ -436,7 +436,7 @@ export default function GettingStarted() {
                 </Card>
               </div>
 
-              <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-[400ms]">
+              <div className="rounded-xl animate-fade-up animate-once animate-duration-500 animate-delay-400">
                 <Card className="shadow-sm h-full hover:-translate-y-2 hover:shadow-lg transition-all duration-300 ease-out">
                   <CardHeader>
                     <CardTitle className="text-lg">
