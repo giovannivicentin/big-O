@@ -46,6 +46,7 @@ export function CodeBlock({ language, code }: CodeBlockProps) {
   // Prevent hydration mismatch by ensuring resolvedTheme is defined before using it
   // During SSR and initial render, use dark theme as default
   // Only use resolvedTheme after component is mounted AND theme is resolved
+  // This ensures consistency between SSR and client-side hydration
   const isDark =
     mounted && resolvedTheme !== undefined ? resolvedTheme === "dark" : true; // Default to dark theme during SSR and before theme resolution
   const highlightStyle = isDark ? vscDarkPlus : vs;
