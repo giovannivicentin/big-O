@@ -6,6 +6,7 @@ export class ASTNormalizer {
     const irNodes: IRNode[] = [];
     let nodeId = 0;
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const traverse = (node: ASTNode, parentId?: string): string => {
       const currentId = `node_${nodeId++}`;
 
