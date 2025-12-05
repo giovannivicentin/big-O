@@ -43,10 +43,11 @@ export function CodeBlock({ language, code }: CodeBlockProps) {
     return langMap[lang] || "text";
   };
 
-  // Use dark theme as default during SSR to avoid hydration mismatch
-  // Only switch to resolved theme after mount AND when resolvedTheme is defined
+  // Prevent hydration mismatch by ensuring resolvedTheme is defined before using it
+  // During SSR and initial render, use dark theme as default
+  // Only use resolvedTheme after component is mounted AND theme is resolved
   const isDark =
-    mounted && resolvedTheme !== undefined ? resolvedTheme === "dark" : true;
+    mounted && resolvedTheme !== undefined ? resolvedTheme === "dark" : true; // Default to dark theme during SSR and before theme resolution
   const highlightStyle = isDark ? vscDarkPlus : vs;
 
   return (
