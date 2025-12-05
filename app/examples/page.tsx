@@ -521,7 +521,7 @@ public class BigONFactorial {
         <section className="animate-fade-down animate-once animate-duration-700 animate-ease-out">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-100 animate-fade-up animate-once animate-duration-500 animate-delay-100">
             <span className="inline-block h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-            Big O Reference • Python • JavaScript • Java
+            Big O Reference • JavaScript • Python • Java
           </div>
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl dark:text-zinc-50 animate-fade-up animate-once animate-duration-500 animate-delay-200">
             {t("examplesPage.title")}
@@ -678,8 +678,8 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeO1Python} />
               <CodeBlock language="JavaScript" code={codeO1JS} />
+              <CodeBlock language="Python" code={codeO1Python} />
               <CodeBlock language="Java" code={codeO1Java} />
             </div>
           </article>
@@ -698,8 +698,8 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeLogNPython} />
               <CodeBlock language="JavaScript" code={codeLogNJS} />
+              <CodeBlock language="Python" code={codeLogNPython} />
               <CodeBlock language="Java" code={codeLogNJava} />
             </div>
           </article>
@@ -718,8 +718,8 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeNPython} />
               <CodeBlock language="JavaScript" code={codeNJS} />
+              <CodeBlock language="Python" code={codeNPython} />
               <CodeBlock language="Java" code={codeNJava} />
             </div>
           </article>
@@ -738,8 +738,8 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeNLogNPython} />
               <CodeBlock language="JavaScript" code={codeNLogNJS} />
+              <CodeBlock language="Python" code={codeNLogNPython} />
               <CodeBlock language="Java" code={codeNLogNJava} />
             </div>
           </article>
@@ -758,8 +758,8 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeN2Python} />
               <CodeBlock language="JavaScript" code={codeN2JS} />
+              <CodeBlock language="Python" code={codeN2Python} />
               <CodeBlock language="Java" code={codeN2Java} />
             </div>
           </article>
@@ -778,8 +778,8 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={code2PowNPython} />
               <CodeBlock language="JavaScript" code={code2PowNJS} />
+              <CodeBlock language="Python" code={code2PowNPython} />
               <CodeBlock language="Java" code={code2PowNJava} />
             </div>
           </article>
@@ -798,8 +798,8 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeFactorialPython} />
               <CodeBlock language="JavaScript" code={codeFactorialJS} />
+              <CodeBlock language="Python" code={codeFactorialPython} />
               <CodeBlock language="Java" code={codeFactorialJava} />
             </div>
           </article>
