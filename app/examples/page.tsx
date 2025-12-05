@@ -328,7 +328,7 @@ public class BigON2 {
     }
 }`;
 
-  const code2PowNPython = `# O(2^n) - Subset Sum recursivo (usa/não usa cada elemento)
+  const code2PowNPython = `# O(2ⁿ) - Subset Sum recursivo (usa/não usa cada elemento)
 
 def subset_sum_exists(nums, target):
     def backtrack(index, current_sum):
@@ -353,7 +353,7 @@ def subset_sum_exists(nums, target):
 print(subset_sum_exists([3, 4, 5], 9))  # True
 print(subset_sum_exists([3, 4, 5], 2))  # False`;
 
-  const code2PowNJS = `// O(2^n) - Subset Sum recursivo
+  const code2PowNJS = `// O(2ⁿ) - Subset Sum recursivo
 
 function subsetSumExists(nums, target) {
   function backtrack(index, currentSum) {
@@ -383,7 +383,7 @@ function subsetSumExists(nums, target) {
 console.log(subsetSumExists([3, 4, 5], 9)); // true
 console.log(subsetSumExists([3, 4, 5], 2)); // false`;
 
-  const code2PowNJava = `// O(2^n) - Subset Sum recursivo
+  const code2PowNJava = `// O(2ⁿ) - Subset Sum recursivo
 
 public class BigO2PowerN {
     public static boolean subsetSumExists(int[] nums, int target) {
@@ -532,7 +532,7 @@ public class BigONFactorial {
         </section>
 
         {/* Overview */}
-        <section className="animate-fade-up animate-once animate-duration-500 animate-delay-400">
+        <section className="animate-fade-up animate-once animate-duration-500 animate-delay-[400ms]">
           <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800/70 dark:bg-zinc-900/60 sm:p-6 lg:shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300 ease-out">
             <h2 className="text-lg font-semibold text-zinc-900 sm:text-xl dark:text-zinc-50">
               {t("examplesPage.overview")}
@@ -764,7 +764,7 @@ public class BigONFactorial {
             </div>
           </article>
 
-          {/* O(2^n) */}
+          {/* O(2ⁿ) */}
           <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-1000">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
