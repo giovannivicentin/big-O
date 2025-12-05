@@ -44,7 +44,9 @@ export function CodeBlock({ language, code }: CodeBlockProps) {
   };
 
   // Use dark theme as default during SSR to avoid hydration mismatch
-  const isDark = mounted ? resolvedTheme === "dark" : true;
+  // Only switch to resolved theme after mount AND when resolvedTheme is defined
+  const isDark =
+    mounted && resolvedTheme !== undefined ? resolvedTheme === "dark" : true;
   const highlightStyle = isDark ? vscDarkPlus : vs;
 
   return (
