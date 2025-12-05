@@ -328,7 +328,7 @@ public class BigON2 {
     }
 }`;
 
-  const code2PowNPython = `# O(2^n) - Subset Sum recursivo (usa/não usa cada elemento)
+  const code2PowNPython = `# O(2ⁿ) - Subset Sum recursivo (usa/não usa cada elemento)
 
 def subset_sum_exists(nums, target):
     def backtrack(index, current_sum):
@@ -353,7 +353,7 @@ def subset_sum_exists(nums, target):
 print(subset_sum_exists([3, 4, 5], 9))  # True
 print(subset_sum_exists([3, 4, 5], 2))  # False`;
 
-  const code2PowNJS = `// O(2^n) - Subset Sum recursivo
+  const code2PowNJS = `// O(2ⁿ) - Subset Sum recursivo
 
 function subsetSumExists(nums, target) {
   function backtrack(index, currentSum) {
@@ -383,7 +383,7 @@ function subsetSumExists(nums, target) {
 console.log(subsetSumExists([3, 4, 5], 9)); // true
 console.log(subsetSumExists([3, 4, 5], 2)); // false`;
 
-  const code2PowNJava = `// O(2^n) - Subset Sum recursivo
+  const code2PowNJava = `// O(2ⁿ) - Subset Sum recursivo
 
 public class BigO2PowerN {
     public static boolean subsetSumExists(int[] nums, int target) {
@@ -521,7 +521,7 @@ public class BigONFactorial {
         <section className="animate-fade-down animate-once animate-duration-700 animate-ease-out">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-100 animate-fade-up animate-once animate-duration-500 animate-delay-100">
             <span className="inline-block h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-            Big O Reference • Python • JavaScript • Java
+            Big O Reference • JavaScript • Python • Java
           </div>
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl dark:text-zinc-50 animate-fade-up animate-once animate-duration-500 animate-delay-200">
             {t("examplesPage.title")}
@@ -678,14 +678,14 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeO1Python} />
               <CodeBlock language="JavaScript" code={codeO1JS} />
+              <CodeBlock language="Python" code={codeO1Python} />
               <CodeBlock language="Java" code={codeO1Java} />
             </div>
           </article>
 
           {/* O(log n) */}
-          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-[600ms]">
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-600">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 2. {t("examplesPage.ologn.name")}
@@ -698,8 +698,8 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeLogNPython} />
               <CodeBlock language="JavaScript" code={codeLogNJS} />
+              <CodeBlock language="Python" code={codeLogNPython} />
               <CodeBlock language="Java" code={codeLogNJava} />
             </div>
           </article>
@@ -718,14 +718,14 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeNPython} />
               <CodeBlock language="JavaScript" code={codeNJS} />
+              <CodeBlock language="Python" code={codeNPython} />
               <CodeBlock language="Java" code={codeNJava} />
             </div>
           </article>
 
           {/* O(n log n) */}
-          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-[800ms]">
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-800">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 4. {t("examplesPage.onlogn.name")}
@@ -738,14 +738,14 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeNLogNPython} />
               <CodeBlock language="JavaScript" code={codeNLogNJS} />
+              <CodeBlock language="Python" code={codeNLogNPython} />
               <CodeBlock language="Java" code={codeNLogNJava} />
             </div>
           </article>
 
           {/* O(n²) */}
-          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-[900ms]">
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-900">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 5. {t("examplesPage.on2.name")}
@@ -758,14 +758,14 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeN2Python} />
               <CodeBlock language="JavaScript" code={codeN2JS} />
+              <CodeBlock language="Python" code={codeN2Python} />
               <CodeBlock language="Java" code={codeN2Java} />
             </div>
           </article>
 
-          {/* O(2^n) */}
-          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-[1000ms]">
+          {/* O(2ⁿ) */}
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-1000">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 6. {t("examplesPage.o2n.name")}
@@ -778,14 +778,14 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={code2PowNPython} />
               <CodeBlock language="JavaScript" code={code2PowNJS} />
+              <CodeBlock language="Python" code={code2PowNPython} />
               <CodeBlock language="Java" code={code2PowNJava} />
             </div>
           </article>
 
           {/* O(n!) */}
-          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-[1100ms]">
+          <article className="space-y-4 animate-fade-up animate-once animate-duration-500 animate-delay-1100">
             <header>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
                 7. {t("examplesPage.onf.name")}
@@ -798,14 +798,14 @@ public class BigONFactorial {
               </p>
             </header>
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-              <CodeBlock language="Python" code={codeFactorialPython} />
               <CodeBlock language="JavaScript" code={codeFactorialJS} />
+              <CodeBlock language="Python" code={codeFactorialPython} />
               <CodeBlock language="Java" code={codeFactorialJava} />
             </div>
           </article>
         </section>
 
-        <footer className="mt-4 border-t border-zinc-200 pt-6 dark:border-zinc-800 animate-fade-up animate-once animate-duration-500 animate-delay-[1200ms]">
+        <footer className="mt-4 border-t border-zinc-200 pt-6 dark:border-zinc-800 animate-fade-up animate-once animate-duration-500 animate-delay-1200">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             {t("examplesPage.tip")}
           </p>

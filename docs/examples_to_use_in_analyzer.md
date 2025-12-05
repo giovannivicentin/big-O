@@ -406,12 +406,12 @@ public class BigON2 {
 
 ---
 
-## O(2^n) – Exponential Time (Subset Sum – naive)
+## O(2ⁿ) – Exponential Time (Subset Sum – naive)
 
 ### Python
 
 ```python
-# O(2^n) - Subset Sum recursivo (usa/não usa cada elemento)
+# O(2ⁿ) - Subset Sum recursivo (usa/não usa cada elemento)
 # Pior caso: explora todas as combinações possíveis
 
 def subset_sum_exists(nums, target):
@@ -441,7 +441,7 @@ print(subset_sum_exists([3, 4, 5], 2))  # False
 ### JavaScript
 
 ```js
-// O(2^n) - Subset Sum recursivo
+// O(2ⁿ) - Subset Sum recursivo
 // Pior caso: verifica todas as combinações
 
 function subsetSumExists(nums, target) {
@@ -468,7 +468,7 @@ console.log(subsetSumExists([3, 4, 5], 2)); // false
 ### Java
 
 ```java
-// O(2^n) - Subset Sum recursivo
+// O(2ⁿ) - Subset Sum recursivo
 // Pior caso: explora todas as combinações (inclui/não inclui cada elemento)
 
 public class BigO2PowerN {

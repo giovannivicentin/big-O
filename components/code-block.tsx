@@ -1,7 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Check, Copy } from "lucide-react";
+import { useTheme } from "next-themes";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import {
+  vscDarkPlus,
+  vs,
+} from "react-syntax-highlighter/dist/esm/styles/prism";
 
 type CodeBlockProps = {
   language: string;
@@ -10,6 +16,12 @@ type CodeBlockProps = {
 
 export function CodeBlock({ language, code }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleCopy = async () => {
     try {
@@ -20,6 +32,24 @@ export function CodeBlock({ language, code }: CodeBlockProps) {
       console.error("Failed to copy code:", err);
     }
   };
+
+  // Map language names to syntax highlighter language codes
+  const getLanguageCode = (lang: string): string => {
+    const langMap: Record<string, string> = {
+      JavaScript: "javascript",
+      Python: "python",
+      Java: "java",
+    };
+    return langMap[lang] || "text";
+  };
+
+  // Prevent hydration mismatch by ensuring resolvedTheme is defined before using it
+  // During SSR and initial render, use dark theme as default
+  // Only use resolvedTheme after component is mounted AND theme is resolved
+  // This ensures consistency between SSR and client-side hydration
+  const isDark =
+    mounted && resolvedTheme !== undefined ? resolvedTheme === "dark" : true; // Default to dark theme during SSR and before theme resolution
+  const highlightStyle = isDark ? vscDarkPlus : vs;
 
   return (
     <div className="flex flex-col rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800/70 dark:bg-zinc-900/80 dark:shadow-inner dark:shadow-zinc-900/70">
@@ -49,9 +79,27 @@ export function CodeBlock({ language, code }: CodeBlockProps) {
         </div>
       </div>
 
-      <pre className="flex-1 overflow-auto rounded-b-xl bg-zinc-50 p-3 text-sm leading-relaxed text-zinc-900 dark:bg-zinc-950/70 dark:text-zinc-100 sm:p-4 sm:text-base">
-        <code className="font-mono whitespace-pre">{code}</code>
-      </pre>
+      <div className="flex-1 overflow-auto rounded-b-xl bg-zinc-50 dark:bg-zinc-950/70">
+        <SyntaxHighlighter
+          language={getLanguageCode(language)}
+          style={highlightStyle}
+          customStyle={{
+            margin: 0,
+            padding: "1rem",
+            background: "transparent",
+            fontSize: "0.875rem",
+            lineHeight: "1.6",
+          }}
+          codeTagProps={{
+            style: {
+              fontFamily:
+                "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace",
+            },
+          }}
+        >
+          {code}
+        </SyntaxHighlighter>
+      </div>
     </div>
   );
 }
