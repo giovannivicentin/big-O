@@ -170,7 +170,7 @@ export default function Contact() {
                 </CardDescription>
                 <Button asChild variant="outline" className="w-full group">
                   <a
-                    href="https://github.com"
+                    href="https://github.com/giovannivicentin/big-o"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2"

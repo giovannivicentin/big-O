@@ -1093,7 +1093,9 @@
       "description": "Agora que você entende como o analisador funciona, experimente com seus próprios códigos ou aprofunde-se nas referências de tipos de complexidade.",
       "tryAnalyzer": "Abrir analisador",
       "viewComplexity": "Ver tipos de complexidade",
-      "continue": "Ir para o Guia do usuário"
+      "continue": "Ir para o Guia do usuário",
+      "openAnalyzer": "Ver tipos de complexidade",
+      "gettingStarted": "Primeiros passos"
     },
     "footerText": "Para mais detalhes, veja o {faq} ou o {userGuide}.",
     "faqLink": "FAQ",
