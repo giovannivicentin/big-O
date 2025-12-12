@@ -12,6 +12,7 @@ import {
   BookText,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 import {
   Sidebar,
@@ -99,8 +100,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/" onClick={handleLinkClick}>
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-white">
-                  <ChartSpline className="size-4" />
+                <div className="flex aspect-square size-10 items-center justify-center rounded-lg bg-transparent border border-border">
+                  <Image
+                    src="/big-o-logo.svg"
+                    alt="Big O Logo"
+                    width={32}
+                    height={32}
+                    className="size-8"
+                  />
                 </div>
                 <div className="flex flex-col leading-none">
                   <span className="font-semibold text-sm">
